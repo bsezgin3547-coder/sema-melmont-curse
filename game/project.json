@@ -293,5 +293,86 @@
       "color": "#b2ed75"
     }
   },
-  "player": "hero"
+  "player": "hero",
+  "nodes": {
+    "chief": {
+      "speaker": "Muhtar",
+      "textTr": "Savaş alanında bir kurt var. İzini sürebilir misin?",
+      "emotion": "normal",
+      "textJa": "狼を追ってくれるか？",
+      "audio": "",
+      "choices": [
+        {
+          "text": "Elbette.",
+          "tone": "normal",
+          "flag": "tone0",
+          "next": "ready"
+        },
+        {
+          "text": "Lanet olsun, yine mi?",
+          "tone": "aggressive",
+          "flag": "tone1",
+          "next": "ready"
+        },
+        {
+          "text": "Kurt da beni arıyordur.",
+          "tone": "sarcastic",
+          "flag": "tone2",
+          "next": "ready"
+        }
+      ]
+    },
+    "ready": {
+      "speaker": "Sema",
+      "textTr": "Önce arabaya ulaşmalıyım.",
+      "emotion": "normal",
+      "textJa": "",
+      "audio": "",
+      "choices": [
+        { "text": "Görevi kabul et", "accept": "hunt", "movie": "road" },
+        { "text": "Sonra" }
+      ]
+    },
+    "host": {
+      "speaker": "Hancı",
+      "textTr": "At arabası köyün doğu ucunda.",
+      "emotion": "normal",
+      "textJa": "",
+      "audio": "",
+      "choices": [{ "text": "Kapat" }]
+    },
+    "smith": {
+      "speaker": "Demirci",
+      "textTr": "Ruhları bağlamak için maskeyle dua et.",
+      "emotion": "normal",
+      "textJa": "",
+      "audio": "",
+      "choices": [{ "text": "Kapat" }]
+    }
+  },
+  "quests": {
+    "hunt": {
+      "name": "Kurt izi",
+      "stages": [
+        {
+          "kind": "discover",
+          "target": "field",
+          "amount": 1,
+          "label": "Savaş alanına git"
+        },
+        { "kind": "kill", "target": "wolf", "amount": 1, "label": "Kurdu yen" }
+      ],
+      "reward": 120
+    }
+  },
+  "movies": {
+    "road": {
+      "image": "dummy",
+      "seconds": 3,
+      "pan": 150,
+      "zoom": 0.4,
+      "textTr": "Köyün doğusunda yol başlıyor.",
+      "flag": "intro"
+    }
+  }
 }
