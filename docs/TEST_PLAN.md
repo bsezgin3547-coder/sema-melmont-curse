@@ -6,7 +6,7 @@ Git listesinden dokuz Markdown belgesini ve yedi dizin işaretçisini doğrula. 
 
 ## Motor geliştirildiğinde uygulanacak senaryolar
 
-Bu tablo planlanan kabul ölçütleridir. Çalıştırma sonucu [raporda](../RAPOR.md) tutulur. Aynı başlangıç verisi ve giriş kaydıyla tekrar et. Rastgele sonuçları testte kontrollü çekilişlerle besle.
+Bu tablo planlanan kabul ölçütleridir. Test sonuçlarını görev için oluşturulan [ayrıntılı rapora](../raporlar/) yaz. [Güncel özet](../RAPOR.md) son rapora bağlantı verir. Aynı başlangıç verisi ve giriş kaydıyla tekrar et. Rastgele sonuçları testte kontrollü çekilişlerle besle.
 
 | Kod | Senaryo | Beklenen sonuç |
 | --- | --- | --- |
