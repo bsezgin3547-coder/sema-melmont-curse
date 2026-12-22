@@ -32,9 +32,9 @@ async function boot() {
     mixer.stop();
   };
   app.reset(await (await fetch("/game/project.json")).json());
+  await import("./editor/panel.js").then((m) => m.install(app));
   menus(app);
   input.attach(canvas);
-  await import("./editor/panel.js").then((m) => m.install(app));
   let last = performance.now();
   function update(dt) {
     let { s } = app;
