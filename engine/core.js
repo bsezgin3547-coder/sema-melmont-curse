@@ -1,0 +1,87 @@
+export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+export class Clock {
+  rest = 0;
+  dropped = 0;
+  constructor(step = 1 / 60) {
+    this.step = step;
+  }
+  advance(dt, update, paused = false) {
+    if (paused) {
+      this.rest = 0;
+      return;
+    }
+    this.dropped += Math.max(0, dt - 0.2);
+    this.rest += Math.min(0.2, dt);
+    while (this.rest + 1e-10 >= this.step) {
+      this.rest -= this.step;
+      if (update(this.step) === false) {
+        this.rest = 0;
+        break;
+      }
+    }
+  }
+}
+export class Camera {
+  zoom = 1;
+  shake = 0;
+  follow(p, m, dt) {
+    let limit = m.width - 960 / this.zoom;
+    this.x = limit < 0 ? limit / 2 : clamp(p.x - 480 / this.zoom, 0, limit);
+    this.y = 540 - 540 / this.zoom;
+    this.shake = Math.max(0, this.shake - dt * 45);
+    this.offset = this.shake * Math.sin(this.shake * 4);
+  }
+  world(x, y) {
+    return [(x - this.offset) / this.zoom + this.x, y / this.zoom + this.y];
+  }
+  apply(c) {
+    c.translate(this.offset, 0);
+    c.scale(this.zoom, this.zoom);
+    c.translate(-this.x, -this.y);
+  }
+}
+export function body(x, y, w = 32, h = 60) {
+  return { x, y, w, h, vx: 0, vy: 0, ground: false, face: 1, jumps: 0 };
+}
+export const inside = (x, y, [l, t, w, h]) =>
+  x >= l && x <= l + w && y >= t && y <= t + h;
+export const rect = (p) => [p.x - p.w / 2, p.y - p.h, p.w, p.h];
+// Sweep each axis from the feet to the nearest blocking edge.
+export function move(p, m, dt, g) {
+  p.vy += g * dt;
+  let r = p.w / 2,
+    x = clamp(p.x + p.vx * dt, r, m.width - r),
+    y = p.y + p.vy * dt;
+  for (let [l, t, w, h] of m.solid) {
+    if (p.y <= t || p.y - p.h >= t + h) continue;
+    if (p.x + r <= l) x = Math.min(x, l - r);
+    if (p.x - r >= l + w) x = Math.max(x, l + w + r);
+  }
+  if (x !== p.x + p.vx * dt) p.vx = 0;
+  let floor = Infinity;
+  for (let [l, t, w, h] of [...m.solid, ...m.oneWay]) {
+    if (x + r <= l || x - r >= l + w) continue;
+    if (p.y <= t) floor = Math.min(floor, t);
+    else if (h && p.y - p.h >= t + h && y - p.h < t + h) {
+      y = t + h + p.h;
+      p.vy = 0;
+    }
+  }
+  for (let [l, a, b, z] of m.slopes) {
+    if (x < l || x > b) continue;
+    let height = (u) => a + ((z - a) * (u - l)) / (b - l);
+    if (p.y <= height(clamp(p.x, l, b)) + 0.01) {
+      floor = Math.min(floor, height(x));
+      if (p.ground && p.vy >= 0 && Math.abs(p.y - height(p.x)) < 0.1)
+        y = Math.max(y, height(x));
+    }
+  }
+  p.x = x;
+  p.ground = y >= floor && p.vy >= 0;
+  if (p.ground) {
+    y = floor;
+    p.vy = 0;
+    p.jumps = 0;
+  }
+  p.y = y;
+}

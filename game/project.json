@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "sandbox",
+  "type": "project",
+  "start": "village",
+  "settings": {
+    "speed": 270,
+    "jump": 580,
+    "gravity": 1450,
+    "dash": 760,
+    "damage": 24
+  },
+  "maps": {
+    "village": {
+      "name": "Kül Köyü",
+      "width": 1700,
+      "solid": [
+        [0, 460, 1700, 90],
+        [820, 360, 380, 100]
+      ],
+      "oneWay": [
+        [350, 330, 180],
+        [1040, 220, 200]
+      ],
+      "slopes": [
+        [570, 460, 820, 360],
+        [1200, 360, 1450, 460]
+      ]
+    }
+  }
+}
