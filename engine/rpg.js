@@ -17,6 +17,7 @@ export function derive(s) {
     p = s.p;
   Object.assign(p, {
     bonus: 0,
+    wind: 0,
     reach: 0,
     aura: 0,
     extraJump: false,

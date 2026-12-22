@@ -30,3 +30,19 @@ test("offline voice cache and explicit regeneration", async () => {
   assert(out[4].skipped);
   assert.match(out[0].audio, /audio\/wav/);
 });
+import { elevenLabs } from "../tools/voice.js";
+test("provider contract through injected offline transport", async () => {
+  let call = elevenLabs(
+    async (url, req) => {
+      assert(url.endsWith("/abc"));
+      assert.equal(JSON.parse(req.body).language_code, "ja");
+      return new Response(new Uint8Array([1, 2]));
+    },
+    () => String(Math.random()),
+  );
+  assert.match(
+    await call({ voiceId: "abc", model: "test", textJa: "音" }),
+    /^data:audio\/mpeg/,
+  );
+  await assert.rejects(elevenLabs(null, () => null)({}));
+});

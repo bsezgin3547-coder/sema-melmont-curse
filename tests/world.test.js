@@ -22,3 +22,14 @@ test("all spawn references", () => {
   for (let m of Object.values(d.maps))
     for (let door of m.doors) enter(s, door.target, door.spawn);
 });
+test("walk across connected slopes both ways", () => {
+  let s = world(d),
+    i = new Input();
+  i.key("KeyD", true);
+  for (let j = 0; j < 330; j++) step(s, i, 1 / 60);
+  assert(s.p.x > 1580, "blocked at " + s.p.x);
+  i.clear();
+  i.key("KeyA", true);
+  for (let j = 0; j < 330; j++) step(s, i, 1 / 60);
+  assert(s.p.x < 160, "blocked at " + s.p.x);
+});

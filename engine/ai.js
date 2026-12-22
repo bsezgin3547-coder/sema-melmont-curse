@@ -17,6 +17,12 @@ export function think(s, t, dt) {
           : d > t.range
             ? "chase"
             : "attack";
+  if (
+    state === "patrol" &&
+    t.idleTime &&
+    t.age % (t.idleTime + t.patrolTime) < t.idleTime
+  )
+    state = "idle";
   t.state = state;
   t.vx = t.push;
   if (state === "patrol") {

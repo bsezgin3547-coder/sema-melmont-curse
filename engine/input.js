@@ -10,12 +10,22 @@ export const profiles = [
 export class Input {
   bindings = structuredClone(profiles);
   profile = 0;
+  keyboard = 0;
+  switchTo(profile) {
+    if (profile === this.profile) return;
+    if (profile !== 2) this.keyboard = profile;
+    this.clear();
+    this.profile = profile;
+    this.changed?.();
+  }
   held = new Set();
   pressed = new Set();
   released = new Set();
   zone = 0.2;
   axis = 0;
   key(code, on) {
+    if (on && this.blocked?.has(code)) return;
+    if (!on) this.blocked?.delete(code);
     if (on && !this.held.has(code)) this.pressed.add(code);
     if (!on && this.held.delete(code)) this.released.add(code);
     if (on) this.held.add(code);
@@ -36,6 +46,14 @@ export class Input {
     return this.has(a, this.pressed);
   }
   poll(pad) {
+    if (!pad && this.connected && this.profile === 2)
+      this.switchTo(this.keyboard);
+    this.connected = !!pad;
+    if (
+      pad &&
+      (pad.buttons.some((b) => b?.pressed) || Math.abs(pad.axes[0]) > this.zone)
+    )
+      this.switchTo(2);
     for (let i = 0; i < 18; i++) this.key("B" + i, !!pad?.buttons[i]?.pressed);
     let v = pad?.axes[0] || 0;
     this.axis =
@@ -52,6 +70,12 @@ export class Input {
     for (let on of [true, false]) {
       window.addEventListener(on ? "keydown" : "keyup", (e) => {
         if (document.querySelector("dialog[open]")) return;
+        if (
+          on &&
+          this.profile === 2 &&
+          Object.values(this.bindings[this.keyboard]).includes(e.code)
+        )
+          this.switchTo(this.keyboard);
         if (Object.values(this.bindings[this.profile]).includes(e.code))
           e.preventDefault();
         this.key(e.code, on);

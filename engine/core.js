@@ -45,7 +45,13 @@ export function body(x, y, w = 32, h = 60) {
 }
 export const inside = (x, y, [l, t, w, h]) =>
   x >= l && x <= l + w && y >= t && y <= t + h;
-export const rect = (p) => [p.x - p.w / 2, p.y - p.h, p.w, p.h];
+export function rect(p) {
+  let [dx, dy, w, h] = p.hurtbox ?? [-p.w / 2, -p.h, p.w, p.h];
+  return [p.x + (p.face === -1 ? -dx - w : dx), p.y + dy, w, h];
+}
+export function overlap([x, y, w, h], [l, t, a, b]) {
+  return x + w >= l && x <= l + a && y + h >= t && y <= t + b;
+}
 // Sweep each axis from the feet to the nearest blocking edge.
 export function move(p, m, dt, g) {
   p.vy += g * dt;
@@ -54,6 +60,23 @@ export function move(p, m, dt, g) {
     y = p.y + p.vy * dt;
   for (let [l, t, w, h] of m.solid) {
     if (p.y <= t || p.y - p.h >= t + h) continue;
+    // A ramp that meets this upper corner supports the feet during approach.
+    if (
+      m.slopes.some(
+        ([x1, y1, x2, y2]) =>
+          (x2 === l &&
+            y2 === t &&
+            p.x <= l &&
+            p.x >= x1 &&
+            p.y <= y1 + ((y2 - y1) * (p.x - x1)) / (x2 - x1) + 0.01) ||
+          (x1 === l + w &&
+            y1 === t &&
+            p.x >= x1 &&
+            p.x <= x2 &&
+            p.y <= y1 + ((y2 - y1) * (p.x - x1)) / (x2 - x1) + 0.01),
+      )
+    )
+      continue;
     if (p.x + r <= l) x = Math.min(x, l - r);
     if (p.x - r >= l + w) x = Math.max(x, l + w + r);
   }

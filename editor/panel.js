@@ -1,3 +1,4 @@
+import { preview } from "./preview.js";
 import { el, select, field } from "../engine/ui.js";
 import { entity, play, advance, duration } from "../engine/animation.js";
 import { fire } from "../engine/combat.js";
@@ -35,34 +36,46 @@ export function install(app) {
       [app, "debug", "Hitbox / hurtbox"],
     ])
       btn(label + " " + !!o[k], () => {
+        if (k === "god") s.testing = true;
         o[k] = !o[k];
         panel();
       });
     btn("RPG", app.inventory);
     btn("Dünya", app.maps);
     btn("Ruh +500", () => {
+      s.testing = true;
       p.souls += 500;
       panel();
     });
     el(box, "h3", "Oturum ayarları");
     for (let k in s.cfg)
       field(box, k, s.cfg[k], (v) => {
-        if (Number.isFinite(v) && v > 0) s.cfg[k] = v;
+        if (Number.isFinite(v) && v > 0) {
+          s.cfg[k] = v;
+          s.testing = true;
+        }
         panel();
       });
     field(box, "Zoom", s.camera.zoom, (v) => {
       if (v >= 0.6 && v <= 3) s.camera.zoom = v;
     });
     field(box, "X", p.x, (v) => {
-      if (v > 0 && v < s.map.width) p.x = v;
+      if (v > 0 && v < s.map.width) {
+        p.x = v;
+        s.testing = true;
+      }
     });
     field(box, "Y", p.y, (v) => {
-      if (v > 0 && v < 540) p.y = v;
+      if (v > 0 && v < 540) {
+        p.y = v;
+        s.testing = true;
+      }
     });
     function action(k, label, fn) {
       let ids = Object.keys(s.data[k]),
         a = select(box, ids, ids[0], () => {});
       btn(label, () => {
+        s.testing = true;
         fn(a.value);
         app.close();
       });
@@ -120,6 +133,7 @@ export function install(app) {
     let area = el(box, "textarea");
     area.value = JSON.stringify(draft[section], null, 2);
     let status = el(box, "pre");
+    preview(box, section, area, draft, app.media, status);
     function report(e) {
       status.textContent = e.message;
     }
@@ -164,6 +178,7 @@ export function install(app) {
     el(box, "button", "Uygula ve baştan başlat", () =>
       stage(() => {
         app.reset(structuredClone(draft));
+        app.s.testing = true;
         draft = null;
         app.close();
       }),

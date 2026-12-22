@@ -20,7 +20,19 @@
     "souls": 500,
     "spin": 30,
     "roll": 4,
-    "unlock": 2
+    "unlock": 2,
+    "knockback": 165,
+    "dashTime": 0.16,
+    "dashShield": 0.2,
+    "prayerDelay": 1,
+    "revealTime": 6,
+    "bindTime": 5,
+    "shotDelay": 0.35,
+    "comboTime": 0.7,
+    "whipFactor": 0.75,
+    "airFactor": 1.3,
+    "comboFactor": 0.2,
+    "areaDelay": 0.65
   },
   "maps": {
     "village": {
@@ -52,7 +64,8 @@
         [425, 245],
         [800, 220]
       ],
-      "triggers": [{ "id": "hill", "rect": [850, 260, 300, 120] }]
+      "triggers": [{ "id": "hill", "rect": [850, 260, 300, 120] }],
+      "hint": "Muhtarla konuş  ◆  Doğudaki arabaya ulaş"
     },
     "cart": {
       "name": "At arabası",
@@ -165,8 +178,32 @@
       "scale": 1,
       "image": "dummy",
       "events": [
-        { "id": "cut", "time": 0.06, "kind": "hit", "rect": [0, -60, 90, 60] }
+        { "id": "cut", "time": 0.06, "kind": "hit", "rect": [0, -60, 90, 60] },
+        { "id": "swish", "time": 0.06, "kind": "sound", "target": "cut" }
       ]
+    },
+    "baked": {
+      "frames": [
+        {
+          "rect": [0, 0, 40, 60],
+          "pivot": [20, 30],
+          "foot": [20, 54],
+          "pose": { "arm": [10, 0, -20] },
+          "baked": { "body": [0, -38, 0], "arm": [10, -38, -30] }
+        },
+        {
+          "rect": [40, 0, 40, 60],
+          "pivot": [20, 30],
+          "foot": [20, 54],
+          "pose": { "arm": [10, 0, 20] },
+          "baked": { "body": [0, -38, 0], "arm": [10, -38, 30] }
+        }
+      ],
+      "fps": 4,
+      "scale": 1,
+      "image": "dummy",
+      "events": [],
+      "loop": true
     }
   },
   "rig": {
@@ -191,10 +228,17 @@
         "pivot": [0, 3],
         "z": 1
       }
-    ]
+    ],
+    "waves": [{ "bone": "body", "axis": 1, "amount": 2, "hz": 1.3 }]
   },
   "types": {
-    "hero": { "hp": 150, "color": "#df5964", "role": "player" },
+    "hero": {
+      "hp": 150,
+      "color": "#df5964",
+      "role": "player",
+      "name": "Sema",
+      "hurtbox": [-15, -57, 30, 57]
+    },
     "wolf": {
       "role": "enemy",
       "hp": 65,
@@ -206,7 +250,9 @@
       "range": 48,
       "color": "#a57bb6",
       "h": 34,
-      "w": 52
+      "w": 52,
+      "idleTime": 1,
+      "patrolTime": 3
     },
     "ghost": {
       "role": "enemy",
@@ -323,7 +369,8 @@
           "flag": "tone2",
           "next": "ready"
         }
-      ]
+      ],
+      "left": { "normal": "dummy" }
     },
     "ready": {
       "speaker": "Sema",
@@ -334,7 +381,8 @@
       "choices": [
         { "text": "Görevi kabul et", "accept": "hunt", "movie": "road" },
         { "text": "Sonra" }
-      ]
+      ],
+      "right": { "normal": "dummy" }
     },
     "host": {
       "speaker": "Hancı",
@@ -412,7 +460,7 @@
     "wind": {
       "name": "Kenshi · Rüzgâr",
       "requires": "air",
-      "stat": "bonus",
+      "stat": "wind",
       "value": 8,
       "price": 30
     },

@@ -49,3 +49,33 @@ export async function mockVoice() {
   for (let i = 0; i < 4000; i++) b[44 + i] = 128 + 32 * Math.sin(i * 0.3);
   return "data:audio/wav;base64," + b.toString("base64");
 }
+// The caller supplies the transport. The sandbox never installs a live transport.
+export function elevenLabs(transport, readKey) {
+  return async ({ voiceId, textJa, model, settings }) => {
+    let key = readKey();
+    if (!key) throw Error("Sunucuda ses anahtarı yok");
+    let response = await transport(
+      "https://api.elevenlabs.io/v1/text-to-speech/" +
+        encodeURIComponent(voiceId),
+      {
+        method: "POST",
+        headers: {
+          "xi-api-key": key,
+          "Content-Type": "application/json",
+          Accept: "audio/mpeg",
+        },
+        body: JSON.stringify({
+          text: textJa,
+          model_id: model,
+          voice_settings: settings,
+          language_code: "ja",
+        }),
+      },
+    );
+    if (!response.ok) throw Error("Ses üretilemedi");
+    return (
+      "data:audio/mpeg;base64," +
+      Buffer.from(await response.arrayBuffer()).toString("base64")
+    );
+  };
+}

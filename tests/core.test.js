@@ -56,3 +56,13 @@ test("camera bound", () => {
   c.follow({ x: 1200 }, { width: 1400 }, 0);
   assert.deepEqual(c.world(0, 0), [440, 0]);
 });
+test("automatic pad switch, disconnect and keyboard fallback", () => {
+  let i = new Input();
+  i.switchTo(1);
+  i.poll({ axes: [0.8], buttons: [] });
+  assert.equal(i.profile, 2);
+  assert(i.dir > 0.5);
+  i.poll(null);
+  assert.equal(i.profile, 1);
+  assert.equal(i.dir, 0);
+});

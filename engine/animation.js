@@ -13,6 +13,7 @@ export function entity(data, type, x, y) {
     phase: 1,
     state: "idle",
     age: 0,
+    combo: 1,
   };
 }
 export function play(p, clip) {
@@ -59,9 +60,47 @@ export function pose(bones, frame) {
   }
   return result;
 }
+// Pose sampling has no event side effects. Baked tracks store world-space
+// bone transforms relative to the entity, unlike local joint keyframes.
+export function sampleRig(rig, frame, time) {
+  if (frame.baked)
+    return Object.fromEntries(
+      Object.entries(frame.baked).map(([k, [x, y, a]]) => [
+        k,
+        { x, y, a: (a * Math.PI) / 180 },
+      ]),
+    );
+  let local = { ...frame.pose };
+  for (let wave of rig.waves || []) {
+    let bone = rig.bones.find((b) => b.id === wave.bone);
+    let v = [...(local[wave.bone] || bone.transform)];
+    v[wave.axis] += Math.sin(time * wave.hz * 2 * Math.PI) * wave.amount;
+    local[wave.bone] = v;
+  }
+  return pose(rig.bones, local);
+}
+const tints = new WeakMap();
+function tinted(mask, color) {
+  let cache = tints.get(mask);
+  if (!cache) {
+    cache = new Map();
+    tints.set(mask, cache);
+  }
+  if (cache.has(color)) return cache.get(color);
+  let layer = document.createElement("canvas");
+  layer.width = mask.width;
+  layer.height = mask.height;
+  let ctx = layer.getContext("2d");
+  ctx.drawImage(mask, 0, 0);
+  ctx.globalCompositeOperation = "source-in";
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, mask.width, mask.height);
+  cache.set(color, layer);
+  return layer;
+}
 export function visual(c, p, data, media, mode) {
-  let clip = p.clip || data.clips.idle;
-  let index = Math.floor((p.time ?? p.age) * clip.fps);
+  let clip = p.clip || data.clips[p.idleClip] || data.clips.idle;
+  let index = Math.floor((p.clip ? p.time : p.age) * clip.fps);
   let f =
     clip.frames[
       clip.loop
@@ -76,26 +115,39 @@ export function visual(c, p, data, media, mode) {
       im.height < f.rect[1] + f.rect[3]
     )
       return false;
+    c.save();
+    let pivot = f.pivot || f.foot;
+    c.translate(
+      (pivot[0] - f.foot[0]) * clip.scale,
+      (pivot[1] - f.foot[1]) * clip.scale,
+    );
+    c.rotate(((f.rotation || 0) * Math.PI) / 180);
     c.drawImage(
       im,
       ...f.rect,
-      -f.foot[0] * clip.scale,
-      -f.foot[1] * clip.scale,
+      -pivot[0] * clip.scale,
+      -pivot[1] * clip.scale,
       f.rect[2] * clip.scale,
       f.rect[3] * clip.scale,
     );
+    c.restore();
     return true;
   }
   if (mode !== "rig") return false;
-  let rig = data.rig,
-    b = pose(rig.bones, f.pose || {});
-  if (rig.parts.some((s) => !media[s.image])) return false;
-  for (let s of [...rig.parts].sort((a, b) => a.z - b.z)) {
+  let rig = data.rigs?.[p.rig] || data.rig,
+    b = sampleRig(rig, f, p.clip ? p.time : p.age);
+  let parts = rig.parts.map((a) => ({
+    ...a,
+    ...a.variants?.[p.parts?.[a.slot]],
+  }));
+  if (parts.some((s) => !media[s.image] || !b[s.bone])) return false;
+  for (let s of parts.sort((a, b) => a.z - b.z)) {
     if (p.hidden?.has(s.slot)) continue;
     let t = b[s.bone];
     c.save();
     c.translate(t.x, t.y);
     c.rotate(t.a);
+    if (s.scale) c.scale(...s.scale);
     c.drawImage(
       media[s.image],
       ...s.rect,
@@ -104,12 +156,21 @@ export function visual(c, p, data, media, mode) {
       s.rect[2],
       s.rect[3],
     );
+    if (media[s.colorMask] && s.tint)
+      c.drawImage(
+        tinted(media[s.colorMask], s.tint),
+        ...s.rect,
+        -s.pivot[0],
+        -s.pivot[1],
+        s.rect[2],
+        s.rect[3],
+      );
     c.restore();
   }
   return true;
 }
 export async function loadMedia(list) {
-  let media = {};
+  let media = Object.create(null);
   await Promise.all(
     list
       .filter((a) => a.type === "image")

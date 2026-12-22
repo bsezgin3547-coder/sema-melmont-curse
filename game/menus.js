@@ -1,0 +1,235 @@
+import { el, field, select } from "../engine/ui.js";
+import { spin, cost, learn, useItem } from "../engine/rpg.js";
+import { choices, choose } from "../engine/story.js";
+import { save, decode } from "../engine/save.js";
+import { actions } from "../engine/input.js";
+const labels =
+  "Sol Sağ Zıpla Dash Kılıç Kırbaç Dua Maske Rüzgâr Etkileşim Çanta Harita Duraklat".split(
+    " ",
+  );
+const button = (box, text, fn) => el(box, "button", text, fn);
+export function menus(app) {
+  let { dialog, input, mixer } = app;
+  function guide() {
+    let root = document.querySelector("#guide");
+    root.replaceChildren();
+    for (let [i, a] of actions.entries()) {
+      let code = input.bindings[input.profile][a];
+      let span = el(root, "span");
+      el(
+        span,
+        "b",
+        code
+          .replace("Key", "")
+          .replace("Mouse0", "Sol tık")
+          .replace("Mouse2", "Sağ tık")
+          .replace("ShiftLeft", "Shift"),
+      );
+      span.append(" " + labels[i]);
+    }
+  }
+  input.changed = guide;
+  app.close = () => {
+    dialog.close();
+    input.clear();
+    guide();
+  };
+  dialog.oncancel = (e) => {
+    e.preventDefault();
+    app.close();
+  };
+  app.open = (title) => {
+    input.clear();
+    dialog.replaceChildren();
+    button(dialog, "Kapat ×", app.close);
+    el(dialog, "h2", title);
+    if (!dialog.open) dialog.showModal();
+    return dialog;
+  };
+  app.maps = () => {
+    let { s } = app,
+      box = app.open("Dünya haritası");
+    for (let id of s.discovered) {
+      let a = s.data.maps[id];
+      el(
+        box,
+        "p",
+        (s.id === id ? "◆ " : "◇ ") +
+          a.name +
+          "  →  " +
+          (a.travel ? [a.travel.target] : a.doors.map((d) => d.target))
+            .map((k) => (s.discovered.includes(k) ? s.data.maps[k].name : "?"))
+            .join(" · "),
+      );
+    }
+    for (let [id, q] of Object.entries(s.quests))
+      el(
+        box,
+        "p",
+        s.data.quests[id].name +
+          " · " +
+          (q.paid ? "Tamamlandı" : s.data.quests[id].stages[q.stage].label),
+      );
+  };
+  app.inventory = () => {
+    let { s } = app,
+      { rpg: r, data: d } = s,
+      w = r.wheel,
+      box = app.open("Çanta · " + s.p.souls + " ruh");
+    let act = (name, f) =>
+      button(box, name, () => {
+        f();
+        app.inventory();
+      });
+    el(box, "h3", "Ekipman ve iksirler");
+    for (let [k, n] of Object.entries(r.inventory)) {
+      let a = d.items[k];
+      act((r.equipment[a.slot] === k ? "✓ " : "") + a.name + " ×" + n, () =>
+        useItem(s, k),
+      );
+    }
+    el(box, "h3", "Perk ağacı");
+    for (let [k, a] of Object.entries(d.perks))
+      act(
+        (r.perks.includes(k) ? "✓ " : "") +
+          a.name +
+          " · " +
+          a.price +
+          (a.requires ? " ← " + d.perks[a.requires].name : ""),
+        () => learn(s, k),
+      );
+    el(
+      box,
+      "h3",
+      "Ruh çarkı · " + w.xp + " XP · " + Math.ceil(w.seconds) + " sn koruma",
+    );
+    for (let a of w.positive)
+      act(
+        (a.lock ? "🔒 " : "◇ ") + a.stat + " +" + a.value,
+        () => (a.lock = !a.lock),
+      );
+    el(box, "p", w.negative.map((a) => a.stat + " " + a.value).join(" / "));
+    act("Çevir · " + cost(s), () => spin(s));
+  };
+  app.pause = () => {
+    let box = app.open("Duraklatıldı"),
+      status = el(box, "p");
+    button(box, "Kaydet", () => {
+      try {
+        save(localStorage, app.s, input, mixer);
+        status.textContent = "Kaydedildi";
+      } catch (e) {
+        status.textContent = e.message;
+      }
+    });
+    for (let [name, key] of [
+      ["Yükle", "ghost"],
+      ["Yedekten yükle", "ghost.backup"],
+    ])
+      button(box, name, () => {
+        try {
+          let { s, settings: b } = decode(
+            app.s.data,
+            localStorage.getItem(key),
+          );
+          app.s = s;
+          app.debug = false;
+          mixer.stop();
+          mixer.levels = b.levels;
+          Object.assign(input, {
+            bindings: b.bindings,
+            profile: b.profile,
+            zone: b.zone,
+          });
+          app.close();
+        } catch {
+          status.textContent = "Kayıt yok veya bozuk. Oyun korundu.";
+        }
+      });
+    el(box, "h3", "Kontrol profili");
+    let names = ["Klavye + fare", "Sol el", "Gamepad · Xbox / PS"];
+    select(box, names, names[input.profile], (v) => {
+      input.switchTo(names.indexOf(v));
+      app.pause();
+    });
+    field(box, "Deadzone", input.zone, (v) => {
+      if (v >= 0 && v <= 0.95) input.zone = v;
+    });
+    el(
+      box,
+      "p",
+      "KeyboardEvent.code veya B0–B17 gir. Çakışan tuşlar yer değiştirir.",
+    );
+    let profile = input.bindings[input.profile];
+    for (let [j, a] of actions.entries())
+      field(box, labels[j], profile[a], (v) => {
+        if (v) {
+          let old = actions.find((k) => profile[k] === v);
+          if (old) profile[old] = profile[a];
+          profile[a] = v;
+        }
+        app.pause();
+      });
+    el(box, "h3", "Ses · 0–1");
+    for (let [k, n] of Object.entries(mixer.levels))
+      field(box, k, n, (v) => {
+        if (v >= 0 && v <= 1) mixer.volume(k, v);
+      });
+  };
+  let talk = document.querySelector("#talk"),
+    last;
+  app.navigate = (pad) => {
+    let prev = app.buttons || [];
+    app.buttons = pad?.buttons.map((b) => b.pressed) || [];
+    let tap = (k) => app.buttons[k] && !prev[k];
+    if (!dialog.open && !app.s.node) return;
+    let buttons = [...(dialog.open ? dialog : talk).querySelectorAll("button")];
+    let i = buttons.indexOf(document.activeElement);
+    let dir = tap(12) || tap(14) ? -1 : tap(13) || tap(15) ? 1 : 0;
+    if (dir) buttons[(i + dir + buttons.length) % buttons.length]?.focus();
+    if (tap(0)) buttons[Math.max(0, i)]?.click();
+    if (dialog.open && (tap(1) || tap(9))) app.close();
+  };
+  app.dialogue = () => {
+    let s = app.s,
+      n = s.data.nodes[s.node];
+    if (n === last) return;
+    last = n;
+    mixer.stop("dialogue");
+    talk.replaceChildren();
+    talk.hidden = !n;
+    if (!n) return;
+    mixer.play(n.audio, "dialogue");
+    for (let side of ["left", "right"]) {
+      let im = app.media[n[side]?.[n.emotion] || n[side]?.normal];
+      if (im) {
+        let img = el(talk, "img");
+        img.src = im.src;
+        img.style.float = side;
+      }
+    }
+    el(talk, "b", n.speaker);
+    el(talk, "p", n.textTr);
+    for (let a of choices(s))
+      button(talk, a.text, () => {
+        choose(s, a);
+        input.clear();
+        app.dialogue();
+      });
+    if (!talk.querySelector("button"))
+      button(talk, "Kapat", () => {
+        s.node = null;
+        app.dialogue();
+      });
+    talk.querySelector("button").focus();
+  };
+  for (let [id, f] of [
+    ["bag", app.inventory],
+    ["map", app.maps],
+    ["pause", app.pause],
+  ])
+    document.getElementById(id).onclick = () => {
+      if (!app.s.node && !app.s.movie) f();
+    };
+  guide();
+}

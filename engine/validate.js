@@ -26,12 +26,27 @@ export function validate(d) {
       d.types[d.player]?.role === "player",
     "project",
   );
-  for (let k of "speed jump gravity dash damage immunity dashDelay prayerRange prayerCost shotCost regen grapple whip souls spin roll unlock".split(
+  for (let k of "speed jump gravity dash damage immunity dashDelay prayerRange prayerCost shotCost regen grapple whip souls spin roll unlock knockback dashTime dashShield prayerDelay revealTime bindTime shotDelay comboTime whipFactor airFactor comboFactor areaDelay".split(
     " ",
   ))
     check(positive(d.settings[k]), k);
   for (let [id, m] of Object.entries(d.maps)) {
     check(positive(m.width) && tuple(m.spawns.start, 2), id);
+    for (let k of [
+      "solid",
+      "slopes",
+      "oneWay",
+      "grapples",
+      "entities",
+      "doors",
+      "triggers",
+    ])
+      check(Array.isArray(m[k]), id + "." + k);
+    check(
+      !m.layers ||
+        (Array.isArray(m.layers) && m.layers.every((a) => num(a.parallax))),
+      id + ".layers",
+    );
     for (let pos of Object.values(m.spawns))
       check(tuple(pos, 2), id + ".spawns");
     for (let r of m.solid)
@@ -54,6 +69,8 @@ export function validate(d) {
       );
   }
   for (let [id, t] of Object.entries(d.types)) {
+    check(!t.rig || (d.rigs && has(d.rigs, t.rig)), id);
+    check(!t.hurtbox || tuple(t.hurtbox, 4), id);
     check(positive(t.hp) && ["npc", "player", "enemy"].includes(t.role), id);
     if (t.role === "npc") check(has(d.nodes, t.dialogue) && num(t.speed), id);
     if (t.role === "enemy")
@@ -84,18 +101,37 @@ export function validate(d) {
         c.fps <= 240 &&
         positive(c.scale) &&
         c.frames.length &&
-        (!c.speed || (positive(c.speed) && c.speed <= 10)),
+        (c.speed === undefined || (positive(c.speed) && c.speed <= 10)),
       id,
     );
     for (let f of c.frames) {
       check(tuple(f.rect, 4) && tuple(f.foot, 2), id);
       pose(d.rig.bones, f.pose || {});
+      for (let t of Object.values(f.baked || {})) check(tuple(t, 3), "baked");
+      for (let t of Object.values(f.pose || {})) check(tuple(t, 3), "pose");
+      for (let t of Object.values(f.anchors || {}))
+        check(tuple(t, 2), "anchor");
     }
+    check(Array.isArray(c.events) && Array.isArray(c.frames), id);
     let ids = new Set(),
       last = 0;
     for (let e of c.events) {
       check(
         e.id &&
+          [
+            "hit",
+            "impulse",
+            "cameraShake",
+            "invulnerability",
+            "projectile",
+            "spawn",
+            "hidePart",
+            "showPart",
+            "sound",
+            "effect",
+          ].includes(e.kind) &&
+          (!["impulse", "cameraShake", "invulnerability"].includes(e.kind) ||
+            num(e.value)) &&
           !ids.has(e.id) &&
           num(e.time) &&
           e.time >= last &&
@@ -110,11 +146,44 @@ export function validate(d) {
       last = e.time;
     }
   }
-  let bones = pose(d.rig.bones, {});
-  for (let a of d.rig.parts)
-    check(has(bones, a.bone) && tuple(a.rect, 4) && tuple(a.pivot, 2), "rig");
+  for (let rig of [d.rig, ...Object.values(d.rigs || {})]) {
+    let bones = pose(rig.bones, {});
+    for (let b of rig.bones) check(tuple(b.transform, 3), "bone");
+    for (let w of rig.waves || [])
+      check(
+        has(bones, w.bone) &&
+          [0, 1, 2].includes(w.axis) &&
+          num(w.hz) &&
+          num(w.amount),
+        "waves",
+      );
+    for (let a of rig.parts)
+      for (let variant of Object.values(a.variants || {})) {
+        let part = { ...a, ...variant };
+        check(
+          has(bones, part.bone) &&
+            tuple(part.rect, 4) &&
+            tuple(part.pivot, 2) &&
+            (!part.scale || tuple(part.scale, 2)),
+          "variant",
+        );
+      }
+    for (let a of rig.parts)
+      check(
+        has(bones, a.bone) &&
+          tuple(a.rect, 4) &&
+          tuple(a.pivot, 2) &&
+          (!a.scale || tuple(a.scale, 2)),
+        "rig",
+      );
+  }
   for (let [id, n] of Object.entries(d.nodes)) {
-    check(n.choices.length && typeof n.textTr === "string", id);
+    check(
+      Array.isArray(n.choices) &&
+        n.choices.length &&
+        typeof n.textTr === "string",
+      id,
+    );
     for (let a of n.choices)
       check(
         (!a.next || has(d.nodes, a.next)) &&
@@ -147,10 +216,19 @@ export function validate(d) {
     ...Object.values(d.items).filter((a) => a.slot),
   ])
     check(
-      ["bonus", "reach", "aura"].includes(a.stat) &&
+      ["bonus", "reach", "aura", "wind"].includes(a.stat) &&
         num(a.value) &&
         (!a.requires || has(d.perks, a.requires)),
       "stat",
     );
+  for (let [id, a] of Object.entries(d.perks)) {
+    check(num(a.price) && a.price >= 0, id);
+    let seen = new Set([id]);
+    while (a.requires) {
+      check(!seen.has(a.requires), id);
+      seen.add(a.requires);
+      a = d.perks[a.requires];
+    }
+  }
   return d;
 }

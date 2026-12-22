@@ -14,8 +14,8 @@ export function world(data) {
       ...entity(data, data.player, 0, 0),
       mana: 100,
       souls: data.settings.souls,
-      extraJump: true,
-      airDash: true,
+      extraJump: false,
+      airDash: false,
     },
   };
   enter(s, data.start);
@@ -50,9 +50,9 @@ export function enter(s, id, spawn = "start") {
 }
 export function nearby(s) {
   let near = (t) => Math.abs(s.p.x - t.x) < 70 && Math.abs(s.p.y - t.y) < 85;
-  return (
-    s.actors.find((t) => t.role === "npc" && near(t)) || s.map.doors.find(near)
-  );
+  return [...s.actors.filter((t) => t.role === "npc"), ...s.map.doors]
+    .filter(near)
+    .sort((a, b) => Math.abs(a.x - s.p.x) - Math.abs(b.x - s.p.x))[0];
 }
 export function step(s, i, dt) {
   let { p, map } = s;
@@ -66,6 +66,7 @@ export function step(s, i, dt) {
   if (i.tap("use")) {
     let t = nearby(s);
     if (t?.target) {
+      if (t.requires && !s.flags?.[t.requires]) return;
       enter(s, t.target, t.spawn);
       return;
     }

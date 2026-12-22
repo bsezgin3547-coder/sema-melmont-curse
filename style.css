@@ -1,0 +1,147 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 50%, #251e31, #0f0e17 75%);
+  min-height: 100vh;
+  color: #f4e6d3;
+  font: 15px system-ui;
+}
+main {
+  width: min(1150px, 96vw, calc((100vh - 174px) * 1.778));
+  min-width: min(94vw, 570px);
+  margin: auto;
+  padding-top: 3vh;
+}
+header,
+footer,
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+header {
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+h1,
+h2 {
+  font: normal clamp(23px, 3vw, 38px) Georgia;
+  margin: 5px 0;
+}
+small,
+h3 {
+  color: #dfb78b;
+  letter-spacing: 2px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+section {
+  position: relative;
+  box-shadow: 0 18px 60px #04030b88;
+  border: 1px solid #86604b;
+}
+canvas {
+  display: block;
+  width: 100%;
+}
+button,
+select,
+input {
+  font: inherit;
+  background: #2a2332;
+  color: #ffebcf;
+  border: 1px solid #594352;
+  border-radius: 4px;
+  padding: 8px 11px;
+  margin: 3px;
+  max-width: 100%;
+}
+button,
+select {
+  cursor: pointer;
+}
+button:hover,
+button:focus {
+  background: #70404a;
+  border-color: #ecba8a;
+}
+footer {
+  margin-top: 17px;
+  justify-content: center;
+  font-size: 13px;
+  gap: 9px 17px;
+  color: #c0b3c7;
+}
+b {
+  color: #f2c190;
+  font-weight: 500;
+}
+dialog,
+#talk {
+  background: #171420f7;
+  border: 1px solid #95634e;
+  color: #efe4d8;
+  padding: 24px;
+  box-shadow: 0 12px 40px #08071099;
+}
+dialog {
+  width: min(830px, 94vw);
+  max-height: 88vh;
+}
+dialog::backdrop {
+  background: #070512ad;
+}
+dialog > button:first-child {
+  float: right;
+}
+label {
+  display: inline-block;
+  color: #ceb8ac;
+}
+input[type="number"] {
+  width: 85px;
+}
+input[type="text"] {
+  width: 125px;
+}
+textarea {
+  display: block;
+  width: 100%;
+  height: 39vh;
+  background: #0c0c14;
+  color: #f2ccaf;
+  padding: 12px;
+  margin-top: 10px;
+  font: 14px monospace;
+}
+#talk {
+  position: absolute;
+  bottom: 2%;
+  left: 2%;
+  right: 2%;
+  padding: 15px;
+}
+#talk img {
+  height: 90px;
+  float: left;
+  margin-right: 20px;
+}
+pre {
+  white-space: pre-wrap;
+}
+p {
+  line-height: 1.55;
+}
+dialog canvas {
+  touch-action: none;
+  margin: 10px 0;
+}
+details {
+  padding: 6px 14px;
+}
+summary {
+  cursor: pointer;
+}

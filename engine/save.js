@@ -27,9 +27,15 @@ export function decode(data, text) {
     if (!ok) throw Error("Geçersiz veya uyumsuz kayıt");
   }
   let number = (n, max = 1e9) => Number.isFinite(n) && n >= 0 && n <= max;
-  check(v.saveVersion === 1 && Object.hasOwn(data.maps, v.id));
+  check(
+    typeof v.spawn === "string" &&
+      v.saveVersion === 1 &&
+      Object.hasOwn(data.maps, v.id),
+  );
   enter(s, v.id, v.spawn);
   s.events = [];
+  for (let a of [v.flags, v.quests, v.rpg.inventory, v.rpg.equipment])
+    check(a && typeof a === "object" && !Array.isArray(a));
   let p = v.player,
     r = v.rpg,
     w = r.wheel,
@@ -98,6 +104,7 @@ export function decode(data, text) {
   return { s, settings: b };
 }
 export function save(store, s, input, mixer) {
+  if (s.testing) throw Error("Test oturumu · Normal kayıt korunuyor");
   let text = encode(s, input, mixer);
   decode(s.data, text);
   let old = store.getItem("ghost");
