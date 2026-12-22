@@ -72,8 +72,11 @@ export function install(app) {
       }
     });
     function action(k, label, fn) {
-      let ids = Object.keys(s.data[k]),
-        a = select(box, ids, ids[0], () => {});
+      let ids = Object.keys(s.data[k]).filter(
+        (id) => k !== "types" || s.data.types[id].role !== "player",
+      );
+      if (!ids.length) return;
+      let a = select(box, ids, ids[0], () => {});
       btn(label, () => {
         s.testing = true;
         fn(a.value);

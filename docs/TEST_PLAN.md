@@ -29,3 +29,17 @@ Bu tablo planlanan kabul ölçütleridir. Çalıştırma sonucu [raporda](../RAP
 | X01 | Harita, profil, klip, diyalog ve görev JSON’unu dışa ve içe aktar. Kopuk bağ ve yinelenen kimlik ekle | Geçerli veri anlamını korur. Hata alanı gösterilir ve sağlam proje değişmez. Aynı içerik aynı manifesti verir. |
 
 Eski rig için kabul testi gerçek kaynak ve beklenen poz örnekleri geldikten sonra yazılacak.
+## Görev 02 otomasyon haritası
+
+| Test | Denetlediği alan |
+| --- | --- |
+| core.test.js | C01, R01, P01 ve I01 için adım, kamera, temas ve cihaz geçişi |
+| animation.test.js | A01 için zaman aralığı, kemik dönüşümü ve yedek çizim |
+| combat.test.js, gameplay.test.js | B01, D01, E01 için isabet, durum, AI, çoklu oda ve süreklilik |
+| world.test.js | W01 için geçersiz hedef, kapılar, yolculuk ve eğimde iki yönlü hareket |
+| story.test.js | T01, K01, Q01, U01 için dallanma, atlama, ödül ve eksik ses |
+| rpg.test.js | G01 ve S01 için kilitler, bedel, iksir süreleri, yedek ve doğrulama |
+| editor.test.js | X01 ve U01 için bağlantılar, içe aktarım, sahte ses sağlayıcısı ve önbellek |
+| browser.py | F01 dahil tarayıcıda giriş, kayıt, diyalog, editör, geçersiz JSON ve üretim sürümü |
+
+Bunlar yukarıdaki senaryoların alt kümeleridir. Özellikle gamepad donanımı, bütün görsel varyantlar, karışık ses çıkışı ve uzun süreli kare zamanı elle veya ek otomasyonla ölçülmelidir.

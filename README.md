@@ -1,37 +1,69 @@
-# Sema Melmont Curse
+# Sema Melmont Curse · Ghost Engine
 
-HTML5 tarayıcıları için planlanan 2.5D yandan ilerlemeli karanlık fantastik aksiyon RPG. Sema köyler arasında yolculuk eder, iz sürer ve hayaletlerle savaşır. Ghost Engine, farklı oyunlarda da kullanılacak motorun çalışma adıdır.
+Canvas 2D ve JavaScript ES Modules ile çalışan 2.5D aksiyon RPG deneme dünyası. Kutu karakterlerle başlar. Altı sahne, örnek görev ve sentetik medya içerir. Bu sürümdeki kısa diyaloglar ve yer adları test verisidir.
 
-**Görev 01** yalnızca şartnameleri ve dizin yapısını içerir. [Güncel rapor](RAPOR.md) kapsamı ve eksik girdileri listeler.
+## Çalıştırma
 
-## Kurulum ve kontrol
-
-Depoya erişimi olan bir hesap ve Git yeterlidir. Paket kurulumu gerekmez.
+Node.js 22 veya üstü ve npm kullan. Node 24 ile test edildi. Oyun ve yerel sunucu için paket kurulumu gerekmez. Depo kökünde çalıştır.
 
 ```sh
-git clone https://github.com/bsezgin3547-coder/sema-melmont-curse.git
-cd sema-melmont-curse
-git show --check HEAD
-git ls-files
+npm run dev
 ```
 
-İnceleme sırasında ilgili PR dalına geçerek kontrolleri orada çalıştır. Yerel değişiklikleri hazırladıktan sonra `git diff --cached --check` ile boşluk hatalarını denetle. [Test planı](docs/TEST_PLAN.md) belge kontrollerini ve gelecekteki motor testlerini ayırır.
+[http://127.0.0.1:4173](http://127.0.0.1:4173) adresini aç. Durdurmak için Ctrl+C kullan. ES modülleri ve manifest HTTP üzerinden yüklenir.
 
-## Çalıştırma ve build
+## İlk tur
 
-Henüz HTML giriş noktası, oyun, test koşucusu veya build komutu yok. Motor eklendiğinde ES modülleri yerel HTTP üzerinden sunulacak. Build sırasında içerik manifesti doğrulanacak ve dağıtım paketinden geliştirme araçları çıkarılacak. Gerçek komutlar araç seçildiğinde burada belgelenecek.
+1. D ile muhtara yaklaş, E ile konuş. Üç cevaptan birini seç ve görevi kabul et. Sinematiği E ile atlayabilirsin.
+2. Tab ile çantayı aç. Kenshi dalında çifte zıplamayı ve Hunter dalında hava dash yeteneğini al. Envanter düğmeleri ekipmanı takıp çıkarır veya iksiri tüketir. Çarkta pozitif statı tıklamak kilidi değiştirir.
+3. Köyde sola gidersen hana ulaşırsın. Sağdaki eğimleri geç, doğudaki kapıda E ile arabaya bin. Sarı halka yakınında kırbaç kullanarak yukarı çekil.
+4. Savaş alanında kurdu yen. Ghoul’un asidinden kaçın. R ile maskeyi aç, yakındaki ruhu Q ile bağla ve saldır. Ortadaki kapı yan odaya, sağ uçtaki kapı üç fazlı boss’a açılır.
+5. M ile keşfedilen yerleri ve görevleri gör. Esc menüsünden kaydet veya yükle. Kayıt tarayıcının bu adrese ait yerel deposundadır. İkinci başarılı kayıt önceki sağlam kopyayı yedekler. Odalar yeniden yüklenirken düşmanlar tekrar doğar.
 
-## Depo haritası
+## Kontroller
 
-| Dizin | Sorumluluk |
-| --- | --- |
-| engine/ | [Teknik şartname](docs/ENGINE_SPEC.md) kapsamındaki genel sistemler |
-| game/ | [Mekanikler](docs/GAME_DESIGN.md), [hikâye](docs/LORE.md) ve oyuna özgü veriler |
-| assets/ | [Veri standartlarına](docs/ASSET_SPEC.md) uygun medya |
-| editor/ | İçerik düzenleme arayüzleri |
-| tools/ | Manifest, doğrulama, dönüştürme ve geliştirme servisleri |
-| tests/ | Kabul senaryoları için testler ve örnek girdiler |
-| docs/ | Şartnameler ve [karar kayıtları](docs/DECISIONS.md) |
-| reference/ | İleride sağlanacak eski format örnekleri ve araçlar |
+| Eylem | Klavye ve fare | Sol el | Standart gamepad |
+| --- | --- | --- | --- |
+| Hareket | A / D | A / D | Sol analog veya yön tuşları |
+| Zıpla / dash | Space / sol Shift | W / sol Shift | A / B veya × / ○ |
+| Kılıç / kırbaç | Sol / sağ tık | F / G | X / Y veya □ / △ |
+| Dua / maske | Q / R | Q / R | LB / RB veya L1 / R1 |
+| Rüzgâr / etkileşim | F / E | C / E | RT / yukarı |
+| Çanta / harita | Tab / M | Tab / Z | B8 / aşağı |
+| Duraklat | Esc | Esc | B9 |
 
-Katkı öncesi [depo kurallarını](AGENTS.md) oku. Boş dizinlerdeki .gitkeep dosyalarını ilk gerçek içerikle kaldır.
+Ayarlar menüsünde profili seç, eksen ölü bölgesini veya tuş kodlarını değiştir. Çakışan atamalar yer değiştirir. Gamepad menülerinde yön tuşlarıyla düğmeler arasında gez, alt yüz tuşuyla seç. Sayısal alanlar ve editör için klavye ve fare kullan. Ayarları korumak için kaydet.
+
+## Editör ve F2
+
+- F2 ile duraklat ve paneli aç. Görünümü box, sprite veya rig olarak değiştir. FPS, fizik durumu, hitbox, hurtbox, god mode, kamera yakınlığı, konum ve denge ayarlarını buradan dene.
+- Sahne seçip **Git**, düşman seçip **Spawn**, mermi seçip **Mermi** düğmesine bas. Diyalog, görev ve sinematik kayıtları da aynı şekilde başlatılır. Kaydırıcı, seçilen klibin başlangıç yüzdesini belirler.
+- **İçerik editörü** içinde önce bölüm, ardından kayıt seç. maps görünümünde noktaları sürükle. clips görünümünde imleci taşı ve olay düğmesine bas. types, nodes ve quests alanlarını formdan düzenle. Yeni nesneler, bağlantılar ve diğer alanlar için alttaki JSON’u kullan.
+- **Taslağı doğrula** geçerli bölümü bellekte tutar. Bölüm değiştirmeden önce bu düğmeye bas. **Oturum ayarlarını taslağa al** geçici denge değerlerini settings bölümüne aktarır. **JSON indir** tüm projeyi dışa aktarır.
+- Dosya seçiciden tam bir project.json aç. **Uygula ve baştan başlat** doğrulanmış taslak ile yeni test oturumu açar. Kalıcı proje için indirdiğin dosyayı inceleyip `game/project.json` olarak kaydet ve sayfayı yenile. Kaynak dosyalar tarayıcıdan otomatik olarak değişmez.
+- F2 ile konum, denge, god mode, sahne veya test verisi değişince normal kayda yazma kapanır. Sayfayı yenileyip kayıt yükleyerek normal oturuma dön.
+- **ElevenLabs · Mock** seçili Japonca satırların yerel test tonunu üretir. Kimlik, model, metin veya ayar değişince önbellek anahtarı değişir. Canlı servis bağlantısı yoktur. Anahtar girme.
+
+## Test ve build
+
+```sh
+npm test
+npm run build
+python -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
+
+Son komut Python 3 ile statik paketi [yerel olarak](http://127.0.0.1:8080) sunar. Build, üretilmiş dist dizinini yeniden oluşturur. Özel dosyaları burada saklama. Dağıtımda dist içeriğini HTTP kökünden sun. Geliştirici paneli ve yerel servis pakete girmez.
+
+İsteğe bağlı tarayıcı testi için Python 3.10+ ve Playwright gerekir. Sistemde chromium yoksa Playwright tarayıcısını kur. Ayrı terminalde `npm run dev` çalışırken, güncel build ile aşağıdakileri çalıştır.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tests/browser.py
+```
+
+## Teknik belgeler
+
+[Depo kuralları](AGENTS.md) · [Durum raporu](RAPOR.md) · [Motor şartnamesi](docs/ENGINE_SPEC.md) · [Veri biçimleri](docs/ASSET_SPEC.md) · [Mekanikler](docs/GAME_DESIGN.md) · [Hikâye](docs/LORE.md) · [Test kapsamı](docs/TEST_PLAN.md) · [Kararlar](docs/DECISIONS.md)
+
+engine/ ortak sistemleri, game/ içerik ve oyun ekranlarını, assets/ medyayı, editor/ geliştirme arayüzünü, tools/ yerel sunucu ve build araçlarını, tests/ testleri içerir. reference/ eski örnekler için ayrılmıştır.

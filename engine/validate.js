@@ -56,10 +56,16 @@ export function validate(d) {
     for (let r of m.grapples) check(tuple(r, 2), id + ".grapples");
     for (let r of m.triggers) check(tuple(r.rect, 4) && r.id, id + ".trigger");
     for (let [t, x, y] of m.entities)
-      check(has(d.types, t) && num(x) && num(y), id + ".entities");
+      check(
+        has(d.types, t) && d.types[t].role !== "player" && num(x) && num(y),
+        id + ".entities",
+      );
     for (let a of m.doors)
       check(
-        num(a.x) && num(a.y) && d.maps[a.target]?.spawns[a.spawn],
+        num(a.x) &&
+          num(a.y) &&
+          has(d.maps, a.target) &&
+          has(d.maps[a.target].spawns, a.spawn),
         id + ".doors",
       );
     if (m.travel)

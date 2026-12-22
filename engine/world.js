@@ -24,7 +24,7 @@ export function world(data) {
 export function enter(s, id, spawn = "start") {
   let m = s.data.maps[id],
     pos = m?.spawns[spawn];
-  if (!pos) throw Error("Geçersiz hedef " + id);
+  if (!Array.isArray(pos)) throw Error("Geçersiz hedef " + id);
   let actors = m.entities.map(([type, x, y]) => entity(s.data, type, x, y));
   Object.assign(s, {
     map: m,

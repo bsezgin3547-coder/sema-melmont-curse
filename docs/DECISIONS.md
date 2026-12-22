@@ -12,3 +12,9 @@
 | Eski biçimler için dönüştürme sınırı | Gerçek örnekler olmadan alan eşlemeleri varsayılmaz. Çalışma zamanı eski araçlara bağlanmaz. |
 
 Çark maliyeti ve süre varsayımları [oyun tasarımında](GAME_DESIGN.md) tutulur. Bunlar yapılandırılabilir. Karar değiştiğinde gerekçeyi ve etkilenen kabul senaryosunu birlikte güncelle.
+## Görev 02
+
+- İçerik tek sürümlü JSON paketi halinde yüklenir. Harita ve anlatı bağlantıları aynı doğrulama adımında denetlenir. Kayıt başına ayrı dosya keşfi sonraki bir genişletmedir.
+- Node yerleşik HTTP, dosya ve test modülleri yeterli oldu. Playwright yalnızca bağımsız tarayıcı testi içindir.
+- Çark bedeli kilit sayısına göre doğrusal artar ve yukarı yuvarlanır. Soul Water aktif simülasyon zamanında azalır. Yeni iksir süreyi yenisiyle değiştirir. Bunlar sandbox varsayımlarıdır.
+- Ses sağlayıcısı aktarım işlevini dışarıdan alır. Yerel HTTP sunucusu yalnız mock sağlayıcıyı kurar. Böylece bir anahtar ortamda mevcut olsa bile test çalıştırmak ücretli bir çağrı başlatmaz.
