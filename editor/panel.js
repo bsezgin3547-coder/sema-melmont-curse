@@ -1,0 +1,228 @@
+import { el, select, field } from "../engine/ui.js";
+import { entity, play, advance, duration } from "../engine/animation.js";
+import { fire } from "../engine/combat.js";
+import { enter } from "../engine/world.js";
+import { validate } from "../engine/validate.js";
+export function install(app) {
+  let draft,
+    section = "maps";
+  function panel() {
+    let { s } = app,
+      p = s.p,
+      box = app.open("F2 · Ghost Engine");
+    let btn = (name, f) => el(box, "button", name, f);
+    el(
+      box,
+      "p",
+      Math.round(app.fps) +
+        " FPS · " +
+        (s.actors.length + 1) +
+        " varlık · x " +
+        Math.round(p.x) +
+        " y " +
+        Math.round(p.y) +
+        " · vy " +
+        Math.round(p.vy) +
+        " · zemin " +
+        p.ground +
+        " · kayıp " +
+        app.clock.dropped.toFixed(2) +
+        " s",
+    );
+    select(box, ["box", "sprite", "rig"], app.mode, (v) => (app.mode = v));
+    for (let [o, k, label] of [
+      [s, "god", "God"],
+      [app, "debug", "Hitbox / hurtbox"],
+    ])
+      btn(label + " " + !!o[k], () => {
+        o[k] = !o[k];
+        panel();
+      });
+    btn("RPG", app.inventory);
+    btn("Dünya", app.maps);
+    btn("Ruh +500", () => {
+      p.souls += 500;
+      panel();
+    });
+    el(box, "h3", "Oturum ayarları");
+    for (let k in s.cfg)
+      field(box, k, s.cfg[k], (v) => {
+        if (Number.isFinite(v) && v > 0) s.cfg[k] = v;
+        panel();
+      });
+    field(box, "Zoom", s.camera.zoom, (v) => {
+      if (v >= 0.6 && v <= 3) s.camera.zoom = v;
+    });
+    field(box, "X", p.x, (v) => {
+      if (v > 0 && v < s.map.width) p.x = v;
+    });
+    field(box, "Y", p.y, (v) => {
+      if (v > 0 && v < 540) p.y = v;
+    });
+    function action(k, label, fn) {
+      let ids = Object.keys(s.data[k]),
+        a = select(box, ids, ids[0], () => {});
+      btn(label, () => {
+        fn(a.value);
+        app.close();
+      });
+    }
+    el(box, "h3", "Sahne ve olaylar");
+    action("maps", "Git", (id) => enter(s, id));
+    action("types", "Spawn", (id) =>
+      s.actors.push(entity(s.data, id, p.x + 100, p.y)),
+    );
+    action("shots", "Mermi", (id) => fire(s, p, id));
+    action("nodes", "Diyalog", (id) =>
+      s.events.push({ kind: "talk", target: id }),
+    );
+    action(
+      "quests",
+      "Görev",
+      (id) => (s.quests[id] ??= { stage: 0, paid: false, count: 0 }),
+    );
+    action("movies", "Sinematik", (id) => (s.movie = { id, time: 0 }));
+    let slider = el(box, "input");
+    slider.type = "range";
+    slider.min = 0;
+    slider.max = 100;
+    action("clips", "Pozdan oynat", (id) => {
+      app.mode = "rig";
+      let c = s.data.clips[id];
+      play(p, c);
+      advance(p, (duration(c) * slider.value) / 100, () => {});
+    });
+    el(box, "h3", "Proje verisi");
+    btn("İçerik editörü", edit);
+    btn("Oturum ayarlarını taslağa al", () => {
+      draft ??= structuredClone(s.data);
+      draft.settings = { ...s.cfg };
+      section = "settings";
+      edit();
+    });
+    btn("ElevenLabs · Mock", voice);
+  }
+  function edit() {
+    draft ??= structuredClone(app.s.data);
+    let box = app.open("İçerik editörü");
+    select(
+      box,
+      Object.keys(draft).filter((k) => typeof draft[k] === "object"),
+      section,
+      (k) => {
+        section = k;
+        edit();
+      },
+    );
+    let input = el(box, "input");
+    input.type = "file";
+    input.accept = ".json";
+    let area = el(box, "textarea");
+    area.value = JSON.stringify(draft[section], null, 2);
+    let status = el(box, "pre");
+    function report(e) {
+      status.textContent = e.message;
+    }
+    input.onchange = async () => {
+      try {
+        draft = validate(JSON.parse(await input.files[0].text()));
+        edit();
+      } catch (e) {
+        report(e);
+      }
+    };
+    function stage(fn) {
+      try {
+        let next = validate({ ...draft, [section]: JSON.parse(area.value) });
+        draft = next;
+        status.textContent =
+          "Doğrulandı · " +
+          Object.keys(next)
+            .filter(
+              (k) => JSON.stringify(next[k]) !== JSON.stringify(app.s.data[k]),
+            )
+            .join(", ");
+        fn?.();
+      } catch (e) {
+        report(e);
+      }
+    }
+    el(box, "button", "Taslağı doğrula", () => stage());
+    el(box, "button", "JSON indir", () =>
+      stage(() => {
+        let link = document.createElement("a");
+        link.href = URL.createObjectURL(
+          new Blob([JSON.stringify(draft, null, 2)], {
+            type: "application/json",
+          }),
+        );
+        link.download = "project.json";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      }),
+    );
+    el(box, "button", "Uygula ve baştan başlat", () =>
+      stage(() => {
+        app.reset(structuredClone(draft));
+        draft = null;
+        app.close();
+      }),
+    );
+    el(box, "button", "Taslağı sıfırla", () => {
+      draft = null;
+      edit();
+    });
+  }
+  function voice() {
+    let box = app.open("ElevenLabs · Çevrimdışı test tonu");
+    let a = el(box, "textarea");
+    a.value = JSON.stringify(
+      Object.values(app.s.data.nodes)
+        .filter((n) => n.textJa)
+        .map((n) => ({
+          voiceId: n.speaker,
+          textJa: n.textJa,
+          textTr: n.textTr,
+          generate: true,
+          model: "mock",
+          settings: {},
+        })),
+      null,
+      2,
+    );
+    let log = el(box, "div");
+    for (let force of [false, true])
+      el(box, "button", force ? "Yeniden üret" : "Eksikleri üret", async () => {
+        try {
+          let r = await fetch("/voice", {
+            method: "POST",
+            body: JSON.stringify(
+              JSON.parse(a.value).map((row) => ({ ...row, force })),
+            ),
+          });
+          log.replaceChildren();
+          for (let row of await r.json()) {
+            el(
+              log,
+              "p",
+              row.skipped ? "Atlandı" : row.cached ? "Önbellek" : "Üretildi",
+            );
+            if (row.audio) {
+              let audio = el(log, "audio");
+              audio.controls = true;
+              audio.src = row.audio;
+            }
+          }
+        } catch (e) {
+          log.textContent = e.message;
+        }
+      });
+  }
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "F2" && !e.repeat) {
+      e.preventDefault();
+      if (app.dialog.open) app.close();
+      else panel();
+    }
+  });
+}
