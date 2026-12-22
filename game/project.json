@@ -8,7 +8,15 @@
     "jump": 580,
     "gravity": 1450,
     "dash": 760,
-    "damage": 24
+    "damage": 24,
+    "immunity": 0.4,
+    "dashDelay": 0.7,
+    "prayerRange": 340,
+    "prayerCost": 15,
+    "shotCost": 10,
+    "regen": 7,
+    "grapple": 260,
+    "whip": 195
   },
   "maps": {
     "village": {
@@ -97,5 +105,83 @@
       }
     ]
   },
-  "types": { "hero": { "hp": 150, "color": "#df5964", "role": "player" } }
+  "types": {
+    "hero": { "hp": 150, "color": "#df5964", "role": "player" },
+    "wolf": {
+      "role": "enemy",
+      "hp": 65,
+      "loot": 40,
+      "damage": 10,
+      "delay": 1.2,
+      "sight": 370,
+      "speed": 83,
+      "range": 48,
+      "color": "#a57bb6",
+      "h": 34,
+      "w": 52
+    },
+    "ghost": {
+      "role": "enemy",
+      "hp": 65,
+      "loot": 40,
+      "damage": 10,
+      "delay": 1.2,
+      "sight": 370,
+      "speed": 83,
+      "range": 48,
+      "color": "#82e2df",
+      "fly": true,
+      "spirit": true
+    },
+    "ghoul": {
+      "role": "enemy",
+      "hp": 65,
+      "loot": 40,
+      "damage": 10,
+      "delay": 1.2,
+      "sight": 370,
+      "speed": 83,
+      "range": 295,
+      "color": "#97b974",
+      "shot": "acid",
+      "retreat": 100
+    },
+    "boss": {
+      "role": "enemy",
+      "hp": 420,
+      "loot": 200,
+      "damage": 10,
+      "delay": 1.2,
+      "sight": 700,
+      "speed": 83,
+      "range": 76,
+      "color": "#ce794c",
+      "phases": [0.66, 0.33],
+      "shot": "acid",
+      "h": 94,
+      "w": 66
+    }
+  },
+  "wind": "wind",
+  "shots": {
+    "wind": {
+      "speed": 690,
+      "mouth": [18, -30],
+      "vy": 0,
+      "gravity": 0,
+      "life": 2,
+      "damage": 32,
+      "color": "#7deeed"
+    },
+    "acid": {
+      "speed": 280,
+      "mouth": [18, -36],
+      "vy": -45,
+      "gravity": 145,
+      "life": 3,
+      "damage": 9,
+      "area": 3,
+      "color": "#b2ed75"
+    }
+  }
 }
