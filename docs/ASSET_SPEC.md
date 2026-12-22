@@ -1,0 +1,62 @@
+# İçerik ve kayıt sözleşmeleri
+
+## Ortak kurallar
+
+UTF-8 JSON kullan. Her içerik kaydında pozitif tamsayı `schemaVersion`, sabit ve benzersiz `id` ile `type` bulunur. Kimlikler küçük Latin harfiyle başlar, devamında küçük harf, rakam, nokta, alt çizgi ve tire kullanılabilir. Görünen ad değişince kimlik değişmez. İlişkiler kimlikle kurulur. Dosya yolları proje köküne göre, büyük/küçük harfe duyarlı ve / ayrımlıdır. Mutlak yol ve üst dizine çıkış reddedilir.
+
+Konumlar [x,y] biçimindedir. Başlangıç sol üst, sağ ve aşağı pozitiftir. Dünya ve kaynak görsel ölçüleri piksel, süre saniye, hız piksel/saniye, açı saat yönünde derecedir. Sayılar sonlu olmalıdır. Dikdörtgen [x,y,genişlik,yükseklik] kullanır ve boyutlar pozitiftir. Zaman penceresi başlangıcı dahil, bitişi hariçtir.
+
+## Keşif ve doğrulama
+
+Geliştirme ve build aracı game/ ve assets/ altındaki tanımları tarar. Kimliğe göre sıralı manifest girdisi id, type, schemaVersion ve path taşır. Aynı girdiler aynı manifesti üretir. Tarayıcı sadece manifest ve işaret ettiği dosyaları ister. Kaynak çizimleri, reference/ ve geliştirme ayarları dağıtıma girmez.
+
+Önce sürüm, zorunlu alan, tür ve aralık, sonra kimlik tekrarı ve çapraz referans kontrol edilir. Hata tanılarına dosya, alan yolu, kimlik ve neden eklenir. Bilinmeyen hedef harita gibi yapısal kusurlar aktarımı durdurur. Eksik görsel kimliği veya dosyası uyarı ve etiketli kutu, eksik ses sessiz oynatma üretir. Medya hataları geometriyi ve olay saatini değiştirmez.
+
+## Görseller ve klipler
+
+Kaynakta #FF00FF magenta fon kullanılabilir. Dışa aktarımda fonu alfaya dönüştür, kenarları açık ve koyu zeminde denetle. Oyun transparan PNG veya WebP kullanır. Portre (portrait) karakter, taraf ve duyguya göre seçilir. Sinematik (cinematic) görseli kadraj ve pan/zoom anahtarlarına bağlanır. Bu türler dünya sprite’larından ayrıdır.
+
+Aşağıdaki örnek biçimi gösterir. Kimlikler ve sayılar test verisidir.
+
+```json
+{
+  "schemaVersion": 1,
+  "id": "clip.sample",
+  "type": "spriteSheet",
+  "image": "image.sample",
+  "fps": 12,
+  "scale": 1,
+  "loop": false,
+  "frames": [
+    {"rect": [0, 0, 64, 64], "pivot": [32, 48], "foot": [32, 62]},
+    {"rect": [64, 0, 64, 64], "pivot": [32, 48], "foot": [32, 62]}
+  ],
+  "events": [
+    {"id": "release", "time": 0.1, "kind": "projectile", "anchor": "mouth", "target": "projectile.sample"}
+  ],
+  "anchors": {"mouth": [48, 20]}
+}
+```
+
+rect kaynak atlas içinde kalır. Pivot, ayak ve anchor kareye yereldir. Ayak dünya konumuna hizalanır. FPS ve ölçek pozitiftir. Frame sequence her karede ayrı image taşır. Sabit FPS’te süre kare sayısı / FPS’tir. Olay kimliği klip içinde benzersizdir. time için 0 ≤ time < klip süresi koşulu geçerlidir. kind için [A01](ENGINE_SPEC.md) listesini kullan. Hedef ve anchor gerektiren olayların bağlantıları çözülmelidir.
+
+## Rig ve savaş verisi
+
+- Rig bones dizisinde id, parent (kökte null), yerel position, rotation ve scale bulunur. Döngü veya kayıp ebeveyn reddedilir. Parça bone, image, pivot, transform, drawOrder, slot, variant ve isteğe bağlı colorMask taşır. Maske görüntüyle aynı ölçüdedir. Baked pozlar zaman damgalı parça dönüşümlerini saklar.
+- Gövde varlık köküne bağlıdır. hitbox ve hurtbox kayıtları yerel rect, başlangıç, bitiş ve hedef grubu taşır. Görsel kırpma bunları değiştirmez. Mermide yön, hız, gravity, lifetime, çarpışma filtresi, impactEffect ve isteğe bağlı alan tanımı bulunur. Alan süre ve hasar aralığı pozitiftir.
+- Varlık türü components ile görünüm ve davranış profillerine bağlanır. Profil başlangıç durumu, durumlar ve sıralı koşul/hedef geçişleri içerir. Koşullar izinli veri işlemleridir. JSON içinde çalıştırılabilir kod bulunmaz.
+
+## Harita ve anlatı
+
+- Harita bounds, layers, geometry, spawns, doors, grapples, triggers ve entities dizileri veya alanlarını taşır. Katmanda görsel, z ve parallax bulunur. Geometride solid dikdörtgen, slope uç noktaları veya oneWay üst kenarı kullanılır. Kapıda targetMap ve targetSpawn birlikte doğrulanır. Trigger alanı rect ve olay kimliği taşır.
+- Diyalog startNode ve nodes içerir. Düğümde id, speaker, emotion, portrait, textTr, isteğe bağlı textJa ve audio, ardından choices veya next ya da açık bitiş bulunur. Seçenek tone, koşul, sonuç ve hedef düğüm taşır. Ton değerleri normal, aggressive ve sarcastic. Görev stages içinde hedef olayını, gereken miktarı, koşulu, sonraki aşamayı veya bitiş ödülünü tanımlar. Ulaşılamayan düğüm uyarılır, kopuk bağ reddedilir.
+
+## Ses ve geliştirme servisi
+
+Hazır ses kaydı path, group ve loop taşır. Hedef tarayıcıda çözümleme ve ses seviyesi kontrol edilir. Seslendirme için karaktere voiceId, satıra textJa, textTr ve generate seçimi bağlanır. Seçili satırda Japonca metin veya Voice ID eksikse üretimi atla ve nedeni göster.
+
+Yalnız geliştirme backend’i ElevenLabs anahtarını sunucu ortamından okur. Anahtar Git, log, kayıt, manifest ve istemci paketine girmez. Backend Voice ID, Japonca metin, model ve sıralanmış ayarların hash’iyle önbelleği kontrol eder. Eksikleri toplu üretme mevcut eşleşmeleri atlar. Açık yeniden üretim seçimi önbelleği aşar. Önizleme sonrası onaylanan dosya manifest için kaydedilir. Hatalı yanıt son sağlam sesi değiştirmez. Oyun servise bağlanmaz.
+
+## Kayıt
+
+Kayıt kökünde saveVersion, player (konum, can ve kaynaklar), inventory, equipment, quests (aşamalar, sayaçlar ve alınan ödüller), flags, world (harita, spawn ve keşif), wheel (deneyim, pozitif tür/değer/kilit, negatif sonuçlar ve kalan bastırma saniyesi), perks ve settings (giriş ve ses dahil) bulunur. Ruh puanı player içinde saklanır. Türetilen statlar yüklemede hesaplanır. Geçici F2 değerleri dışarıda kalır. [S01](ENGINE_SPEC.md) yükleme ve kurtarma sırasını belirler.
