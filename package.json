@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-reporter=spec",
+    "dev": "node tools/server.js",
+    "build": "node tools/build.js"
+  }
+}

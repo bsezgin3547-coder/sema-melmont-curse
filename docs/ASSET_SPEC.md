@@ -60,3 +60,14 @@ Yalnız geliştirme backend’i ElevenLabs anahtarını sunucu ortamından okur.
 ## Kayıt
 
 Kayıt kökünde saveVersion, player (konum, can ve kaynaklar), inventory, equipment, quests (aşamalar, sayaçlar ve alınan ödüller), flags, world (harita, spawn ve keşif), wheel (deneyim, pozitif tür/değer/kilit, negatif sonuçlar ve kalan bastırma saniyesi), perks ve settings (giriş ve ses dahil) bulunur. Ruh puanı player içinde saklanır. Türetilen statlar yüklemede hesaplanır. Geçici F2 değerleri dışarıda kalır. [S01](ENGINE_SPEC.md) yükleme ve kurtarma sırasını belirler.
+## Görev 02 uygulama profili
+
+Yukarıdaki sözleşmeler hedef tasarımdır. Şu an yüklenen biçimin çalıştırılabilir örneği [project.json](../game/project.json), geçerlilik denetimi [validate.js](../engine/validate.js) içindedir.
+
+- Proje kökünde schemaVersion 1, id ve type bulunur. İç kayıtların kimliği bulundukları sözlüğün anahtarıdır. start ve player ilk harita ve oyuncu türünü, wind mermi türünü seçer. settings pozitif sayısal ayarları taşır.
+- maps içinde y aşağı yönlüdür. solid dört bileşenli dikdörtgen, oneWay [x,y,genişlik], slopes [solX,solY,sağX,sağY], grapples ve spawns [x,y], entities [tür,x,y] kullanır. Kapı x, y, target, spawn ve isteğe bağlı requires bayrağı alır. layers dizisindeki image ve parallax arka plan içindir. Sahne görünümü 960 × 540 birimdir.
+- types içinde role, hp, w, h, color ve isteğe bağlı hurtbox tanımlanır. role değerleri player, enemy, npc. Düşmanlarda sight, range, speed, damage, delay ve isteğe bağlı retreat, idleTime, patrolTime, fly, spirit, shot, phases ve loot kullanılır. NPC için dialogue, nodes anahtarıdır.
+- clips içinde frames, scale, fps ve sıralı events kullanılır. idle ve attack ana kliplerdir. Varlık idleClip veya attackClip seçebilir. Karede image atlası geçersiz kılar. Ayak ve pivot kareye yereldir. hit.rect oyuncunun ayaklarına göredir. projectile.anchor karedeki anchors içinden okunur, yoksa shots içindeki mouth ofseti kullanılır.
+- rig.bones üstten alta sıralıdır. transform üçlüsü x, y ve derecedir. Parça z değeri çizim sırasıdır. variants ve varlık parts alanı slot seçer. colorMask ve tint alfa maskesini renklendirir. pose yerel, baked varlık köküne göre çözülmüş dönüşümleri taşır. waves içindeki axis sırasıyla 0, 1, 2 ile x, y ve açıyı seçer. rigs sözlüğü tür başına alternatif tanımlar alabilir.
+- nodes seçimlerinde next, flag, requires, accept ve movie bağlantıları kullanılır. left ve right duygu anahtarlarını portre kimliğine bağlar. quests.stages olay türü, target, amount ve label içerir. Kayıt saveVersion 1 ile player, rpg, quests, flags, id, spawn, discovered ve settings alanlarını saklar. İlerleme ve envanter rpg içindedir.
+- Manifest proje JSON’u ile assets/ ve game/ altındaki PNG, WebP, WAV ve MP3 dosyalarını tarar. Uzantısız dosya adı medyanın benzersiz kimliğidir. Kaynak çizimleri bu iki dizinin dışında tut. Örnekler dummy ve cut.
