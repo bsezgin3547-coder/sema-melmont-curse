@@ -1,0 +1,102 @@
+import { Camera, body, inside, move } from "./core.js";
+import { entity } from "./animation.js";
+import { control, projectiles } from "./combat.js";
+import { think } from "./ai.js";
+export function world(data) {
+  let s = {
+    data,
+    cfg: { ...data.settings },
+    camera: new Camera(),
+    events: [],
+    discovered: [],
+    time: 0,
+    p: {
+      ...entity(data, data.player, 0, 0),
+      mana: 100,
+      souls: data.settings.souls,
+      extraJump: true,
+      airDash: true,
+    },
+  };
+  enter(s, data.start);
+  return s;
+}
+export function enter(s, id, spawn = "start") {
+  let m = s.data.maps[id],
+    pos = m?.spawns[spawn];
+  if (!pos) throw Error("Geçersiz hedef " + id);
+  let actors = m.entities.map(([type, x, y]) => entity(s.data, type, x, y));
+  Object.assign(s, {
+    map: m,
+    id,
+    actors,
+    shots: [],
+    areas: [],
+    effects: [],
+    touch: new Set(),
+    elapsed: 0,
+    spawn,
+  });
+  let p = s.p;
+  Object.assign(p, body(...pos, p.w, p.h), {
+    clip: null,
+    hit: null,
+    dash: 0,
+    push: 0,
+  });
+  if (!s.discovered.includes(id)) s.discovered.push(id);
+  s.events.push({ kind: "discover", target: id });
+  s.camera.follow(p, m, 0);
+}
+export function nearby(s) {
+  let near = (t) => Math.abs(s.p.x - t.x) < 70 && Math.abs(s.p.y - t.y) < 85;
+  return (
+    s.actors.find((t) => t.role === "npc" && near(t)) || s.map.doors.find(near)
+  );
+}
+export function step(s, i, dt) {
+  let { p, map } = s;
+  s.time += dt;
+  s.elapsed += dt;
+  if (map.travel) {
+    if (s.elapsed >= map.travel.seconds || i.tap("use"))
+      enter(s, map.travel.target);
+    return;
+  }
+  if (i.tap("use")) {
+    let t = nearby(s);
+    if (t?.target) {
+      enter(s, t.target, t.spawn);
+      return;
+    }
+    if (t?.dialogue) {
+      s.events.push({ kind: "talk", target: t.dialogue });
+      return;
+    }
+  }
+  control(s, i, dt);
+  for (let t of s.actors) {
+    if (!t.hp) continue;
+    if (t.role === "npc") {
+      t.age += dt;
+      t.vx = t.speed * Math.cos(t.age);
+      move(t, map, dt, s.cfg.gravity);
+    } else think(s, t, dt);
+  }
+  projectiles(s, dt);
+  s.actors = s.actors.filter((t) => t.hp && t.y < 700);
+  s.effects = s.effects.filter((a) => (a.life -= dt) > 0);
+  for (let t of map.triggers) {
+    let active = inside(p.x, p.y, t.rect);
+    if (active !== s.touch.has(t.id)) {
+      s.events.push({ kind: active ? "enter" : "exit", target: t.id });
+      if (active) s.touch.add(t.id);
+      else s.touch.delete(t.id);
+    }
+  }
+  if (p.y > 690 || !p.hp) {
+    p.hp = p.max;
+    enter(s, s.id, s.spawn);
+  }
+  s.camera.follow(p, map, dt);
+}

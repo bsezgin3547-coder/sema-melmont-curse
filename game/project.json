@@ -16,7 +16,8 @@
     "shotCost": 10,
     "regen": 7,
     "grapple": 260,
-    "whip": 195
+    "whip": 195,
+    "souls": 500
   },
   "maps": {
     "village": {
@@ -26,14 +27,98 @@
         [0, 460, 1700, 90],
         [820, 360, 380, 100]
       ],
+      "slopes": [
+        [570, 460, 820, 360],
+        [1200, 360, 1450, 460]
+      ],
       "oneWay": [
         [350, 330, 180],
         [1040, 220, 200]
       ],
-      "slopes": [
-        [570, 460, 820, 360],
-        [1200, 360, 1450, 460]
-      ]
+      "spawns": { "start": [140, 450], "back": [1510, 450] },
+      "entities": [
+        ["chief", 320, 460],
+        ["smith", 940, 360],
+        ["host", 1490, 460]
+      ],
+      "doors": [
+        { "x": 1610, "y": 460, "target": "cart", "spawn": "start" },
+        { "x": 50, "y": 460, "target": "inn", "spawn": "start" }
+      ],
+      "grapples": [
+        [425, 245],
+        [800, 220]
+      ],
+      "triggers": [{ "id": "hill", "rect": [850, 260, 300, 120] }]
+    },
+    "cart": {
+      "name": "At arabası",
+      "width": 1200,
+      "solid": [[0, 460, 1200, 100]],
+      "slopes": [],
+      "oneWay": [[410, 315, 220]],
+      "spawns": { "start": [140, 450], "back": [1040, 450] },
+      "entities": [],
+      "doors": [],
+      "grapples": [[540, 230]],
+      "triggers": [],
+      "travel": { "seconds": 4, "target": "field" }
+    },
+    "field": {
+      "name": "Savaş alanı",
+      "width": 1200,
+      "solid": [[0, 460, 1200, 100]],
+      "slopes": [],
+      "oneWay": [[410, 315, 220]],
+      "spawns": { "start": [140, 450], "back": [1040, 450] },
+      "entities": [
+        ["wolf", 380, 460],
+        ["ghoul", 750, 460],
+        ["ghost", 1000, 350]
+      ],
+      "doors": [
+        { "x": 50, "y": 460, "target": "village", "spawn": "back" },
+        { "x": 530, "y": 460, "target": "side", "spawn": "start" },
+        { "x": 1130, "y": 460, "target": "boss", "spawn": "start" }
+      ],
+      "grapples": [[540, 230]],
+      "triggers": []
+    },
+    "side": {
+      "name": "Yan oda",
+      "width": 1200,
+      "solid": [[0, 460, 1200, 100]],
+      "slopes": [],
+      "oneWay": [[410, 315, 220]],
+      "spawns": { "start": [140, 450], "back": [1040, 450] },
+      "entities": [["ghost", 530, 320]],
+      "doors": [{ "x": 60, "y": 460, "target": "field", "spawn": "start" }],
+      "grapples": [[540, 230]],
+      "triggers": []
+    },
+    "boss": {
+      "name": "Kale · Boss",
+      "width": 1200,
+      "solid": [[0, 460, 1200, 100]],
+      "slopes": [],
+      "oneWay": [[410, 315, 220]],
+      "spawns": { "start": [140, 450], "back": [1040, 450] },
+      "entities": [["boss", 750, 460]],
+      "doors": [{ "x": 50, "y": 460, "target": "field", "spawn": "back" }],
+      "grapples": [[540, 230]],
+      "triggers": []
+    },
+    "inn": {
+      "name": "Han",
+      "width": 1200,
+      "solid": [[0, 460, 1200, 100]],
+      "slopes": [],
+      "oneWay": [[410, 315, 220]],
+      "spawns": { "start": [140, 450], "back": [1040, 450] },
+      "entities": [["host", 370, 460]],
+      "doors": [{ "x": 60, "y": 460, "target": "village", "spawn": "start" }],
+      "grapples": [[540, 230]],
+      "triggers": []
     }
   },
   "clips": {
@@ -160,6 +245,30 @@
       "shot": "acid",
       "h": 94,
       "w": 66
+    },
+    "chief": {
+      "name": "Muhtar",
+      "role": "npc",
+      "speed": 12,
+      "hp": 1,
+      "color": "#e2ab68",
+      "dialogue": "chief"
+    },
+    "smith": {
+      "name": "Demirci",
+      "role": "npc",
+      "speed": 12,
+      "hp": 1,
+      "color": "#e2ab68",
+      "dialogue": "smith"
+    },
+    "host": {
+      "name": "Hancı",
+      "role": "npc",
+      "speed": 12,
+      "hp": 1,
+      "color": "#e2ab68",
+      "dialogue": "host"
     }
   },
   "wind": "wind",
@@ -183,5 +292,6 @@
       "area": 3,
       "color": "#b2ed75"
     }
-  }
+  },
+  "player": "hero"
 }
