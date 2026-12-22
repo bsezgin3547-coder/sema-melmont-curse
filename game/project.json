@@ -17,7 +17,10 @@
     "regen": 7,
     "grapple": 260,
     "whip": 195,
-    "souls": 500
+    "souls": 500,
+    "spin": 30,
+    "roll": 4,
+    "unlock": 2
   },
   "maps": {
     "village": {
@@ -373,6 +376,65 @@
       "zoom": 0.4,
       "textTr": "Köyün doğusunda yol başlıyor.",
       "flag": "intro"
+    }
+  },
+  "items": {
+    "blade": {
+      "name": "Veilcleaver",
+      "slot": "sword",
+      "stat": "bonus",
+      "value": 8
+    },
+    "charm": { "name": "Kolye", "slot": "neck", "stat": "aura", "value": 80 },
+    "ear": { "name": "Küpe", "slot": "ear", "stat": "reach", "value": 45 },
+    "potion": { "name": "İksir", "heal": 70 },
+    "water5": { "name": "Soul Water 5", "minutes": 5 },
+    "water10": { "name": "Soul Water 10", "minutes": 10 },
+    "water20": { "name": "Soul Water 20", "minutes": 20 }
+  },
+  "inventory": {
+    "blade": 1,
+    "charm": 1,
+    "ear": 1,
+    "potion": 3,
+    "water5": 3,
+    "water10": 3,
+    "water20": 3
+  },
+  "perks": {
+    "air": {
+      "name": "Kenshi · Çifte zıplama",
+      "stat": "bonus",
+      "value": 2,
+      "price": 20,
+      "jump": true
+    },
+    "wind": {
+      "name": "Kenshi · Rüzgâr",
+      "requires": "air",
+      "stat": "bonus",
+      "value": 8,
+      "price": 30
+    },
+    "dash": {
+      "name": "Hunter · Hava dash",
+      "stat": "reach",
+      "value": 20,
+      "price": 20,
+      "dash": true
+    },
+    "whip": {
+      "name": "Hunter · Kırbaç",
+      "stat": "reach",
+      "value": 60,
+      "price": 35,
+      "requires": "dash"
+    },
+    "pray": {
+      "name": "Spiritual · Dua",
+      "stat": "aura",
+      "value": 120,
+      "price": 25
     }
   }
 }
