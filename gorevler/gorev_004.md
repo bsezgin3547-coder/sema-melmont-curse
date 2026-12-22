@@ -1,0 +1,13 @@
+# Görev 004 — Web geliştirme ortamı ve görev arşivi
+
+AGENTS.md, RAPOR.md, README.md ve ilgili teknik belgeleri oku. Çalışan motoru yeniden yazma. Kullanıcı mevcut web sandbox'ını açıp test etti, şimdilik sorun bildirmedi.
+
+## İşler
+- gorevler/ altında önceki üç görevin erişilebilir Git geçmişi ve raporlara dayalı özetlerini 001–003 olarak arşivle; özgün prompt bulunmuyorsa özet olduğunu açıkça belirt. Bu 004 dosyasını değiştirme. incelemeler/ için README oluştur. AGENTS.md'ye görev dosyası okuma ve arşivi koruma kuralı ekle. Otomatik görev tetikleme veya saatlik takip kurma.
+- Mevcut üretim build'ini (npm run build, dist) ve F2'nin üretimde kapalı olmasını koru. Ayrı npm run build:dev ve dist-dev çıktısı oluştur; F2, mevcut editörler, placeholder testleri ve yerel mock ses çalışsın. Sunucu gerektiren özellikleri açıkça belirt, tarayıcıda desteklenmeyen API'leri kontrollü devre dışı bırak. Editör JSON dışa/içe aktarma çalışsın; tarayıcıdan GitHub'a doğrudan yazma veya gizli anahtar ekleme.
+- Cloudflare Workers statik asset yapılandırmasını depoda kalıcı hale getir (wrangler.jsonc, name sema-melmont-curse, compatibility_date 2026-12-17, assets.directory ./dist). Mevcut çalışan dashboard komutu: npx wrangler deploy --name sema-melmont-curse --assets=./dist --compatibility-date 2026-12-17. Bu komutla uyumu koru. Ayrı dev worker yapılandırması ve kurulum yönergesi hazırla; dev adresi ancak Cloudflare Access ile yetkili kullanıcıya kapalı erişim doğrulandıktan sonra yayınlanmalı. Mevcut Access ayarlarını değiştirme, herkese açık dev yayını yapma, gerçek deploy çalıştırma, ücretli hizmet açma. Üretim ve dev build'lerinde sırlar, backend kaynakları ve gereksiz belgeler bulunmasın.
+- GitHub Actions için yalnızca test/build doğrulayan, en az yetkili CI ekle; otomatik merge/deploy/Codex tetikleme ekleme. Node 24 ile npm test, iki build ve mümkünse tarayıcı testleri. Üretimde F2 kapalı, dev'de açık; editör export/import, asset yükleme ve mevcut oynanış regresyonlarını kontrol et. Gerçek Cloudflare Access ve fiziksel cihaz testlerini yapılmadıysa açıkça yaz.
+- README'de Cloudflare dashboard üzerinden ayrı korumalı dev worker kurulumu için kısa adımlar, build/deploy komutları ve erişim kontrolü doğrulama adımları ver. Mevcut çalışan production adresini bozma.
+- AGENTS.md rapor kurallarına uy; sıradaki boş rapor numarasını kullan (görev numarası ile aynı olmak zorunda değil). RAPOR.md güncelle. Gerçek test sonuçlarını ve eksikleri yaz. PR oluştur, merge etme.
+
+Kapsam dışı: yeni karakter/asset, hikâye, mekanik değişiklikleri, gerçek ElevenLabs çağrıları, otomasyon.
