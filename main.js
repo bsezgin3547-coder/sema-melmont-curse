@@ -72,11 +72,20 @@ async function boot() {
     input.end();
     return !app.dialog.open;
   }
+  let readGamepads = navigator.getGamepads?.bind(navigator);
   function frame(now) {
     let dt = (now - last) / 1000;
     last = now;
     if (dt > 0) app.fps = 0.95 * app.fps + 0.05 / dt;
-    let pad = Array.from(navigator.getGamepads?.() || []).find(Boolean);
+    let pad;
+    if (readGamepads) {
+      try {
+        pad = Array.from(readGamepads()).find(Boolean);
+      } catch {
+        readGamepads = undefined;
+        console.warn("Gamepad erişimi kapalı. Klavye ve fare kullanılabilir.");
+      }
+    }
     let modal = app.dialog.open || app.s.node;
     app.navigate(pad);
     if (!modal) input.poll(pad);

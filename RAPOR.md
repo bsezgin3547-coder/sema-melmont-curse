@@ -1,6 +1,6 @@
 # Sema Melmont Curse — Güncel durum
 
-Ghost Engine ile hazırlanan altı sahneli sandbox tarayıcıda oynanabiliyor. Görev 02’de 24 otomatik test, üretim build’i ve Chromium kontrolleri geçti.
+Ghost Engine ile hazırlanan altı sahneli sandbox tarayıcıda oynanabiliyor. Node 24 ile 24 test ve üç Chromium senaryosu geçti. Üretim paketi `dist/`, F2 içeren statik geliştirme paketi `dist-dev/` altında oluşturuluyor.
 
 ## Tamamlanan sistemler
 
@@ -11,8 +11,9 @@ Ghost Engine ile hazırlanan altı sahneli sandbox tarayıcıda oynanabiliyor. G
 
 ## Açık sorunlar
 
+- Geliştirme adresinin yayını için gerçek Cloudflare Access doğrulaması bekleniyor.
 - Eski rig dosyaları ve fiziksel gamepad uyumluluğu henüz doğrulanmadı.
 - Animasyon harmanlama, genel davranış grafiği ve eski kayıt dönüşümleri eksik.
 - Nihai hikâye, görseller, dua tasarımları ve canlı ses üretimi bekliyor.
 
-[Son ayrıntılı rapor — Görev 02](raporlar/rapor_002.md)
+[Son ayrıntılı rapor — Görev 004](raporlar/rapor_003.md)

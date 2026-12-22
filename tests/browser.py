@@ -10,13 +10,20 @@ class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-def check(browser, url, dev):
+def check(browser, url, dev, static=False):
     p = browser.new_page(viewport={"width":1280,"height":800})
     p.set_default_timeout(3500)
     errors=[]
     p.on("pageerror", lambda e: errors.append(str(e)))
     p.on("console", lambda m: errors.append(m.text) if m.type=="error" else None)
+    if static:
+        p.add_init_script("""Object.defineProperty(navigator, 'getGamepads', {
+          value() { throw new DOMException('Denied', 'SecurityError') }
+        })""")
     p.goto(url)
+    for entry in p.request.get(url + "/manifest.json").json():
+        response = p.request.get(url + "/" + entry["path"])
+        assert response.ok and response.body(), entry["path"]
     p.wait_for_selector("footer b")
     key=p.keyboard.press
     def click(name):
@@ -67,7 +74,11 @@ def check(browser, url, dev):
         key("F2")
         click("ElevenLabs · Mock")
         click("Eksikleri üret")
-        p.wait_for_selector("audio")
+        audio = p.wait_for_selector("audio")
+        assert audio.get_attribute("src")
+        p.wait_for_function("document.querySelector('audio').readyState >= 1")
+        click("Eksikleri üret")
+        p.get_by_text("Önbellek", exact=True).first.wait_for()
         close()
         key("F2")
         click("İçerik editörü")
@@ -122,7 +133,11 @@ def check(browser, url, dev):
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which("chromium"))
     check(browser,"http://127.0.0.1:4173",True)
-    with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory="dist")) as server:
-        Thread(target=server.serve_forever,daemon=True).start()
-        check(browser,"http://127.0.0.1:"+str(server.server_port),False)
-        server.shutdown()
+    for directory, dev in [("dist", False), ("dist-dev", True)]:
+        handler = partial(Quiet, directory=directory)
+        with ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
+            Thread(target=server.serve_forever,daemon=True).start()
+            try:
+                check(browser,"http://127.0.0.1:"+str(server.server_port),dev,static=True)
+            finally:
+                server.shutdown()
