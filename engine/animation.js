@@ -1,0 +1,128 @@
+import { body } from "./core.js";
+export function entity(data, type, x, y) {
+  let t = data.types[type];
+  return {
+    ...structuredClone(t),
+    ...body(x, y, t.w, t.h),
+    type,
+    origin: x,
+    max: t.hp,
+    cool: 0,
+    immune: 0,
+    bound: 0,
+    phase: 1,
+    state: "idle",
+    age: 0,
+  };
+}
+export function play(p, clip) {
+  p.clip = clip;
+  p.time = 0;
+  p.started = false;
+  p.hidden = new Set();
+}
+export const duration = (c) => c.frames.length / c.fps;
+export function advance(p, dt, emit) {
+  let c = p.clip;
+  if (!c) return;
+  let len = duration(c),
+    end = p.time + dt * (c.speed ?? 1);
+  for (
+    let n = Math.floor(p.time / len);
+    n <= Math.floor(end / len) && (n === 0 || c.loop);
+    n++
+  ) {
+    for (let e of c.events) {
+      let t = n * len + e.time;
+      if ((!p.started || t > p.time) && t <= end) {
+        if (e.kind === "hidePart") p.hidden.add(e.slot);
+        else if (e.kind === "showPart") p.hidden.delete(e.slot);
+        else emit(e);
+      }
+    }
+  }
+  p.started = true;
+  p.time = c.loop ? end : Math.min(len, end);
+}
+export function pose(bones, frame) {
+  let result = {};
+  for (let b of bones) {
+    let parent = b.parent ? result[b.parent] : { x: 0, y: 0, a: 0 };
+    if (!parent || Object.hasOwn(result, b.id))
+      throw Error("Kemik sırası / döngü");
+    let [x, y, a] = frame[b.id] ?? b.transform;
+    result[b.id] = {
+      x: parent.x + x * Math.cos(parent.a) - y * Math.sin(parent.a),
+      y: parent.y + x * Math.sin(parent.a) + y * Math.cos(parent.a),
+      a: parent.a + (a * Math.PI) / 180,
+    };
+  }
+  return result;
+}
+export function visual(c, p, data, media, mode) {
+  let clip = p.clip || data.clips.idle;
+  let index = Math.floor((p.time ?? p.age) * clip.fps);
+  let f =
+    clip.frames[
+      clip.loop
+        ? index % clip.frames.length
+        : Math.min(index, clip.frames.length - 1)
+    ];
+  if (mode === "sprite") {
+    let im = media[f.image || clip.image];
+    if (
+      !im ||
+      im.width < f.rect[0] + f.rect[2] ||
+      im.height < f.rect[1] + f.rect[3]
+    )
+      return false;
+    c.drawImage(
+      im,
+      ...f.rect,
+      -f.foot[0] * clip.scale,
+      -f.foot[1] * clip.scale,
+      f.rect[2] * clip.scale,
+      f.rect[3] * clip.scale,
+    );
+    return true;
+  }
+  if (mode !== "rig") return false;
+  let rig = data.rig,
+    b = pose(rig.bones, f.pose || {});
+  if (rig.parts.some((s) => !media[s.image])) return false;
+  for (let s of [...rig.parts].sort((a, b) => a.z - b.z)) {
+    if (p.hidden?.has(s.slot)) continue;
+    let t = b[s.bone];
+    c.save();
+    c.translate(t.x, t.y);
+    c.rotate(t.a);
+    c.drawImage(
+      media[s.image],
+      ...s.rect,
+      -s.pivot[0],
+      -s.pivot[1],
+      s.rect[2],
+      s.rect[3],
+    );
+    c.restore();
+  }
+  return true;
+}
+export async function loadMedia(list) {
+  let media = {};
+  await Promise.all(
+    list
+      .filter((a) => a.type === "image")
+      .map(async (a) => {
+        let im = new Image();
+        im.src = "/" + a.path;
+        try {
+          await im.decode();
+          media[a.id] = im;
+        } catch {
+          console.warn("Eksik görsel", a.id);
+        }
+      }),
+  );
+  return media;
+}
