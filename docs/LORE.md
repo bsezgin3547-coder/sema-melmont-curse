@@ -57,3 +57,9 @@ Portreler karakter başına sabit ifade havuzundan seçilir; her replik için ye
 Bölüm 1 sonrası ikinci yaş diyaloğunun ardından yine battaniyeye sarılı çocuk görünür. Seçenekler: 'Hey çocuk sen iyi misin?', 'Arabada başka yer yok devam edelim.', 'Yetimhaneye döndü mk.' İlk seçenekte battaniyeden ghoul çıkar, Sema hafif yaralanır ve can kaybeder. Diğer seçeneklerde yolculuk devam eder. Hasar miktarı ve saldırı sonrası akış açık.
 
 Sonraki at arabası yolculuğunda Arnin 'Sema onee-san, KOTOR ne demek?' diye sorar. Dört cevap: 'Bilmiyorum', 'Bu çağın sorusu değil', '2 dk sus Arnin', 'Pantolon markası, yanlış yazmışlar doğrusu Koton'. Diyalog seçenek sayısı sabit üçle sınırlandırılmaz. Ek replikler ve Japonca çeviriler henüz taslaktır.
+
+## Prolog ve köy döngüsü düzeltmeleri
+
+Arnin yetimdir; ilk karşılaşmada ailesinin olmadığı belirtilir. Arabadaki kişilerin kimliği ve kesin replikler henüz kesinleştirilmedi. Oyuncu ilk karşılaşmada yoluna devam etmeyi seçerse Arnin arabanın peşinden koşar ve Sema durur; hikâye ilk karşılaşmaya bağlanır. Görev tamamlandığında muhtar ödül verir. Sema genellikle görevden sonra köyün hanında bir gece kalır, ardından yolculuğa devam eder.
+
+At arabası sağa ilerler. Sema sağda sürücü koltuğunda, Arnin solda arabanın içinden başını uzatır. At arabası diyaloglarında varsayılan portre konumları Arnin sol üst (sağa bakış), Sema sağ üst (sola bakış); sahneye göre değişebilir. Bu düzen önceki ters yerleşim taslaklarının yerine geçer.
