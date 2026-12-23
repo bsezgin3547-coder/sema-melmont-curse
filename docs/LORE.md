@@ -75,3 +75,7 @@ Nalenia girişine Sema cevapları kullanıcı tarafından beğenildi: 1. O zaman
 ## Kesin boss dağılımı — güncelleme
 
 Prolog: Spriggan mini boss; sonrasında farklı renk/güç varyasyonlarıyla normal elite enemy olarak tekrar kullanılabilir, ana boss değildir. Arc I dört ana boss: The Plague Doctor, Üç Cadı, Radanan, Lacrimosa (sıralama henüz taslak); ardından Daelish karşılaşması. Arc II ruhlar diyarının bekçisi Cellat Snough. Arc III komutanlar Sir Woof ve Nalenia, ardından Petyr Daelish final bossu. Bu dağılım önceki aday dağılımlarının yerine geçer. Görev veren kişi her bölümde muhtar olmak zorunda değildir; kraliçe ve başka NPC'ler de görev verebilir. Bölüm isimleri, görev hikâyeleri ve diyaloglar henüz taslak.
+
+## İhanet, final seçimi ve isim seçimi
+
+Arc I finalinde dönüşüm Daelish'in taht salonunda gerçekleşir, yol kenarında değil. Sema 'Kaçtın mı?' der; arkasındaki Arnin ciddileşerek 'Çok gürültü yapıyorsun, Sema. Kimsenin kaçtığı yok.' der (önceki diyalog taslağı). Arnin kolyedeki ruh gücünü çekerek Daelish formuna dönüşür; eksik serçe parmak kimliğini doğrular. Arc II'de eski dojo ustası ruhlar diyarından kaçışta Sema'ya yardım eder. Finalde Sema Daelish'i öldürmek üzereyken Daelish Arnin formuna dönerek masum bir çocuk gibi ağlar. Üç cevap seçeneği sunulur; Arnin'e kıyamama seçilirse Sema ölür ve oyun bu sonla biter. Diğer seçenekler henüz belirlenmedi. Oyun başlangıcında oyuncu Sema veya Sera adını seçebilir; isim diyalog ve Japonca seslendirmede uyarlanır.
