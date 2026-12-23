@@ -29,3 +29,9 @@ Hedef oyun süresi 2–4 saat. Sema'nın geçmişi ve bossların geçmişleri de
 ## Bölüm sunumu
 
 Her bölümün adı ve özel giriş müziği vardır. At arabası parallax sahnesinde bölüm başlığı gösterilir (ör. Bölüm 1 — Veba Köyü). Başlık kaybolunca Sema-Arnin diyaloğu başlar. Ardından köyde bilgi ve görev alma, savaş haritası, köye dönüş, at arabasında bölüm sonu ve yeni bölüm başlığı döngüsü gelir. Bu döngü özellikle ilk arc için tanımlıdır; diğer arcların ayrıntılı akışı henüz belirlenmedi.
+
+## Karşılaşma kapsamı ve sahne yazımı
+
+Birinci arc dört boss içerir; arc sonunda Daelish Sema'yı öldürür. İkinci arc ruhlar âlemindeki haritadan kaçış ve bir bekçi boss içerir. Üçüncü arc iki komutan ve Daelish finalinden oluşur. İlk Daelish karşılaşmasının oynanış biçimi henüz kesinleştirilmedi.
+
+Animasyonlu ara sahneler birkaç görselden oluşur; görsel tarzı kullanıcı tarafından ayrıca belirlenecek. Diyaloglarda Sema ve Arnin'in yüz ifadeleri chatbox üstünde, sol ve sağ üst konumlarda gösterilir; konumlar değişebilir. Diyalog satırlarında ifade, sağ/sol bakış yönü ve portre konumu belirtilir; gerekli ifade listesi ve sayısı diyaloglardan çıkarılır. Kesin portre sayısı ve teknik veri şeması henüz onaylanmadı.
