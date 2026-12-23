@@ -2,7 +2,7 @@
 
 ## Sema
 
-Kızıl saçlı kılıç savaşçısı Sema 30 yaşındadır, ancak 27 olduğunu söyler. Lakabı **Akagami no Onna Kenshi**. Çocukken Kenshi okulunu hayaletlerin iblis lordu yok eder. Sema kurtulur ve intikam almak için hayalet avcısı olur. Savaşta okulun ustası iblisi mühürler ve iblisin serçe parmağını keser. Mühür yıllar içinde iblisin gücünü tüketerek onu ölüme mahkûm eder.
+Kızıl saçlı kılıç savaşçısı Sema 30 yaşındadır, ancak 27 olduğunu söyler. Lakabı **Akagami no Onna Kenshi**. Sema bir kılıç dojosunda yetişmiş yetim bir çocuktur; anne ve babası ayrıca işlenmez. 20 yıldan fazla önce Oburluk iblisi dojoya saldırır. Sema dojoda kullanılması yasak olan Muramasa kılıcını alıp kaçar ve ilerleyen yıllarda intikam almak için hayalet avcısı olur. Savaşta okulun ustası iblisi mühürler ve iblisin serçe parmağını keser. Mühür yıllar içinde iblisin gücünü tüketerek onu ölüme mahkûm eder.
 
 Sema at arabasıyla köyler arasında gezer. Hanlarda, muhtarlardan ve diğer köylülerden bilgi toplar. Bir görev dönüşünde yol kenarında korkmuş bir çocukla karşılaşır. Arnin, ailesinin kaybolduğunu söyler. Boynundaki muskanın annesinden kaldığını anlatır.
 
@@ -14,4 +14,18 @@ Finale kadar Arnin masum ve sevilebilir bir yol arkadaşı olarak kalır. İpuç
 
 ## Açık tasarım konuları
 
-Gerçek isim belirlenmedi. Gerçek form için Petyr Baelish benzeri aristokrat ve manipülatif bir tavır düşünülüyor. Kılıç Veilcleaver, maske Veil Mask ve kırbaç Soulbinder çalışma adlarıdır. Dua adları Revelation, Binding, Sanctuary, Silence, Purification ve Requiem. Tam hikâye ve diyaloglar sonraki aşamaya ait.
+Gerçek formun adı Petyr Daelish; görünüşü Petyr Baelish parodisidir. Kılıcın adı Muramasa (eski çalışma adı Veilcleaver); maske Veil Mask ve kırbaç Soulbinder çalışma adlarıdır. Dua adları Revelation, Binding, Sanctuary, Silence, Purification ve Requiem. Tam hikâye ve diyaloglar sonraki aşamaya ait.
+
+## Hikâye kapsamı ve ilişki
+
+Hedef oyun süresi 2–4 saat. Sema'nın geçmişi ve bossların geçmişleri derinlemesine işlenmez. Bossların çoğu parodi, bazıları özgün tasarımdır. Sema ve Arnin abla-kardeş gibi ilişki kurar. Sema bazen huysuz abla gibi cevap verir; Arnin sevimli, Armin gibi zeki, zaman zaman plan ve fikir üreten bir çocuktur. Genel hikâye diyalogları bu ikili üzerinden ilerler.
+
+## Üç arc
+
+1. Ana ve en uzun arc: Sema ve Arnin birlikte yolculuk eder. Arc sonunda Arnin Petyr Daelish'e dönüşür ve savaşta Sema'yı öldürür.
+2. Ruhlar âleminden kaçış: Dojo ustası Sema'nın kaçmasına yardım eder. Sema dünyaya ruh olarak döner.
+3. Sema Daelish'in iki komutanını öldürür; bunlardan biri Malenia parodisi Nalenia'dır. Ardından finalde Daelish'i öldürür. Diğer komutan henüz belirlenmedi.
+
+## Bölüm sunumu
+
+Her bölümün adı ve özel giriş müziği vardır. At arabası parallax sahnesinde bölüm başlığı gösterilir (ör. Bölüm 1 — Veba Köyü). Başlık kaybolunca Sema-Arnin diyaloğu başlar. Ardından köyde bilgi ve görev alma, savaş haritası, köye dönüş, at arabasında bölüm sonu ve yeni bölüm başlığı döngüsü gelir. Bu döngü özellikle ilk arc için tanımlıdır; diğer arcların ayrıntılı akışı henüz belirlenmedi.
