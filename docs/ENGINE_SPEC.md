@@ -87,3 +87,7 @@ Kalıcı aktarım yalnız izinli veri alanlarından fark üretir. Şema denetimi
 ## X01 · Editörler
 
 Harita editörü geometri, eğim, kapı, spawn, grapple ve trigger düzenler. Varlık editörü düşman ve NPC profillerini bağlar. Animasyon editörü olay ve hitbox pencerelerini aynı zaman ekseninde gösterir. Diyalog ve görev editörü düğüm ve koşul bağlantılarını denetler. JSON import önce geçici modelde doğrulanır. Export aynı şema ve manifest denetiminden geçer. Eski Python araçları sağlanınca yalnız referans olarak incelenecek.
+
+### Sandbox ekran koordinatları
+
+Mantıksal görünüm 540 birim yüksekliğindedir. Genişliği viewport oranından hesaplanır. Canvas piksel tamponu CSS boyutu ve cihaz piksel oranına göre yenilenir. Kamera ve HUD aynı eşit eksenli ekran ölçeğini paylaşır. Kamera dünya koordinatlarına uygulanır, HUD kamera dönüşümünden sonra ekran koordinatlarında çizilir. Sema için varsayılan yakınlık 2,1 ve görünür yükseklik oranı 60 × 2,1 / 540’tır.

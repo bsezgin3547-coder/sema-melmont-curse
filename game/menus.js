@@ -12,6 +12,7 @@ export function menus(app) {
   let { dialog, input, mixer } = app;
   function guide() {
     let root = document.querySelector("#guide");
+    if (!root) return;
     root.replaceChildren();
     for (let [i, a] of actions.entries()) {
       let code = input.bindings[input.profile][a];
@@ -111,9 +112,29 @@ export function menus(app) {
     el(box, "p", w.negative.map((a) => a.stat + " " + a.value).join(" / "));
     act("Çevir · " + cost(s), () => spin(s));
   };
+  async function fullscreen() {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch {
+      el(app.open("Tam ekran"), "p", "Tarayıcı bu görünümde tam ekrana izin vermiyor.");
+    }
+  }
+  window.addEventListener("keydown", e => {
+    if (e.code === "F4" && !e.repeat) { e.preventDefault(); fullscreen(); }
+  });
   app.pause = () => {
     let box = app.open("Duraklatıldı"),
       status = el(box, "p");
+    button(box, "Tam ekran · F4", fullscreen);
+    button(box, "Çanta", app.inventory);
+    button(box, "Harita", app.maps);
+    button(box, "Yardım", () => {
+      const help = app.open("Sema Melmont Curse");
+      el(help, "p", "Ghost Engine · F4 tam ekran");
+      el(help, "div").id = "guide";
+      guide();
+    });
     button(box, "Kaydet", () => {
       try {
         save(localStorage, app.s, input, mixer);
@@ -224,8 +245,6 @@ export function menus(app) {
     talk.querySelector("button").focus();
   };
   for (let [id, f] of [
-    ["bag", app.inventory],
-    ["map", app.maps],
     ["pause", app.pause],
   ])
     document.getElementById(id).onclick = () => {

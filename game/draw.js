@@ -54,7 +54,7 @@ export function draw(app) {
   for (let t of map.travel ? [] : [...s.actors, p]) {
     if (
       t.x < camera.x - 100 ||
-      t.x > camera.x + 960 / camera.zoom + 100 ||
+      t.x > camera.x + camera.width / camera.zoom + 100 ||
       (t.spirit && !t.bound && !t.reveal && !p.mask && !app.debug)
     )
       continue;
@@ -100,6 +100,9 @@ export function draw(app) {
   }
   c.restore();
   c.fillStyle = "#100d20bf";
+  const hudScale = Math.min(1, camera.width / 650);
+  c.save();
+  c.scale(hudScale, hudScale);
   c.fillRect(18, 18, 231, 73);
   c.fillStyle = "#fff0db";
   c.fillText("CAN " + p.hp + "　·　RUH " + p.souls, 133, 41);
@@ -115,18 +118,20 @@ export function draw(app) {
   c.textAlign = "right";
   c.fillStyle = "#ffebc9";
   c.font = "24px Georgia";
-  c.fillText(map.name, 932, 46);
+  c.fillText(map.name, camera.width / hudScale - 20, 46);
   c.font = "15px system-ui";
   let y = 75;
   for (let [id, q] of Object.entries(s.quests)) {
     let a = s.data.quests[id];
     c.fillText(
       a.name + " · " + (q.paid ? "Tamamlandı" : a.stages[q.stage].label),
-      932,
+      camera.width / hudScale - 20,
       y,
     );
     y += 21;
   }
+  c.textAlign = "center";
+  c.restore();
   c.textAlign = "center";
   let near = nearby(s);
   let label = map.travel
@@ -145,8 +150,9 @@ export function draw(app) {
         : p.mask
           ? "Maske açık · Dua ile ruhları bağla"
           : "",
-    480,
-    510,
+    camera.width / 2,
+    490,
+    camera.width - 16,
   );
   c.restore();
 }

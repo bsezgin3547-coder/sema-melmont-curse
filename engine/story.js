@@ -52,10 +52,10 @@ export function drawMovie(c, s, media) {
     u = s.movie.time / v.seconds;
   c.save();
   c.fillStyle = "#070610";
-  c.fillRect(0, 0, 960, 540);
+  c.fillRect(0, 0, s.camera.width, 540);
   c.globalAlpha = Math.min(1, u * 6, (1 - u) * 6);
   let im = media[v.image];
-  c.translate(480 + v.pan * (u - 0.5), 230);
+  c.translate(s.camera.width / 2 + v.pan * (u - 0.5), 230);
   c.scale(1 + u * v.zoom, 1 + u * v.zoom);
   if (im) c.drawImage(im, -120, -90, 240, 180);
   else {
@@ -66,7 +66,7 @@ export function drawMovie(c, s, media) {
   c.fillStyle = "#fff1db";
   c.textAlign = "center";
   c.font = "22px Georgia";
-  c.fillText(v.textTr, 480, 428);
+  c.fillText(v.textTr, s.camera.width / 2, 428, s.camera.width - 12);
   c.font = "14px sans-serif";
-  c.fillText("E  ·  Atla", 480, 473);
+  c.fillText("E  ·  Atla", s.camera.width / 2, 473);
 }

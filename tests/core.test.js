@@ -53,7 +53,8 @@ test("input edges and disconnect", () => {
 });
 test("camera bound", () => {
   let c = new Camera();
-  c.follow({ x: 1200 }, { width: 1400 }, 0);
+  c.zoom = 1;
+  c.follow({ x: 1200, y: 460 }, { width: 1400 }, 0);
   assert.deepEqual(c.world(0, 0), [440, 0]);
 });
 test("automatic pad switch, disconnect and keyboard fallback", () => {
@@ -65,4 +66,15 @@ test("automatic pad switch, disconnect and keyboard fallback", () => {
   i.poll(null);
   assert.equal(i.profile, 1);
   assert.equal(i.dir, 0);
+});
+
+test("resized camera maps a shaken, zoomed point back to world coordinates", () => {
+  const camera = new Camera();
+  camera.width = 720;
+  camera.shake = 2;
+  camera.follow({ x: 1390, y: 450 }, { width: 1400 }, 0);
+  assert.equal(camera.x + camera.width / camera.zoom, 1400);
+  const x = (1390 - camera.x) * camera.zoom + camera.offset;
+  const y = (450 - camera.y) * camera.zoom;
+  assert.deepEqual(camera.world(x, y), [1390, 450]);
 });
