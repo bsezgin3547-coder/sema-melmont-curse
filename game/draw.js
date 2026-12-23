@@ -42,13 +42,14 @@ export function draw(app) {
     c.fillText("✦", x, y + 5);
   }
   for (let a of s.areas) {
-    c.fillStyle = "#b1f86a";
-    c.fillRect(a.x - 46, a.y - 5, 92, 6);
+    const r = a.radius ?? 46;
+    c.fillStyle = a.color || "#b1f86a";
+    c.fillRect(a.x - r, a.y - 5, 2 * r, 6);
   }
   for (let a of [...s.shots, ...s.effects]) {
     c.fillStyle = a.color;
     c.beginPath();
-    c.arc(a.x, a.y, a.vx ? 7 : 18, 0, 7);
+    c.arc(a.x, a.y, a.radius ?? (a.vx ? 7 : 18), 0, 7);
     c.fill();
   }
   for (let t of map.travel ? [] : [...s.actors, p]) {
@@ -59,7 +60,7 @@ export function draw(app) {
     )
       continue;
     c.save();
-    c.translate(t.x, t.y);
+    c.translate(t.x - (t.moved || 0), t.y);
     c.scale(t.face, 1);
     if (t.immune) c.globalAlpha = 0.6;
     if (!visual(c, t, s.data, media, app.mode, app.runFps)) {
@@ -76,6 +77,7 @@ export function draw(app) {
       }
     }
     c.restore();
+    if (t.brain && (!t.hp || t.untargetable > 0)) continue;
     c.fillStyle = "#fff1d8";
     c.fillText(
       t === p ? p.name : (t.name || t.type) + (t.phases ? " · " + t.phase : ""),

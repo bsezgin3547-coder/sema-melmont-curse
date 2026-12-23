@@ -1,6 +1,8 @@
 import { move } from "./core.js";
 import { hurt, fire, tick } from "./combat.js";
+import { act } from "./actor.js";
 export function think(s, t, dt) {
+  if (t.brain) return act(s, t, dt);
   tick(t, dt);
   let dx = s.p.x - t.x,
     d = Math.abs(dx),

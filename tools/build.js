@@ -2,8 +2,15 @@ import fs from "node:fs";
 import { dirname } from "node:path";
 import { manifest } from "./manifest.js";
 import { validate } from "../engine/validate.js";
+import { merge } from "../engine/packs.js";
 const files = manifest();
-validate(JSON.parse(fs.readFileSync("game/project.json")));
+const json = (path) => JSON.parse(fs.readFileSync(path));
+validate(
+  merge(
+    json("game/project.json"),
+    files.filter((f) => f.path.startsWith("game/packs/")).map((f) => json(f.path)),
+  ),
+);
 const scripts = ["game", "engine"].flatMap((dir) =>
   fs
     .readdirSync(dir, { recursive: true })

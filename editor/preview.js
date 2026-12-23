@@ -23,7 +23,7 @@ export function preview(box, section, area, data, media, status) {
       }
       if (section === "maps") mapEditor(output, value, update);
       else if (section === "clips")
-        clipEditor(output, value, data, media, update);
+        clipEditor(output, value, data, media, update, data.clips[item.value]?.tracks);
       else fields(output, value, update);
     } catch {
       el(output, "small", "Önizleme için veriyi tamamla");
@@ -125,7 +125,7 @@ function mapEditor(root, m, update) {
   paint();
   el(root, "small", "Noktaları sürükle · yeni nesneleri JSON ile ekle");
 }
-function clipEditor(root, clip, data, media, update) {
+function clipEditor(root, clip, data, media, update, tracks) {
   let canvas = el(root, "canvas");
   canvas.width = 760;
   canvas.height = 155;
@@ -143,7 +143,7 @@ function clipEditor(root, clip, data, media, update) {
     c.save();
     c.translate(130, 140);
     c.scale(2, 2);
-    visual(c, { clip, time }, data, media, "rig");
+    visual(c, { clip: tracks ? { ...clip, tracks } : clip, time }, data, media, "rig");
     for (let a of clip.events)
       if (a.kind === "hit" && time >= a.time) {
         c.strokeStyle = "#ff7777";

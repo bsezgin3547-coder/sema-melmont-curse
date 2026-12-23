@@ -22,7 +22,26 @@ export function play(p, clip) {
   p.started = false;
   p.hidden = new Set();
 }
-export const duration = (c) => c.frames.length / c.fps;
+export const duration = (c) => c.duration ?? c.frames.length / c.fps;
+// A keyed channel is a constant or a flat [time, value, ...] list. null hides the part.
+export function channel(keys, time) {
+  if (!Array.isArray(keys)) return keys;
+  let i = 0;
+  while (i + 2 < keys.length && keys[i + 2] <= time) i += 2;
+  let [t0, v0, t1, v1] = keys.slice(i, i + 4);
+  if (t1 === undefined || time <= t0 || v0 === null || v1 === null) return v0;
+  return v0 + ((v1 - v0) * (time - t0)) / (t1 - t0);
+}
+export function sampleTracks(rig, clip, time) {
+  const t = clip.loop ? time % clip.duration : Math.min(time, clip.duration),
+    result = {};
+  for (let b of rig.bones) {
+    const track = clip.tracks[b.id];
+    const [x, y, a] = track ? track.map((k) => channel(k, t)) : b.transform;
+    if (x !== null) result[b.id] = { x, y, a: (a * Math.PI) / 180 };
+  }
+  return result;
+}
 export function advance(p, dt, emit) {
   let c = p.clip;
   if (!c) return;
@@ -100,7 +119,7 @@ function tinted(mask, color) {
 }
 export function visual(c, p, data, media, mode, runFps) {
   // Locomotion artwork is sampled independently of the combat event timeline.
-  if (mode === "auto") mode = p.idleClip ? "sprite" : "box";
+  if (mode === "auto") mode = p.idleClip ? "sprite" : p.brain ? "rig" : "box";
   if (mode === "box") return false;
   const locomotion = mode === "sprite" && p.runClip;
   const running = locomotion && p.runTime > 0;
@@ -108,6 +127,7 @@ export function visual(c, p, data, media, mode, runFps) {
     ? data.clips[running ? p.runClip : p.idleClip]
     : p.clip || data.clips[p.idleClip] || data.clips.idle;
   if (!clip) return false;
+  if (clip.tracks) return mode !== "box" && drawTracks(c, p, data, media, clip);
   const time = locomotion ? p.runTime || 0 : p.clip ? p.time : p.age;
   const index = Math.floor(time * (running ? runFps ?? clip.fps : clip.fps));
   let f =
@@ -176,6 +196,32 @@ export function visual(c, p, data, media, mode, runFps) {
       );
     c.restore();
   }
+  return true;
+}
+function drawTracks(c, p, data, media, clip) {
+  const rig = data.rigs?.[clip.rig];
+  if (!rig || (p.rig && p.rig !== clip.rig)) return false;
+  const chosen = rig.parts.map((a) => ({ ...a, ...a.variants?.[p.parts?.[a.slot]] }));
+  if (chosen.some((s) => !media[s.image])) return false;
+  const bones = sampleTracks(rig, clip, p.time || 0);
+  c.save();
+  if (clip.clipGround !== undefined) {
+    c.beginPath();
+    c.rect(-2000, -2000, 4000, 2000 + clip.clipGround);
+    c.clip();
+  }
+  for (let s of chosen.sort((a, b) => a.z - b.z)) {
+    const t = bones[s.bone];
+    if (!t || p.off?.includes(s.slot) || p.hidden?.has(s.slot) || clip.hide?.includes(s.slot))
+      continue;
+    c.save();
+    c.translate(t.x, t.y);
+    c.rotate(t.a);
+    if (s.scale) c.scale(...s.scale);
+    c.drawImage(media[s.image], ...s.rect, -s.pivot[0], -s.pivot[1], s.rect[2], s.rect[3]);
+    c.restore();
+  }
+  c.restore();
   return true;
 }
 export async function loadMedia(list) {

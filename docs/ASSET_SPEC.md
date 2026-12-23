@@ -77,3 +77,10 @@ Yukarıdaki sözleşmeler hedef tasarımdır. Şu an yüklenen biçimin çalış
 Varlık tanımındaki `idleClip` sabit duruşu, isteğe bağlı `runClip` yatay yer değiştirme sırasında örneklenen döngüyü seçer. Her sabit adımda ölçülen hareket, döngünün zamanını ilerletir. Durmak veya sahneye girmek zamanı sıfırlar. Varsayılan `auto` görünümü oyuncunun hareket klibini örneklerken saldırı klibinin olay saati bağımsız ilerler.
 
 Sema için yaklaşık 163 cm boyun dünya karşılığı mevcut 60 piksel yüksekliğe göre seçildi. Idle kaynağında görünür yükseklik 1408 pikseldir. Koşu atlasında tüm kareler 0,145 dünya pikseli/kaynak pikseli ölçeğini ve y=395 zemin çizgisini paylaşır. Böylece koşarken eğilen gövde ve havalanan ayak kaynak görseldeki yükseklik farklarını korur. Yatay pivot, değişen saç ve bacak genişliğinden bağımsız olarak yüzün ön kenarına göre hizalanır. Ayak noktası sprite çiziminin pivotudur.
+
+## İçerik paketleri ve rig düşmanları
+
+- `game/packs/*.json` kayıtları `schemaVersion` 1, `id`, `type: "pack"` ve isteğe bağlı `rigs`, `clips`, `types`, `shots` sözlükleri taşır. Aynı kimlik iki pakette tanımlanamaz. Proje dosyasındaki kayıt paketi geçersiz kılar.
+- Anahtarlı klip `rig`, `duration`, `tracks`, `events` taşır ve `frames` istemez. `tracks[kemik]` `[x, y, açı]` kanallarıdır. Kanal sabit sayı veya `[zaman, değer, ...]` listesidir. `null` parçayı gizler. Ara değer doğrusaldır. `clipGround` zeminin altını kırpar, `hide` klip boyunca gizlenen slotlardır, `rootMove` klip süresince taşınan mesafedir.
+- `brain` taşıyan düşman `anims`, `attacks`, `walkSpeed` alanlarıyla yönetilir. İsteğe bağlı alanlar `equipment`, `weapons`, `weaponSlot`, `guard`, `sever`, `burrow`, `split`, `shots`. Seçilmeyen ekipman slotu `off` listesindedir. Hasar saldırı klibinin `hit` olayında uygulanır.
+- Eski rig paketleri `node tools/convert-rig.js <ölçek> <kimlik>=<klasör>/<rig.json> ...` ile dönüştürülür. Üretilen `rig.*.json` elle düzenlenmez. Denge değerleri `enemy-types.json` içindedir.

@@ -18,3 +18,8 @@
 - Node yerleşik HTTP, dosya ve test modülleri yeterli oldu. Playwright yalnızca bağımsız tarayıcı testi içindir.
 - Çark bedeli kilit sayısına göre doğrusal artar ve yukarı yuvarlanır. Soul Water aktif simülasyon zamanında azalır. Yeni iksir süreyi yenisiyle değiştirir. Bunlar sandbox varsayımlarıdır.
 - Ses sağlayıcısı aktarım işlevini dışarıdan alır. Yerel HTTP sunucusu yalnız mock sağlayıcıyı kurar. Böylece bir anahtar ortamda mevcut olsa bile test çalıştırmak ücretli bir çağrı başlatmaz.
+
+## Görev 007
+
+- Eski rig paketleri kare kare `baked` poz yerine sadeleştirilmiş anahtar karelerle saklanır. Aynı veri proje dosyasını onlarca MB büyütürdü. Konum sadeleştirme toleransı 0,02 birimdir.
+- Rig düşmanlarının davranışı `engine/actor.js` içindedir. `brain` taşımayan düşmanlar mevcut davranışı korur.
