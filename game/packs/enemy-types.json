@@ -1,0 +1,592 @@
+{
+ "schemaVersion": 1,
+ "id": "enemy-types",
+ "type": "pack",
+ "types": {
+  "ghoul.standard": {
+   "name": "Ghoul",
+   "role": "enemy",
+   "rig": "ghoul1",
+   "color": "#8aa06a",
+   "hp": 90,
+   "speed": 59,
+   "sight": 280,
+   "range": 40,
+   "damage": 10,
+   "delay": 1.0,
+   "loot": 40,
+   "w": 30,
+   "h": 44,
+   "idleTime": 2,
+   "patrolTime": 4,
+   "brain": {
+    "walkSpeed": 12,
+    "anims": {
+     "idle": "ghoul1.idle",
+     "walk": "ghoul1.walk",
+     "run": "ghoul1.run",
+     "hurt": "ghoul1.hurt",
+     "death": "ghoul1.death",
+     "idleMaimed": "ghoul1.idle_maimed",
+     "walkMaimed": "ghoul1.walk_maimed",
+     "runMaimed": "ghoul1.walk_maimed",
+     "deathMaimed": "ghoul1.death_maimed"
+    },
+    "attacks": [
+     {
+      "clip": "ghoul1.attack_claw"
+     },
+     {
+      "clip": "ghoul1.attack_double"
+     },
+     {
+      "clip": "ghoul1.attack_bite"
+     },
+     {
+      "clip": "ghoul1.attack"
+     },
+     {
+      "clip": "ghoul1.attack_leap_kick",
+      "min": 40
+     }
+    ],
+    "sever": [
+     {
+      "at": 0.6,
+      "part": "on_kol"
+     }
+    ]
+   },
+   "hurtbox": [
+    -18,
+    -34,
+    40,
+    34
+   ]
+  },
+  "ghoul.acid": {
+   "name": "Asit Ghoul",
+   "role": "enemy",
+   "rig": "ghoul3",
+   "color": "#b2ed75",
+   "hp": 110,
+   "speed": 25,
+   "sight": 300,
+   "range": 40,
+   "damage": 9,
+   "delay": 1.6,
+   "loot": 60,
+   "w": 46,
+   "h": 50,
+   "idleTime": 2,
+   "patrolTime": 4,
+   "brain": {
+    "walkSpeed": 7,
+    "anims": {
+     "idle": "ghoul3.idle",
+     "walk": "ghoul3.walk",
+     "run": "ghoul3.run",
+     "hurt": "ghoul3.hurt",
+     "death": "ghoul3.death",
+     "idleMaimed": "ghoul3.idle_maimed",
+     "walkMaimed": "ghoul3.walk_maimed",
+     "runMaimed": "ghoul3.walk_maimed",
+     "deathMaimed": "ghoul3.death_maimed"
+    },
+    "attacks": [
+     {
+      "clip": "ghoul3.attack_claw"
+     },
+     {
+      "clip": "ghoul3.attack_spit_ball",
+      "min": 45,
+      "range": 150
+     },
+     {
+      "clip": "ghoul3.attack_spit_rain",
+      "min": 60,
+      "range": 200
+     }
+    ],
+    "shots": {
+     "spit_ball": {
+      "id": "ghoul.acid-ball",
+      "range": 150,
+      "time": 0.78,
+      "arc": 16
+     },
+     "spit_rain": {
+      "id": "ghoul.acid-drop",
+      "count": 7,
+      "x1": 65,
+      "x2": 200,
+      "flight": 1.6
+     }
+    },
+    "sever": [
+     {
+      "at": 0.6,
+      "part": "on_kol"
+     }
+    ],
+    "poolTime": 3,
+    "effectColor": "#b2ed75"
+   },
+   "hurtbox": [
+    -24,
+    -36,
+    48,
+    36
+   ]
+  },
+  "ghoul.red": {
+   "name": "Kırmızı Ghoul",
+   "role": "enemy",
+   "rig": "ghoulred",
+   "color": "#b8524d",
+   "hp": 120,
+   "speed": 59,
+   "sight": 300,
+   "range": 40,
+   "damage": 12,
+   "delay": 1.0,
+   "loot": 70,
+   "w": 32,
+   "h": 46,
+   "idleTime": 2,
+   "patrolTime": 4,
+   "brain": {
+    "walkSpeed": 12,
+    "anims": {
+     "idle": "ghoulred.idle",
+     "walk": "ghoulred.walk",
+     "run": "ghoulred.run",
+     "hurt": "ghoulred.hurt",
+     "death": "ghoulred.death",
+     "idleMaimed": "ghoulred.idle_maimed",
+     "walkMaimed": "ghoulred.walk_maimed",
+     "runMaimed": "ghoulred.walk_maimed",
+     "deathMaimed": "ghoulred.death_maimed"
+    },
+    "attacks": [
+     {
+      "clip": "ghoulred.attack_claw"
+     },
+     {
+      "clip": "ghoulred.attack_double"
+     },
+     {
+      "clip": "ghoulred.attack_bite"
+     },
+     {
+      "clip": "ghoulred.attack"
+     },
+     {
+      "clip": "ghoulred.attack_leap_kick",
+      "min": 40
+     },
+     {
+      "clip": "ghoulred.bicak_saldir"
+     },
+     {
+      "clip": "ghoulred.attack_diken_top",
+      "min": 50,
+      "range": 110
+     }
+    ],
+    "guard": {
+     "clip": "ghoulred.diken_blok",
+     "chance": 0.35,
+     "every": 5,
+     "near": 60
+    },
+    "sever": [
+     {
+      "at": 0.6,
+      "part": "on_kol"
+     }
+    ],
+    "effectColor": "#d9605a"
+   },
+   "hurtbox": [
+    -18,
+    -34,
+    40,
+    34
+   ]
+  },
+  "ghoul.grave": {
+   "name": "Mezar Ghoul",
+   "role": "enemy",
+   "rig": "ghoulgrave",
+   "color": "#77705f",
+   "hp": 90,
+   "speed": 59,
+   "sight": 320,
+   "range": 40,
+   "damage": 10,
+   "delay": 1.0,
+   "loot": 40,
+   "w": 30,
+   "h": 44,
+   "idleTime": 2,
+   "patrolTime": 4,
+   "brain": {
+    "walkSpeed": 12,
+    "anims": {
+     "idle": "ghoulgrave.idle",
+     "walk": "ghoulgrave.walk",
+     "run": "ghoulgrave.run",
+     "hurt": "ghoulgrave.hurt",
+     "death": "ghoulgrave.death",
+     "idleMaimed": "ghoulgrave.idle_maimed",
+     "walkMaimed": "ghoulgrave.walk_maimed",
+     "runMaimed": "ghoulgrave.walk_maimed",
+     "deathMaimed": "ghoulgrave.death_maimed"
+    },
+    "attacks": [
+     {
+      "clip": "ghoulgrave.attack_claw"
+     },
+     {
+      "clip": "ghoulgrave.attack_double"
+     },
+     {
+      "clip": "ghoulgrave.attack_bite"
+     },
+     {
+      "clip": "ghoulgrave.attack"
+     },
+     {
+      "clip": "ghoulgrave.attack_leap_kick",
+      "min": 40
+     }
+    ],
+    "burrow": {
+     "down": "ghoulgrave.gom",
+     "move": "ghoulgrave.yer_alti_yuru",
+     "up": "ghoulgrave.cik",
+     "min": 130,
+     "exit": 35,
+     "every": 9
+    },
+    "split": {
+     "clip": "ghoulgrave.bol",
+     "at": 0.35,
+     "into": [
+      "ghoul.grave-front",
+      "ghoul.grave-back"
+     ]
+    },
+    "effectColor": "#9a8f6a"
+   },
+   "hurtbox": [
+    -18,
+    -34,
+    40,
+    34
+   ]
+  },
+  "ghoul.grave-front": {
+   "name": "Mezar Yarısı (ön)",
+   "role": "enemy",
+   "rig": "gravefront",
+   "color": "#77705f",
+   "hp": 35,
+   "speed": 16,
+   "sight": 260,
+   "range": 40,
+   "damage": 6,
+   "delay": 1.0,
+   "loot": 20,
+   "w": 30,
+   "h": 24,
+   "idleTime": 2,
+   "patrolTime": 4,
+   "brain": {
+    "walkSpeed": 16,
+    "anims": {
+     "idle": "gravefront.idle",
+     "walk": "gravefront.walk",
+     "run": "gravefront.walk",
+     "hurt": "gravefront.hurt",
+     "death": "gravefront.death"
+    },
+    "attacks": [
+     {
+      "clip": "gravefront.attack"
+     }
+    ]
+   },
+   "hurtbox": [
+    0,
+    -24,
+    28,
+    24
+   ]
+  },
+  "ghoul.grave-back": {
+   "name": "Mezar Yarısı (arka)",
+   "role": "enemy",
+   "rig": "graveback",
+   "color": "#77705f",
+   "hp": 35,
+   "speed": 20,
+   "sight": 260,
+   "range": 40,
+   "damage": 6,
+   "delay": 1.0,
+   "loot": 20,
+   "w": 26,
+   "h": 26,
+   "idleTime": 2,
+   "patrolTime": 4,
+   "brain": {
+    "walkSpeed": 16,
+    "anims": {
+     "idle": "graveback.idle",
+     "walk": "graveback.walk",
+     "run": "graveback.walk",
+     "hurt": "graveback.hurt",
+     "death": "graveback.death"
+    },
+    "attacks": [
+     {
+      "clip": "graveback.attack"
+     }
+    ]
+   },
+   "hurtbox": [
+    -22,
+    -26,
+    28,
+    26
+   ]
+  },
+  "skeleton": {
+   "name": "İskelet",
+   "role": "enemy",
+   "rig": "skeleton",
+   "color": "#d8d2c0",
+   "hp": 80,
+   "speed": 43,
+   "sight": 280,
+   "range": 40,
+   "damage": 12,
+   "delay": 0.9,
+   "loot": 50,
+   "w": 24,
+   "h": 62,
+   "idleTime": 2,
+   "patrolTime": 4,
+   "off": [
+    "arbalet"
+   ],
+   "brain": {
+    "walkSpeed": 11,
+    "anims": {
+     "idle": "skeleton.idle",
+     "walk": "skeleton.walk",
+     "run": "skeleton.run",
+     "hurt": "skeleton.hurt",
+     "death": "skeleton.death",
+     "idleArmed": "skeleton.idle_armed",
+     "walkArmed": "skeleton.walk_armed",
+     "runArmed": "skeleton.run_armed",
+     "draw": "skeleton.draw"
+    },
+    "attacks": [
+     {
+      "clip": "skeleton.attack_slash"
+     },
+     {
+      "clip": "skeleton.attack_thrust"
+     }
+    ],
+    "weaponSlot": "silah",
+    "weapons": {
+     "silah_kisa_kilic": {
+      "attacks": [
+       {
+        "clip": "skeleton.attack_slash"
+       },
+       {
+        "clip": "skeleton.attack_thrust"
+       }
+      ],
+      "reach": 0,
+      "damage": 10
+     },
+     "silah_uzun_kilic": {
+      "attacks": [
+       {
+        "clip": "skeleton.attack_slash"
+       },
+       {
+        "clip": "skeleton.attack_thrust"
+       }
+      ],
+      "reach": 5,
+      "damage": 12
+     },
+     "silah_gurz": {
+      "attacks": [
+       {
+        "clip": "skeleton.attack_slash"
+       }
+      ],
+      "reach": 2,
+      "damage": 15
+     },
+     "silah_mizrak": {
+      "attacks": [
+       {
+        "clip": "skeleton.attack_thrust"
+       }
+      ],
+      "reach": 32,
+      "damage": 12
+     },
+     "silah_balta": {
+      "attacks": [
+       {
+        "clip": "skeleton.attack_slash"
+       }
+      ],
+      "reach": 3,
+      "damage": 15
+     },
+     "silah_sopa": {
+      "attacks": [
+       {
+        "clip": "skeleton.attack_slash"
+       }
+      ],
+      "reach": 2,
+      "damage": 11
+     },
+     "silah_cekic": {
+      "attacks": [
+       {
+        "clip": "skeleton.attack_slash"
+       }
+      ],
+      "reach": 4,
+      "damage": 16
+     }
+    },
+    "equipment": {
+     "silah": [
+      "silah_kisa_kilic",
+      "silah_uzun_kilic",
+      "silah_gurz",
+      "silah_mizrak",
+      "silah_balta",
+      "silah_sopa",
+      "silah_cekic"
+     ],
+     "kalkan": [
+      "kalkan_yuvarlak",
+      "kalkan_dikdortgen",
+      "kalkan_damla",
+      "kalkan_metal",
+      null
+     ]
+    },
+    "guard": {
+     "clip": "skeleton.block",
+     "slot": "kalkan",
+     "chance": 0.4,
+     "every": 3,
+     "near": 60
+    }
+   }
+  },
+  "skeleton.crossbow": {
+   "name": "Arbaletli İskelet",
+   "role": "enemy",
+   "rig": "skeleton",
+   "color": "#c9c1ad",
+   "hp": 60,
+   "speed": 43,
+   "sight": 320,
+   "range": 40,
+   "damage": 10,
+   "delay": 1.4,
+   "loot": 50,
+   "w": 24,
+   "h": 62,
+   "idleTime": 2,
+   "patrolTime": 4,
+   "off": [
+    "silah",
+    "kalkan"
+   ],
+   "retreat": 70,
+   "brain": {
+    "walkSpeed": 11,
+    "anims": {
+     "idle": "skeleton.idle",
+     "walk": "skeleton.walk",
+     "run": "skeleton.run",
+     "hurt": "skeleton.hurt",
+     "death": "skeleton.death"
+    },
+    "attacks": [
+     {
+      "clip": "skeleton.shoot",
+      "range": 240
+     }
+    ],
+    "shots": {
+     "fire": {
+      "id": "skeleton.arrow"
+     }
+    }
+   }
+  }
+ },
+ "shots": {
+  "ghoul.acid-ball": {
+   "speed": 150,
+   "mouth": [
+    0,
+    0
+   ],
+   "vy": 0,
+   "gravity": 200,
+   "life": 3,
+   "damage": 9,
+   "area": 3,
+   "color": "#b2ed75",
+   "radius": 5
+  },
+  "ghoul.acid-drop": {
+   "speed": 100,
+   "mouth": [
+    0,
+    0
+   ],
+   "vy": 0,
+   "gravity": 260,
+   "life": 4,
+   "damage": 6,
+   "area": 1.4,
+   "color": "#b2ed75",
+   "radius": 2
+  },
+  "skeleton.arrow": {
+   "speed": 320,
+   "mouth": [
+    0,
+    0
+   ],
+   "vy": 0,
+   "gravity": 0,
+   "life": 1.2,
+   "damage": 10,
+   "color": "#f0e2b8",
+   "radius": 2
+  }
+ }
+}

@@ -9,11 +9,13 @@ Ghost Engine ile hazırlanan altı sahneli sandbox tarayıcıda oynanabiliyor. O
 - Savaş, düşman davranışları, boss fazları, harita geçişleri ve at arabası yolculuğu
 - Diyalog, görevler, sinematikler, envanter, ruh çarkı, perkler ve yedekli kayıt
 - F2 paneli, içerik editörleri ve yerel ses simülasyonu
+- Dört ghoul türü, iki yarı form, ekipman varyantlı iskelet ve arbaletli iskelet
 
 ## Açık sorunlar
 
+- Ghoul ve iskelet denge değerleri ile ölçeği geçici. Asit, spor ve birikinti efektleri basit çizimli.
 - Eski rig dosyaları ve fiziksel gamepad uyumluluğu henüz doğrulanmadı.
 - Animasyon harmanlama, genel davranış grafiği ve eski kayıt dönüşümleri eksik.
 - Nihai hikâye, görseller, dua tasarımları ve canlı ses üretimi bekliyor.
 
-[Son ayrıntılı rapor — Görev 006](raporlar/rapor_006.md)
+[Son ayrıntılı rapor — Görev 007](raporlar/rapor_007.md)

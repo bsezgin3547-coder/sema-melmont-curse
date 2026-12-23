@@ -3,6 +3,7 @@ import { Input } from "./engine/input.js";
 import { world, step } from "./engine/world.js";
 import { entity, loadMedia } from "./engine/animation.js";
 import { validate } from "./engine/validate.js";
+import { merge } from "./engine/packs.js";
 import { Mixer } from "./engine/audio.js";
 import { initStory, processEvents, cinema } from "./engine/story.js";
 import { initRpg, elapse } from "./engine/rpg.js";
@@ -31,7 +32,11 @@ async function boot() {
     app.s = s;
     mixer.stop();
   };
-  app.reset(await (await fetch("/game/project.json")).json());
+  const json = async (path) => (await fetch("/" + path)).json();
+  const packs = await Promise.all(
+    list.filter((a) => a.path.startsWith("game/packs/")).map((a) => json(a.path)),
+  );
+  app.reset(merge(await json("game/project.json"), packs));
   menus(app);
   input.attach(canvas);
   await import("./editor/panel.js").then((m) => m.install(app));

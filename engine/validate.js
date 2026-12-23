@@ -88,6 +88,24 @@ export function validate(d) {
         id,
       );
   }
+  for (let [id, t] of Object.entries(d.types)) {
+    if (!t.brain) continue;
+    const b = t.brain,
+      clip = (name) => check(has(d.clips, name) && d.clips[name].rig === t.rig, id + ".clip " + name);
+    check(t.role === "enemy" && positive(b.walkSpeed) && positive(t.w) && positive(t.h), id);
+    Object.values(b.anims).forEach(clip);
+    for (let set of Object.values(b.weapons || { default: b })) {
+      check(set.attacks.length, id + ".attacks");
+      set.attacks.forEach((a) => clip(a.clip));
+    }
+    if (b.guard) clip(b.guard.clip);
+    if (b.burrow) [b.burrow.down, b.burrow.move, b.burrow.up].forEach(clip);
+    if (b.split) {
+      clip(b.split.clip);
+      check(b.split.into.every((k) => has(d.types, k)), id + ".split");
+    }
+    for (let shot of Object.values(b.shots || {})) check(has(d.shots, shot.id), id + ".shot");
+  }
   check(has(d.shots, d.wind), "wind");
   for (let a of Object.values(d.shots))
     check(
@@ -103,15 +121,30 @@ export function validate(d) {
     );
   check(d.clips.idle && d.clips.attack, "clips");
   for (let [id, c] of Object.entries(d.clips)) {
+    if (c.tracks) {
+      const rig = d.rigs?.[c.rig];
+      check(rig && positive(c.duration) && c.duration < 60, id + ".rig");
+      for (let [bone, track] of Object.entries(c.tracks))
+        check(
+          rig.bones.some((b) => b.id === bone) &&
+            track.length === 3 &&
+            track.every((k) =>
+              Array.isArray(k)
+                ? k.length % 2 === 0 && k.every((v, i) => num(v) || (i % 2 && v === null))
+                : num(k) || k === null,
+            ),
+          id + ".tracks",
+        );
+    }
     check(
       positive(c.fps) &&
         c.fps <= 240 &&
         positive(c.scale) &&
-        c.frames.length &&
+        (c.tracks || c.frames?.length) &&
         (c.speed === undefined || (positive(c.speed) && c.speed <= 10)),
       id,
     );
-    for (let f of c.frames) {
+    for (let f of c.frames || []) {
       check(tuple(f.rect, 4) && tuple(f.foot, 2), id);
       pose(d.rig.bones, f.pose || {});
       for (let t of Object.values(f.baked || {})) check(tuple(t, 3), "baked");
@@ -119,7 +152,7 @@ export function validate(d) {
       for (let t of Object.values(f.anchors || {}))
         check(tuple(t, 2), "anchor");
     }
-    check(Array.isArray(c.events) && Array.isArray(c.frames), id);
+    check(Array.isArray(c.events) && (c.tracks || Array.isArray(c.frames)), id);
     let ids = new Set(),
       last = 0;
     for (let e of c.events) {

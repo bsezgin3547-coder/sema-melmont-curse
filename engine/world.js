@@ -35,6 +35,7 @@ export function enter(s, id, spawn = "start") {
     effects: [],
     touch: new Set(),
     elapsed: 0,
+    spawned: [],
     spawn,
   });
   let p = s.p;
@@ -80,15 +81,17 @@ export function step(s, i, dt) {
   control(s, i, dt);
   p.runTime = p.x === previousX ? 0 : (p.runTime || 0) + dt;
   for (let t of s.actors) {
-    if (!t.hp) continue;
+    if (!t.hp && !t.brain) continue;
     if (t.role === "npc") {
       t.age += dt;
       t.vx = t.speed * Math.cos(t.age);
       move(t, map, dt, s.cfg.gravity);
     } else think(s, t, dt);
   }
+  if (s.spawned) s.actors.push(...s.spawned.splice(0));
   projectiles(s, dt);
-  s.actors = s.actors.filter((t) => t.hp && t.y < 700);
+  // Rigged actors stay until their death clip has finished.
+  s.actors = s.actors.filter((t) => (t.brain ? !t.gone : t.hp) && t.y < 700);
   s.effects = s.effects.filter((a) => (a.life -= dt) > 0);
   for (let t of map.triggers) {
     let active = inside(p.x, p.y, t.rect);
