@@ -79,3 +79,7 @@ Prolog: Spriggan mini boss; sonrasında farklı renk/güç varyasyonlarıyla nor
 ## İhanet, final seçimi ve isim seçimi
 
 Arc I finalinde dönüşüm Daelish'in taht salonunda gerçekleşir, yol kenarında değil. Sema 'Kaçtın mı?' der; arkasındaki Arnin ciddileşerek 'Çok gürültü yapıyorsun, Sema. Kimsenin kaçtığı yok.' der (önceki diyalog taslağı). Arnin kolyedeki ruh gücünü çekerek Daelish formuna dönüşür; eksik serçe parmak kimliğini doğrular. Arc II'de eski dojo ustası ruhlar diyarından kaçışta Sema'ya yardım eder. Finalde Sema Daelish'i öldürmek üzereyken Daelish Arnin formuna dönerek masum bir çocuk gibi ağlar. Üç cevap seçeneği sunulur; Arnin'e kıyamama seçilirse Sema ölür ve oyun bu sonla biter. Diğer seçenekler henüz belirlenmedi. Oyun başlangıcında oyuncu Sema veya Sera adını seçebilir; isim diyalog ve Japonca seslendirmede uyarlanır.
+
+## Hikâye üretimi kapanış notu
+
+Kullanıcı ana hikâyenin kalanının, bölgelere yaklaşırken kısa Sema-Arnin konuşmalarının ve han NPC diyaloglarının hazırlanmasını istedi. Hanlara giriş, hancı/garsonla konuşma, bilgi alma ve oda kiralama mevcut oyun mekanikleridir. Bölgeye özel bilgi ve tekrar kullanılabilir kısa diyaloglar hazırlanır. Hikâye taslağı tamamlandıktan sonra hikâye çalışmasına ara verilecek. Son bölüm diyalogları, iyi son ayrıntıları, han fiyatları ve ek konuşmalar taslak niteliğindedir; Japonca seslendirme metinleri henüz tamamlanmadı. Onaylanan hikâyenin oyun akışına, veri dosyalarına ve mekanik tetikleyicilere uygulanması Codex'in geliştirme görevidir.
