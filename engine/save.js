@@ -1,14 +1,19 @@
 import { world, enter } from "./world.js";
 import { derive } from "./rpg.js";
 import { actions } from "./input.js";
+import { heroNames } from "./condition.js";
 export function encode(s, input, mixer) {
-  let { x, y, hp, mana, souls, mask } = s.p;
+  let { x, y, hp, mana, souls, mask, gold } = s.p;
   return JSON.stringify({
-    saveVersion: 1,
+    saveVersion: 2,
+    name: s.name,
+    story: s.story,
+    choices: s.choices,
+    music: s.music,
     id: s.id,
     spawn: s.spawn,
     discovered: s.discovered,
-    player: { x, y, hp, mana, souls, mask: !!mask },
+    player: { x, y, hp, mana, souls, mask: !!mask, gold },
     rpg: s.rpg,
     quests: s.quests,
     flags: s.flags,
@@ -29,9 +34,36 @@ export function decode(data, text) {
   let number = (n, max = 1e9) => Number.isFinite(n) && n >= 0 && n <= max;
   check(
     typeof v.spawn === "string" &&
-      v.saveVersion === 1 &&
+      [1, 2].includes(v.saveVersion) &&
       Object.hasOwn(data.maps, v.id),
   );
+  // Version 1 predates the story: it has no name, gold, choices or script position.
+  v.player.gold ??= 0;
+  v.name ??= heroNames[0];
+  v.story ??= null;
+  v.choices ??= {};
+  check(
+    heroNames.includes(v.name) &&
+      Object.values(v.choices).every(Number.isInteger) &&
+      [null, undefined].concat(typeof v.music === "string" ? v.music : []).includes(v.music),
+  );
+  if (v.story) {
+    let { scene, step, live } = v.story;
+    check(
+      Object.hasOwn(data.scenes || {}, scene) &&
+        Number.isInteger(step) &&
+        step >= 0 &&
+        step <= data.scenes[scene].steps.length &&
+        live &&
+        Object.entries(live).every(
+          ([map, rows]) =>
+            Object.hasOwn(data.maps, map) &&
+            Array.isArray(rows) &&
+            rows.every((r) => !r || Object.hasOwn(data.types, r[0])),
+        ),
+    );
+  }
+  Object.assign(s, { story: v.story, flags: v.flags });
   enter(s, v.id, v.spawn);
   s.events = [];
   for (let a of [v.flags, v.quests, v.rpg.inventory, v.rpg.equipment])
@@ -46,6 +78,7 @@ export function decode(data, text) {
       number(p.hp, s.p.max) &&
       number(p.souls) &&
       number(p.mana, 100) &&
+      number(p.gold) &&
       typeof p.mask === "boolean",
   );
   check(
@@ -92,12 +125,19 @@ export function decode(data, text) {
         number(b.levels[k], 1),
       ),
   );
-  for (let key of ["x", "y", "hp", "mana", "souls", "mask"]) s.p[key] = p[key];
+  for (let key of ["x", "y", "hp", "mana", "souls", "mask", "gold"]) s.p[key] = p[key];
   Object.assign(s, {
     rpg: r,
     quests: v.quests,
     flags: v.flags,
     discovered: v.discovered,
+    name: v.name,
+    choices: v.choices,
+    music: v.music ?? null,
+    node: null,
+    movie: null,
+    title: null,
+    ending: null,
   });
   derive(s);
   s.camera.follow(s.p, s.map, 0);

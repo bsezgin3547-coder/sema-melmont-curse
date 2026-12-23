@@ -1,0 +1,603 @@
+{
+ "schemaVersion": 1,
+ "id": "story.ch01",
+ "type": "pack",
+ "maps": {
+  "s01.cart": {
+   "name": "At arabası",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [],
+   "doors": [],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s01.cart",
+   "ride": true,
+   "props": []
+  },
+  "s01.village": {
+   "name": "Veba Köyü",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [["npc.muhtar.ch01", 620, 460]],
+   "doors": [
+    {"x": 60, "y": 460, "target": "s01.inn", "spawn": "start"},
+    {"x": 1230, "y": 460, "target": "s01.quarter", "spawn": "start", "requires": "open.ch01"}
+   ],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s01.village",
+   "music": "music.ch01"
+  },
+  "s01.inn": {
+   "name": "Han",
+   "width": 1100,
+   "solid": [[0, 460, 1100, 90]],
+   "slopes": [],
+   "oneWay": [],
+   "spawns": {"start": [140, 450], "back": [930, 450]},
+   "entities": [["npc.inn.plague", 420, 460], ["npc.waiter.plague", 760, 460]],
+   "doors": [{"x": 60, "y": 460, "target": "s01.village", "spawn": "start"}],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s01.inn"
+  },
+  "s01.quarter": {
+   "name": "Terk edilmiş mahalle",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [["ghoul.standard", 620, 460], ["ghoul.standard", 950, 460]],
+   "doors": [
+    {"x": 60, "y": 460, "target": "s01.village", "spawn": "back"},
+    {"x": 1230, "y": 460, "target": "s01.graves", "spawn": "start"}
+   ],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s01.quarter",
+   "music": "music.ch01"
+  },
+  "s01.graves": {
+   "name": "Mezarlık",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [["skeleton", 640, 460], ["ghost", 900, 360]],
+   "doors": [
+    {"x": 60, "y": 460, "target": "s01.quarter", "spawn": "back"},
+    {"x": 1230, "y": 460, "target": "s01.clinic", "spawn": "start"}
+   ],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s01.graves",
+   "music": "music.ch01"
+  },
+  "s01.clinic": {
+   "name": "Eski tedavi merkezi",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [],
+   "doors": [
+    {"x": 60, "y": 460, "target": "s01.graves", "spawn": "back"},
+    {"x": 1230, "y": 460, "target": "s01.village", "spawn": "back", "requires": "boss.plague_doctor.down"}
+   ],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s01.clinic",
+   "music": "music.ch01"
+  }
+ },
+ "types": {
+  "npc.muhtar.ch01": {"role": "npc", "name": "Muhtar", "color": "#e2ab68", "hp": 1, "speed": 0, "dialogue": "l192"}
+ },
+ "nodes": {
+  "l162": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Nereye gidiyoruz, onee-san?",
+   "textJa": "",
+   "audio": "vo.l162",
+   "next": "l164"
+  },
+  "l164": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Yakınlarda bir köy var. Oraya.",
+   "textJa": "",
+   "audio": "vo.l164",
+   "next": "l166"
+  },
+  "l166": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Orada da hayaletler mi var?",
+   "textJa": "",
+   "audio": "vo.l166",
+   "next": "l168"
+  },
+  "l168": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Umarım vardır.",
+   "textJa": "",
+   "audio": "vo.l168",
+   "next": "l170"
+  },
+  "l170": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Neden?",
+   "textJa": "",
+   "audio": "vo.l170",
+   "next": "l172"
+  },
+  "l172": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Yoksa para kazanamayız.",
+   "textJa": "",
+   "audio": "vo.l172",
+   "next": "l174"
+  },
+  "l174": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Bizim paramız mı?",
+   "textJa": "",
+   "audio": "vo.l174",
+   "next": "l176"
+  },
+  "l176": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Benim param.",
+   "textJa": "",
+   "audio": "vo.l176"
+  },
+  "l737": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Köyün adı ne?",
+   "textJa": "",
+   "audio": "vo.l737",
+   "next": "l739"
+  },
+  "l739": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Bilmiyorum.",
+   "textJa": "",
+   "audio": "vo.l739",
+   "next": "l741"
+  },
+  "l741": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Haritada yazmıyor mu?",
+   "textJa": "",
+   "audio": "vo.l741",
+   "next": "l743"
+  },
+  "l743": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Haritam yok.",
+   "textJa": "",
+   "audio": "vo.l743",
+   "next": "l745"
+  },
+  "l745": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Peki nereye gittiğimizi nereden biliyorsun?",
+   "textJa": "",
+   "audio": "vo.l745",
+   "next": "l747"
+  },
+  "l747": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Yolun sonundan.",
+   "textJa": "",
+   "audio": "vo.l747"
+  },
+  "l182": {
+   "speaker": "Muhtar",
+   "speakerId": "muhtar",
+   "emotion": "normal",
+   "portrait": "portrait.muhtar.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Siz hayalet avcısı olmalısınız.",
+   "textJa": "",
+   "audio": "vo.l182",
+   "next": "l184"
+  },
+  "l184": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Burada ne olmuş?",
+   "textJa": "",
+   "audio": "vo.l184",
+   "next": "l186"
+  },
+  "l186": {
+   "speaker": "Muhtar",
+   "speakerId": "muhtar",
+   "emotion": "normal",
+   "portrait": "portrait.muhtar.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Birkaç ay önce köyümüzde salgın başladı. Hekimimiz de hastalığa yakalandı. Onu gömdüğümüz geceden beri insanlar kayboluyor.",
+   "textJa": "",
+   "audio": "vo.l186",
+   "next": "l188"
+  },
+  "l188": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Ölmeden önce de kötü bir hekim miydi?",
+   "textJa": "",
+   "audio": "vo.l188",
+   "next": "l190"
+  },
+  "l190": {
+   "speaker": "Muhtar",
+   "speakerId": "muhtar",
+   "emotion": "normal",
+   "portrait": "portrait.muhtar.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Hayır, aksine çok iyi bir adamdı. Ama artık eski tedavi merkezinden çığlıklar duyuyoruz.",
+   "textJa": "",
+   "audio": "vo.l190",
+   "next": "l192"
+  },
+  "l192": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Ödül ne kadar?",
+   "textJa": "",
+   "audio": "vo.l192",
+   "next": "l194"
+  },
+  "l194": {
+   "speaker": "Muhtar",
+   "speakerId": "muhtar",
+   "emotion": "normal",
+   "portrait": "portrait.muhtar.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "İki yüz altın verebiliriz.",
+   "textJa": "",
+   "audio": "vo.l194",
+   "choices": [
+    {"text": "Anlaştık.", "tone": "normal", "next": "l196.reply", "textJa": "", "audio": "vo.l194.c1"},
+    {
+     "text": "Bu kadar boktan bir yer için az değil mi?",
+     "tone": "aggressive",
+     "next": "l197.reply",
+     "textJa": "",
+     "audio": "vo.l194.c2"
+    },
+    {
+     "text": "Umarım altınlara da hastalık bulaşmamıştır.",
+     "tone": "sarcastic",
+     "next": "l198.reply",
+     "textJa": "",
+     "audio": "vo.l194.c3"
+    }
+   ]
+  },
+  "l196.reply": {
+   "speaker": "Muhtar",
+   "speakerId": "muhtar",
+   "emotion": "normal",
+   "portrait": "portrait.muhtar.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Tanrı yardımcınız olsun.",
+   "textJa": "",
+   "audio": "vo.l196.reply"
+  },
+  "l197.reply": {
+   "speaker": "Muhtar",
+   "speakerId": "muhtar",
+   "emotion": "normal",
+   "portrait": "portrait.muhtar.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Elimizden gelen bu, hanımefendi.",
+   "textJa": "",
+   "audio": "vo.l197.reply"
+  },
+  "l198.reply": {
+   "speaker": "Muhtar",
+   "speakerId": "muhtar",
+   "emotion": "normal",
+   "portrait": "portrait.muhtar.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Merak etmeyin, altınlar temiz.",
+   "textJa": "",
+   "audio": "vo.l198.reply"
+  },
+  "l204": {
+   "speaker": "Hekim",
+   "speakerId": "hekim",
+   "emotion": "normal",
+   "portrait": "portrait.hekim.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Yeni bir hasta...",
+   "textJa": "",
+   "audio": "vo.l204",
+   "next": "l206"
+  },
+  "l206": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Hasta değilim.",
+   "textJa": "",
+   "audio": "vo.l206",
+   "next": "l208"
+  },
+  "l208": {
+   "speaker": "Hekim",
+   "speakerId": "hekim",
+   "emotion": "normal",
+   "portrait": "portrait.hekim.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Hepsi öyle söyler.",
+   "textJa": "",
+   "audio": "vo.l208",
+   "choices": [
+    {"text": "Tedaviyi bitirme vaktin geldi.", "tone": "normal", "textJa": "", "audio": "vo.l208.c1"},
+    {"text": "Bana dokunursan o elini götüne sokarım.", "tone": "aggressive", "textJa": "", "audio": "vo.l208.c2"},
+    {"text": "Randevu almam gerekiyor mu?", "tone": "sarcastic", "textJa": "", "audio": "vo.l208.c3"}
+   ]
+  },
+  "l216": {"speaker": "", "speakerId": "note", "textTr": "Muhtardan ödül.", "textJa": "", "audio": "", "next": "l218"},
+  "l218": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Onee-san! Doktoru öldürdün mü?",
+   "textJa": "",
+   "audio": "vo.l218",
+   "next": "l220"
+  },
+  "l220": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Evet.",
+   "textJa": "",
+   "audio": "vo.l220",
+   "next": "l222"
+  },
+  "l222": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Ama zaten ölüydü.",
+   "textJa": "",
+   "audio": "vo.l222",
+   "next": "l224"
+  },
+  "l224": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Arnin...",
+   "textJa": "",
+   "audio": "vo.l224",
+   "next": "l226"
+  },
+  "l226": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Tamam, sustum.",
+   "textJa": "",
+   "audio": "vo.l226"
+  }
+ },
+ "quests": {
+  "q.ch01": {
+   "name": "Veba Köyü",
+   "reward": 0,
+   "gold": "$plagueGold",
+   "stages": [
+    {
+     "kind": "flag",
+     "target": "boss.plague_doctor.down",
+     "amount": 1,
+     "label": "Tedavi merkezindeki çığlıkları araştır"
+    },
+    {"kind": "talk", "target": "l216", "amount": 1, "label": "Muhtara dön"}
+   ]
+  }
+ },
+ "scenes": {
+  "s01.road": {
+   "chapter": "01 — Veba Köyü",
+   "name": "Yolculuk",
+   "steps": [
+    {"do": "map", "id": "s01.cart"},
+    {"do": "music", "id": "music.ch01"},
+    {"do": "title", "text": "Veba Köyü", "sub": "Bölüm 1", "seconds": 3.5},
+    {"do": "say", "node": "l162"},
+    {"do": "say", "node": "l737"}
+   ],
+   "next": "s01.village"
+  },
+  "s01.village": {
+   "chapter": "01 — Veba Köyü",
+   "name": "Köy ve görev",
+   "steps": [
+    {"do": "map", "id": "s01.village"},
+    {"do": "interact", "actor": "npc.muhtar.ch01", "label": "Muhtarla konuş"},
+    {"do": "say", "node": "l182"},
+    {"do": "quest", "id": "q.ch01"},
+    {"do": "flag", "set": "open.ch01", "value": true}
+   ],
+   "next": "s01.clinic"
+  },
+  "s01.clinic": {
+   "chapter": "01 — Veba Köyü",
+   "name": "The Plague Doctor",
+   "steps": [
+    {"do": "wait", "if": {"at": "s01.clinic"}, "label": "Eski tedavi merkezine ulaş"},
+    {"do": "music", "id": "music.boss.plague_doctor"},
+    {"do": "movie", "id": "cine.boss.plague_doctor"},
+    {"do": "say", "node": "l204"},
+    {"do": "spawn", "type": "boss.plague_doctor", "x": 820, "y": 460, "tag": "plague_doctor"},
+    {"do": "waitKill", "tag": "plague_doctor", "label": "The Plague Doctor · savaş"},
+    {"do": "flag", "set": "boss.plague_doctor.down", "value": true},
+    {"do": "flag", "set": "hidden.soul.plague_doctor", "value": true},
+    {"do": "music", "id": null}
+   ],
+   "next": "s01.return"
+  },
+  "s01.return": {
+   "chapter": "01 — Veba Köyü",
+   "name": "Dönüş ve han",
+   "steps": [
+    {"do": "interact", "actor": "npc.muhtar.ch01", "label": "Muhtara dön"},
+    {"do": "say", "node": "l216"},
+    {"do": "flag", "set": "inn.slept", "value": false},
+    {"do": "wait", "if": "inn.slept", "label": "Handa bir gece kal"},
+    {"do": "once", "pool": ["l888", "l896", "l904"]}
+   ],
+   "next": "s02.road"
+  }
+ },
+ "movies": {
+  "cine.boss.plague_doctor": {
+   "frames": [
+    {
+     "id": "1",
+     "image": "cine.boss.plague_doctor.sema",
+     "note": "Sema içeri girer, yukarı bakar (alttan çekim)",
+     "seconds": 2.5,
+     "pan": 0,
+     "zoom": 0.12,
+     "textTr": "",
+     "audio": "sfx.cine.boss.plague_doctor.sema"
+    },
+    {
+     "id": "2",
+     "image": "cine.boss.plague_doctor.gaze",
+     "note": "The Plague Doctor Sema’ya bakar (karşı açı)",
+     "seconds": 2.5,
+     "pan": 0,
+     "zoom": 0.12,
+     "textTr": "",
+     "audio": "sfx.cine.boss.plague_doctor.gaze"
+    }
+   ]
+  }
+ }
+}

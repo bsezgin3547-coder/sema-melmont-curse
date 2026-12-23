@@ -123,8 +123,8 @@ def check(browser, url, dev):
 
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which("chromium"))
-    check(browser,"http://127.0.0.1:4173",True)
+    check(browser,"http://127.0.0.1:4173/?sandbox",True)
     with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory="dist")) as server:
         Thread(target=server.serve_forever,daemon=True).start()
-        check(browser,"http://127.0.0.1:"+str(server.server_port),False)
+        check(browser,"http://127.0.0.1:"+str(server.server_port)+"/?sandbox",False)
         server.shutdown()

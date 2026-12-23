@@ -1,0 +1,734 @@
+{
+ "schemaVersion": 1,
+ "id": "story.ch05",
+ "type": "pack",
+ "maps": {
+  "s05.cart": {
+   "name": "At arabası",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [],
+   "doors": [],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s05.cart",
+   "ride": true,
+   "props": []
+  },
+  "s05.gate": {
+   "name": "Kale girişi",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [["skeleton", 650, 460], ["skeleton", 950, 460]],
+   "doors": [{"x": 1230, "y": 460, "target": "s05.halls", "spawn": "start"}],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s05.gate",
+   "music": "music.ch05"
+  },
+  "s05.halls": {
+   "name": "Kale koridorları",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [["elite.spriggan", 800, 460], ["ghost", 600, 350]],
+   "doors": [
+    {"x": 60, "y": 460, "target": "s05.gate", "spawn": "back"},
+    {"x": 1230, "y": 460, "target": "s05.throne", "spawn": "start"}
+   ],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s05.halls",
+   "music": "music.ch05"
+  },
+  "s05.throne": {
+   "name": "Taht salonu",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [],
+   "doors": [],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s05.throne",
+   "music": "music.throne",
+   "props": [{"x": 1050, "y": 460, "w": 60, "h": 110, "color": "#4a3550", "image": "prop.throne"}]
+  }
+ },
+ "nodes": {
+  "l468": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Onee-san, daha önce hiç iblis öldürdün mü?",
+   "textJa": "",
+   "audio": "vo.l468",
+   "next": "l470"
+  },
+  "l470": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Birkaç tane.",
+   "textJa": "",
+   "audio": "vo.l470",
+   "next": "l472"
+  },
+  "l472": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Hayaletlerden daha mı güçlüler?",
+   "textJa": "",
+   "audio": "vo.l472",
+   "next": "l474"
+  },
+  "l474": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Bazıları çok daha güçlü.",
+   "textJa": "",
+   "audio": "vo.l474",
+   "next": "l476"
+  },
+  "l476": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Ya öldüremeyeceğin kadar güçlüyse?",
+   "textJa": "",
+   "audio": "vo.l476",
+   "next": "l478"
+  },
+  "l478": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "O zaman kaçarım.",
+   "textJa": "",
+   "audio": "vo.l478",
+   "next": "l480"
+  },
+  "l480": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Sen de kaçar mısın?",
+   "textJa": "",
+   "audio": "vo.l480",
+   "choices": [
+    {
+     "text": "Hayatta kalmak da savaşmanın bir parçası.",
+     "tone": "normal",
+     "next": "l486",
+     "textJa": "",
+     "audio": "vo.l480.c1"
+    },
+    {"text": "Ölmekten iyidir, salak.", "tone": "aggressive", "next": "l486", "textJa": "", "audio": "vo.l480.c2"},
+    {
+     "text": "Yirmi yedi yaşında ölmek istemiyorum.",
+     "tone": "sarcastic",
+     "next": "l486",
+     "textJa": "",
+     "audio": "vo.l480.c3"
+    }
+   ]
+  },
+  "l486": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Anladım!",
+   "textJa": "",
+   "audio": "vo.l486"
+  },
+  "l785": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Kaleye çok az kaldı, onee-san.",
+   "textJa": "",
+   "audio": "vo.l785",
+   "next": "l787"
+  },
+  "l787": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Daha önce burada bulundun mu?",
+   "textJa": "",
+   "audio": "vo.l787",
+   "next": "l789"
+  },
+  "l789": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Hayır. Köydekiler tarif etmişti.",
+   "textJa": "",
+   "audio": "vo.l789",
+   "next": "l791"
+  },
+  "l791": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Güzel. Bu iş de bitince birkaç gün dinleniriz.",
+   "textJa": "",
+   "audio": "vo.l791",
+   "next": "l793"
+  },
+  "l793": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Söz mü?",
+   "textJa": "",
+   "audio": "vo.l793",
+   "next": "l795"
+  },
+  "l795": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Söz.",
+   "textJa": "",
+   "audio": "vo.l795",
+   "next": "l488"
+  },
+  "l488": {"speaker": "", "speakerId": "note", "textTr": "Kale görünür.", "textJa": "", "audio": "", "next": "l490"},
+  "l490": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "İşte orası!",
+   "textJa": "",
+   "audio": "vo.l490",
+   "next": "l492"
+  },
+  "l492": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Sen arabada kal. Uzun sürmez.",
+   "textJa": "",
+   "audio": "vo.l492",
+   "next": "l494"
+  },
+  "l494": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Tamam, onee-san.",
+   "textJa": "",
+   "audio": "vo.l494"
+  },
+  "l500": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "... Kaçtın mı?",
+   "textJa": "",
+   "audio": "vo.l500"
+  },
+  "l502": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "serious",
+   "portrait": "portrait.arnin.serious",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Çok gürültü yapıyorsun, {name}.",
+   "textJa": "",
+   "audio": "vo.l502.{nameId}",
+   "next": "l506"
+  },
+  "l506": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Kimsenin kaçtığı yok.",
+   "textJa": "",
+   "audio": "vo.l506"
+  },
+  "l508": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Arnin? Sana arabada kalmanı söylemiştim.",
+   "textJa": "",
+   "audio": "vo.l508",
+   "next": "l510"
+  },
+  "l510": {"speaker": "", "speakerId": "note", "textTr": "Arnin susar.", "textJa": "", "audio": "", "next": "l512"},
+  "l512": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Arnin?",
+   "textJa": "",
+   "audio": "vo.l512"
+  },
+  "l514": {"speaker": "", "speakerId": "note", "textTr": "Arnin kolyeyi çıkarır.", "textJa": "", "audio": ""},
+  "l516": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Gerçekten çok yardımcı oldun, onee-san.",
+   "textJa": "",
+   "audio": "vo.l516",
+   "next": "l518"
+  },
+  "l518": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Ne yapıyorsun?",
+   "textJa": "",
+   "audio": "vo.l518",
+   "next": "l520"
+  },
+  "l520": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Bunca yıldır o lanet mührün beni öldürmesini bekliyordum. Sonra karşıma sen çıktın.",
+   "textJa": "",
+   "audio": "vo.l520",
+   "next": "l522"
+  },
+  "l522": {
+   "speaker": "",
+   "speakerId": "note",
+   "textTr": "Ruh enerjisi kolyeden bedenine çekilir.",
+   "textJa": "",
+   "audio": "",
+   "next": "l524"
+  },
+  "l524": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Biraz ironik, değil mi?",
+   "textJa": "",
+   "audio": "vo.l524"
+  },
+  "l528": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Sendin...",
+   "textJa": "",
+   "audio": "vo.l528",
+   "next": "l530"
+  },
+  "l530": {
+   "speaker": "Daelish",
+   "speakerId": "daelish",
+   "emotion": "normal",
+   "portrait": "portrait.daelish.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Beni hatırlamana sevindim.",
+   "textJa": "",
+   "audio": "vo.l530",
+   "next": "l532"
+  },
+  "l532": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "O çocuk...",
+   "textJa": "",
+   "audio": "vo.l532",
+   "next": "l534"
+  },
+  "l534": {
+   "speaker": "Daelish",
+   "speakerId": "daelish",
+   "emotion": "normal",
+   "portrait": "portrait.daelish.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Hiç var olmadı.",
+   "textJa": "",
+   "audio": "vo.l534",
+   "next": "l536"
+  },
+  "l536": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "...",
+   "textJa": "",
+   "audio": "vo.l536",
+   "next": "l538"
+  },
+  "l538": {
+   "speaker": "Daelish",
+   "speakerId": "daelish",
+   "emotion": "normal",
+   "portrait": "portrait.daelish.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Ama itiraf etmeliyim. Seninle yolculuk etmek oldukça eğlenceliydi.",
+   "textJa": "",
+   "audio": "vo.l538",
+   "next": "l540"
+  },
+  "l540": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Seni öldüreceğim.",
+   "textJa": "",
+   "audio": "vo.l540",
+   "next": "l542"
+  },
+  "l542": {
+   "speaker": "Daelish",
+   "speakerId": "daelish",
+   "emotion": "normal",
+   "portrait": "portrait.daelish.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Ustan da denemişti.",
+   "textJa": "",
+   "audio": "vo.l542"
+  },
+  "l546": {
+   "speaker": "Daelish",
+   "speakerId": "daelish",
+   "emotion": "normal",
+   "portrait": "portrait.daelish.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Gerçekten ustana benziyorsun.",
+   "textJa": "",
+   "audio": "vo.l546",
+   "next": "l548"
+  },
+  "l548": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Siktir git...",
+   "textJa": "",
+   "audio": "vo.l548",
+   "next": "l550"
+  },
+  "l550": {
+   "speaker": "Daelish",
+   "speakerId": "daelish",
+   "emotion": "normal",
+   "portrait": "portrait.daelish.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Elveda, onee-san.",
+   "textJa": "",
+   "audio": "vo.l550"
+  }
+ },
+ "scenes": {
+  "s05.road": {
+   "chapter": "05 — Oburluk",
+   "name": "Kaleye yolculuk",
+   "steps": [
+    {"do": "map", "id": "s05.cart"},
+    {"do": "music", "id": "music.ch05"},
+    {"do": "title", "text": "Oburluk", "sub": "Bölüm 5", "seconds": 3.5},
+    {"do": "say", "node": "l468"},
+    {"do": "say", "node": "l785"}
+   ],
+   "next": "s05.castle"
+  },
+  "s05.castle": {
+   "chapter": "05 — Oburluk",
+   "name": "Kale ve taht salonu",
+   "steps": [
+    {"do": "map", "id": "s05.gate"},
+    {"do": "flag", "set": "arnin.with", "value": false},
+    {"do": "wait", "if": {"at": "s05.throne"}, "label": "Taht salonuna ulaş"},
+    {"do": "wait", "if": {"x": 850}, "label": "Tahta yürü"}
+   ],
+   "next": "s05.betrayal"
+  },
+  "s05.betrayal": {
+   "chapter": "05 — Oburluk",
+   "name": "Kimsenin kaçtığı yok",
+   "steps": [
+    {"do": "movie", "id": "cine.turn.01"},
+    {"do": "say", "node": "l500"},
+    {"do": "movie", "id": "cine.turn.02"},
+    {"do": "music", "id": "music.betrayal"},
+    {"do": "say", "node": "l502"},
+    {"do": "say", "node": "l508"},
+    {"do": "movie", "id": "cine.turn.03"},
+    {"do": "say", "node": "l514"},
+    {"do": "say", "node": "l516"},
+    {"do": "movie", "id": "cine.turn.full"},
+    {"do": "say", "node": "l528"}
+   ],
+   "next": "s05.fight"
+  },
+  "s05.fight": {
+   "chapter": "05 — Oburluk",
+   "name": "İlk Daelish savaşı",
+   "steps": [
+    {"do": "title", "text": "PETYR DAELISH, THE GLUTTONY", "sub": "", "seconds": 2.5},
+    {"do": "music", "id": "music.boss.daelish_first"},
+    {"do": "spawn", "type": "boss.daelish_first", "x": 800, "y": 460, "tag": "daelish1"},
+    {
+     "do": "waitKill",
+     "tag": "daelish1",
+     "label": "Petyr Daelish",
+     "until": {"below": "$daelishThreshold", "playerDown": true}
+    },
+    {"do": "movie", "id": "cine.ch05.fall"},
+    {"do": "say", "node": "l546"},
+    {"do": "music", "id": ""},
+    {"do": "movie", "id": "cine.ch05.death"},
+    {"do": "flag", "set": "arc1.done", "value": true},
+    {"do": "title", "text": "ARC I — SON", "sub": "", "seconds": 4, "black": true}
+   ],
+   "next": "s06.wake"
+  }
+ },
+ "movies": {
+  "cine.turn.01": {
+   "frames": [
+    {
+     "id": "1",
+     "image": "cine.turn.01",
+     "note": "Boş taht önünde Sema",
+     "seconds": 3,
+     "pan": 0,
+     "zoom": 0.08,
+     "textTr": "",
+     "audio": "sfx.cine.turn.01"
+    }
+   ]
+  },
+  "cine.turn.02": {
+   "frames": [
+    {
+     "id": "1",
+     "image": "cine.turn.02",
+     "note": "Arkasında Arnin",
+     "seconds": 3,
+     "pan": 0,
+     "zoom": 0.1,
+     "textTr": "",
+     "audio": "sfx.cine.turn.02"
+    }
+   ]
+  },
+  "cine.turn.03": {
+   "frames": [
+    {
+     "id": "1",
+     "image": "cine.turn.03",
+     "note": "Arnin kolyeyi çıkarır",
+     "seconds": 3,
+     "pan": 0,
+     "zoom": 0.15,
+     "textTr": "",
+     "audio": "sfx.cine.turn.03"
+    }
+   ]
+  },
+  "cine.turn.full": {
+   "frames": [
+    {
+     "id": "1",
+     "image": "cine.turn.04",
+     "note": "Yükselen ruhlar",
+     "seconds": 3.5,
+     "pan": 0,
+     "zoom": 0.15,
+     "textTr": "",
+     "audio": "sfx.cine.turn.04"
+    },
+    {
+     "id": "2",
+     "image": "cine.turn.05",
+     "note": "Karanlık içinde beden değişimi",
+     "seconds": 3.5,
+     "pan": 0,
+     "zoom": 0.2,
+     "textTr": "",
+     "audio": "sfx.cine.turn.05"
+    },
+    {
+     "id": "3",
+     "image": "cine.turn.06",
+     "note": "Daelish gerçek formu",
+     "seconds": 4,
+     "pan": 0,
+     "zoom": 0.1,
+     "textTr": "",
+     "audio": "sfx.cine.turn.06"
+    },
+    {
+     "id": "4",
+     "image": "cine.turn.07",
+     "note": "Eksik serçe parmak, yakın çekim",
+     "seconds": 3.5,
+     "pan": 0,
+     "zoom": 0.3,
+     "textTr": "",
+     "audio": "sfx.cine.turn.07"
+    },
+    {
+     "id": "5",
+     "image": "cine.turn.08",
+     "note": "Sema ve Daelish karşı karşıya",
+     "seconds": 4,
+     "pan": 80,
+     "zoom": 0,
+     "textTr": "",
+     "audio": "sfx.cine.turn.08"
+    },
+    {
+     "id": "6",
+     "image": "cine.turn.memory",
+     "note": "Dojo anısı: ustanın darbesi iblisin eline iner",
+     "seconds": 2,
+     "pan": 0,
+     "zoom": 0.2,
+     "textTr": "",
+     "audio": "sfx.cine.turn.memory"
+    }
+   ]
+  },
+  "cine.ch05.fall": {
+   "frames": [
+    {
+     "id": "1",
+     "image": "cine.ch05.fall",
+     "note": "Daelish Sema’yı yere düşürür",
+     "seconds": 3,
+     "pan": 0,
+     "zoom": 0.1,
+     "textTr": "",
+     "audio": "sfx.cine.ch05.fall"
+    }
+   ]
+  },
+  "cine.ch05.death": {
+   "frames": [
+    {
+     "id": "1",
+     "image": "cine.ch05.death",
+     "note": "Son darbe; kılıç yere düşer",
+     "seconds": 4,
+     "pan": 0,
+     "zoom": 0.15,
+     "textTr": "",
+     "audio": "sfx.cine.ch05.death"
+    }
+   ]
+  }
+ }
+}

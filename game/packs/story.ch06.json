@@ -1,0 +1,592 @@
+{
+ "schemaVersion": 1,
+ "id": "story.ch06",
+ "type": "pack",
+ "maps": {
+  "s06.wake": {
+   "name": "Ruhlar diyarı",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [],
+   "doors": [],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s06.wake",
+   "music": "music.ch06"
+  },
+  "s06.forgotten": {
+   "name": "Unutulmuş Ruhlar",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [["npc.usta", 320, 460], ["ghost", 650, 360], ["ghost", 950, 340]],
+   "doors": [{"x": 1230, "y": 460, "target": "s06.passage", "spawn": "start"}],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s06.forgotten",
+   "music": "music.ch06"
+  },
+  "s06.passage": {
+   "name": "Ölülerin Geçidi",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [["npc.usta", 320, 460], ["ghost", 700, 350], ["skeleton", 950, 460]],
+   "doors": [
+    {"x": 60, "y": 460, "target": "s06.forgotten", "spawn": "back"},
+    {"x": 1230, "y": 460, "target": "s06.gate", "spawn": "start"}
+   ],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s06.passage",
+   "music": "music.ch06"
+  },
+  "s06.gate": {
+   "name": "Son Kapı",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [],
+   "doors": [{"x": 60, "y": 460, "target": "s06.passage", "spawn": "back"}],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s06.gate",
+   "music": "music.ch06",
+   "props": [{"x": 1180, "y": 460, "w": 50, "h": 140, "color": "#8fd0e0", "image": "prop.last_gate"}]
+  }
+ },
+ "nodes": {
+  "l595.guide": {
+   "speaker": "",
+   "speakerId": "note",
+   "textTr": "Usta belirli noktalarda ortaya çıkar, rehberlik eder ve engelleri aşmaya yardım eder.",
+   "textJa": "",
+   "audio": ""
+  },
+  "l557": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Neresi burası?",
+   "textJa": "",
+   "audio": "vo.l557",
+   "next": "l559"
+  },
+  "l559": {
+   "speaker": "Usta",
+   "speakerId": "usta",
+   "emotion": "normal",
+   "portrait": "portrait.usta.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Ayağa kalk.",
+   "textJa": "",
+   "audio": "vo.l559",
+   "next": "l561"
+  },
+  "l561": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Usta...?",
+   "textJa": "",
+   "audio": "vo.l561",
+   "next": "l563"
+  },
+  "l563": {
+   "speaker": "Usta",
+   "speakerId": "usta",
+   "emotion": "normal",
+   "portrait": "portrait.usta.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Seni burada görmeyi beklemiyordum.",
+   "textJa": "",
+   "audio": "vo.l563",
+   "next": "l565"
+  },
+  "l565": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Öldüm mü?",
+   "textJa": "",
+   "audio": "vo.l565",
+   "next": "l567"
+  },
+  "l567": {
+   "speaker": "Usta",
+   "speakerId": "usta",
+   "emotion": "normal",
+   "portrait": "portrait.usta.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Evet.",
+   "textJa": "",
+   "audio": "vo.l567",
+   "choices": [
+    {"text": "Demek gerçekten öldüm.", "tone": "normal", "next": "l573", "textJa": "", "audio": "vo.l567.c1"},
+    {"text": "Hassiktir.", "tone": "aggressive", "next": "l573", "textJa": "", "audio": "vo.l567.c2"},
+    {
+     "text": "En azından artık yaşlanmayacağım.",
+     "tone": "sarcastic",
+     "next": "l573",
+     "textJa": "",
+     "audio": "vo.l567.c3"
+    }
+   ]
+  },
+  "l573": {
+   "speaker": "Usta",
+   "speakerId": "usta",
+   "emotion": "normal",
+   "portrait": "portrait.usta.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Ölüm bile seni değiştirmemiş.",
+   "textJa": "",
+   "audio": "vo.l573"
+  },
+  "l575": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "O iblis hâlâ hayatta. Bizi öldüren iblis.",
+   "textJa": "",
+   "audio": "vo.l575",
+   "next": "l577"
+  },
+  "l577": {
+   "speaker": "Usta",
+   "speakerId": "usta",
+   "emotion": "normal",
+   "portrait": "portrait.usta.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Biliyorum.",
+   "textJa": "",
+   "audio": "vo.l577",
+   "next": "l579"
+  },
+  "l579": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Onu öldüremedim.",
+   "textJa": "",
+   "audio": "vo.l579",
+   "next": "l581"
+  },
+  "l581": {
+   "speaker": "Usta",
+   "speakerId": "usta",
+   "emotion": "normal",
+   "portrait": "portrait.usta.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Henüz değil.",
+   "textJa": "",
+   "audio": "vo.l581",
+   "next": "l583"
+  },
+  "l583": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Ne demek henüz değil?",
+   "textJa": "",
+   "audio": "vo.l583",
+   "next": "l585"
+  },
+  "l585": {
+   "speaker": "Usta",
+   "speakerId": "usta",
+   "emotion": "normal",
+   "portrait": "portrait.usta.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Ruhların dünyasına girmiş olman, burada kalmak zorunda olduğun anlamına gelmez.",
+   "textJa": "",
+   "audio": "vo.l585",
+   "next": "l587"
+  },
+  "l587": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Geri dönebilir miyim?",
+   "textJa": "",
+   "audio": "vo.l587",
+   "next": "l589"
+  },
+  "l589": {
+   "speaker": "Usta",
+   "speakerId": "usta",
+   "emotion": "normal",
+   "portrait": "portrait.usta.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Bedenine değil. Ama dünyaya, evet.",
+   "textJa": "",
+   "audio": "vo.l589",
+   "next": "l591"
+  },
+  "l591": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Nasıl?",
+   "textJa": "",
+   "audio": "vo.l591",
+   "next": "l593"
+  },
+  "l593": {
+   "speaker": "Usta",
+   "speakerId": "usta",
+   "emotion": "normal",
+   "portrait": "portrait.usta.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Bu diyarın bir çıkışı var. Sana yolu göstereceğim.",
+   "textJa": "",
+   "audio": "vo.l593"
+  },
+  "l597": {
+   "speaker": "Usta",
+   "speakerId": "usta",
+   "emotion": "normal",
+   "portrait": "portrait.usta.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Çıkış burada.",
+   "textJa": "",
+   "audio": "vo.l597",
+   "next": "l599"
+  },
+  "l599": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Şu koca şey de bekçisi sanırım.",
+   "textJa": "",
+   "audio": "vo.l599",
+   "next": "l601"
+  },
+  "l601": {
+   "speaker": "Usta",
+   "speakerId": "usta",
+   "emotion": "normal",
+   "portrait": "portrait.usta.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Cellat Snough. Buradan kimsenin geçmesine izin vermez.",
+   "textJa": "",
+   "audio": "vo.l601",
+   "next": "l603"
+  },
+  "l603": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Tabii ki.",
+   "textJa": "",
+   "audio": "vo.l603",
+   "next": "l605"
+  },
+  "l605": {
+   "speaker": "",
+   "speakerId": "note",
+   "textTr": "Usta ruhsal engeli kaldırır.",
+   "textJa": "",
+   "audio": "",
+   "next": "l607"
+  },
+  "l607": {
+   "speaker": "Usta",
+   "speakerId": "usta",
+   "emotion": "normal",
+   "portrait": "portrait.usta.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Bundan sonrasını kendin yapmalısın.",
+   "textJa": "",
+   "audio": "vo.l607",
+   "next": "l609"
+  },
+  "l609": {
+   "speaker": "Snough",
+   "speakerId": "snough",
+   "emotion": "normal",
+   "portrait": "portrait.snough.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Ölüler geri dönemez.",
+   "textJa": "",
+   "audio": "vo.l609",
+   "choices": [
+    {
+     "text": "Henüz bitirmediğim bir iş var.",
+     "tone": "normal",
+     "next": "l615",
+     "textJa": "",
+     "audio": "vo.l609.c1"
+    },
+    {"text": "Çekil önümden, şişko.", "tone": "aggressive", "next": "l615", "textJa": "", "audio": "vo.l609.c2"},
+    {
+     "text": "İade politikanız biraz katıymış.",
+     "tone": "sarcastic",
+     "next": "l615",
+     "textJa": "",
+     "audio": "vo.l609.c3"
+    }
+   ]
+  },
+  "l615": {
+   "speaker": "Snough",
+   "speakerId": "snough",
+   "emotion": "normal",
+   "portrait": "portrait.snough.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Burada kalacaksın.",
+   "textJa": "",
+   "audio": "vo.l615"
+  },
+  "s06.open": {"speaker": "", "speakerId": "note", "textTr": "Usta kapıyı açmaya yardım eder.", "textJa": "", "audio": ""},
+  "l619": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Sen de benimle gelebilirsin.",
+   "textJa": "",
+   "audio": "vo.l619",
+   "next": "l621"
+  },
+  "l621": {
+   "speaker": "Usta",
+   "speakerId": "usta",
+   "emotion": "normal",
+   "portrait": "portrait.usta.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Benim dünyadaki işim çoktan bitti.",
+   "textJa": "",
+   "audio": "vo.l621",
+   "next": "l623"
+  },
+  "l623": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "...",
+   "textJa": "",
+   "audio": "vo.l623",
+   "next": "l625"
+  },
+  "l625": {
+   "speaker": "Usta",
+   "speakerId": "usta",
+   "emotion": "normal",
+   "portrait": "portrait.usta.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "O kılıcı dojodan aldığın günü hatırlıyor musun?",
+   "textJa": "",
+   "audio": "vo.l625",
+   "next": "l627"
+  },
+  "l627": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Evet.",
+   "textJa": "",
+   "audio": "vo.l627",
+   "next": "l629"
+  },
+  "l629": {
+   "speaker": "Usta",
+   "speakerId": "usta",
+   "emotion": "normal",
+   "portrait": "portrait.usta.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Yasak olduğunu biliyordun.",
+   "textJa": "",
+   "audio": "vo.l629",
+   "next": "l631"
+  },
+  "l631": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Bunun için özür dilerim.",
+   "textJa": "",
+   "audio": "vo.l631",
+   "next": "l633"
+  },
+  "l633": {
+   "speaker": "Usta",
+   "speakerId": "usta",
+   "emotion": "normal",
+   "portrait": "portrait.usta.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "İyi ki almışsın.",
+   "textJa": "",
+   "audio": "vo.l633",
+   "next": "l635"
+  },
+  "l635": {"speaker": "", "speakerId": "note", "textTr": "{name} bakar.", "textJa": "", "audio": "", "next": "l637"},
+  "l637": {
+   "speaker": "Usta",
+   "speakerId": "usta",
+   "emotion": "normal",
+   "portrait": "portrait.usta.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Şimdi git. Başladığımız işi bitir.",
+   "textJa": "",
+   "audio": "vo.l637",
+   "next": "l639"
+  },
+  "l639": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Teşekkür ederim, usta.",
+   "textJa": "",
+   "audio": "vo.l639",
+   "next": "l641"
+  },
+  "l641": {"speaker": "", "speakerId": "note", "textTr": "Kapıdan geçer.", "textJa": "", "audio": ""}
+ },
+ "scenes": {
+  "s06.wake": {
+   "chapter": "06 — Ölümün Ötesinde",
+   "name": "Uyanış",
+   "steps": [
+    {"do": "map", "id": "s06.wake"},
+    {"do": "music", "id": "music.ch06"},
+    {"do": "title", "text": "Ölümün Ötesinde", "sub": "Arc II", "seconds": 3.5},
+    {"do": "flag", "set": "arnin.with", "value": false},
+    {"do": "heal"},
+    {"do": "say", "node": "l557"},
+    {"do": "say", "node": "l575"}
+   ],
+   "next": "s06.escape"
+  },
+  "s06.escape": {
+   "chapter": "06 — Ölümün Ötesinde",
+   "name": "Kaçış",
+   "steps": [
+    {"do": "map", "id": "s06.forgotten"},
+    {"do": "wait", "if": {"at": "s06.gate"}, "label": "Ustanın gösterdiği yoldan çıkışa ulaş"}
+   ],
+   "next": "s06.snough"
+  },
+  "s06.snough": {
+   "chapter": "06 — Ölümün Ötesinde",
+   "name": "Cellat Snough",
+   "steps": [
+    {"do": "music", "id": "music.boss.snough"},
+    {"do": "movie", "id": "cine.boss.snough"},
+    {"do": "say", "node": "l597"},
+    {"do": "title", "text": "EXECUTIONER SNOUGH", "sub": "", "seconds": 2},
+    {"do": "spawn", "type": "boss.snough", "x": 820, "y": 460, "tag": "snough"},
+    {"do": "waitKill", "tag": "snough", "label": "Cellat Snough · savaş"},
+    {"do": "flag", "set": "boss.snough.down", "value": true},
+    {"do": "flag", "set": "hidden.soul.snough", "value": true},
+    {"do": "music", "id": null},
+    {"do": "say", "node": "s06.open"}
+   ],
+   "next": "s06.farewell"
+  },
+  "s06.farewell": {
+   "chapter": "06 — Ölümün Ötesinde",
+   "name": "Veda",
+   "steps": [{"do": "music", "id": "music.ch06"}, {"do": "say", "node": "l619"}],
+   "next": "s07.forest"
+  }
+ },
+ "movies": {
+  "cine.boss.snough": {
+   "frames": [
+    {
+     "id": "1",
+     "image": "cine.boss.snough.sema",
+     "note": "Sema içeri girer, yukarı bakar (alttan çekim)",
+     "seconds": 2.5,
+     "pan": 0,
+     "zoom": 0.12,
+     "textTr": "",
+     "audio": "sfx.cine.boss.snough.sema"
+    },
+    {
+     "id": "2",
+     "image": "cine.boss.snough.gaze",
+     "note": "Cellat Snough Sema’ya bakar (karşı açı)",
+     "seconds": 2.5,
+     "pan": 0,
+     "zoom": 0.12,
+     "textTr": "",
+     "audio": "sfx.cine.boss.snough.gaze"
+    }
+   ]
+  }
+ }
+}

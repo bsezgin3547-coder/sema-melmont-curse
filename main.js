@@ -5,7 +5,9 @@ import { entity, loadMedia } from "./engine/animation.js";
 import { validate } from "./engine/validate.js";
 import { merge } from "./engine/packs.js";
 import { Mixer } from "./engine/audio.js";
-import { initStory, processEvents, cinema } from "./engine/story.js";
+import { initStory, processEvents, cinema, shots } from "./engine/story.js";
+import { runStory, start } from "./engine/script.js";
+import { fill } from "./engine/condition.js";
 import { initRpg, elapse } from "./engine/rpg.js";
 import { draw } from "./game/draw.js";
 import { menus } from "./game/menus.js";
@@ -30,50 +32,73 @@ async function boot() {
     initStory(s);
     initRpg(s);
     app.s = s;
+    app.data = data;
+    app.track = null;
     mixer.stop();
   };
   const json = async (path) => (await fetch("/" + path)).json();
   const packs = await Promise.all(
     list.filter((a) => a.path.startsWith("game/packs/")).map((a) => json(a.path)),
   );
-  app.reset(merge(await json("game/project.json"), packs));
-  menus(app);
+  app.sources = { project: await json("game/project.json"), packs };
+  app.reset(merge(app.sources.project, packs));
   input.attach(canvas);
+  menus(app);
+  app.newGame = (name) => {
+    app.reset(app.data);
+    app.s.name = name;
+    start(app.s, app.data.story.start);
+  };
   await import("./editor/panel.js").then((m) => m.install(app));
   let last = performance.now();
+  const busy = (s) => s.node || s.movie || s.title || s.ending;
+  function emitted(s, e) {
+    if (e.kind === "discover") {
+      mixer.stop("ambient");
+      mixer.play(s.map.ambient, "ambient", true);
+    }
+    if (e.kind === "sound") mixer.play(e.target);
+    if (e.kind === "spawn") s.actors.push(entity(s.data, e.target, s.p.x, s.p.y));
+    if (e.kind === "effect")
+      s.effects.push({ x: s.p.x, y: s.p.y - 30, color: e.color, life: 0.3 });
+  }
+  function soundtrack(s) {
+    const track = s.music ?? s.map.music ?? "";
+    if (track === app.track) return;
+    app.track = track;
+    mixer.stop("music");
+    mixer.play(track, "music", true);
+  }
   function update(dt) {
     let { s } = app;
     if (s.movie) {
-      if (!s.movie.time)
-        mixer.play(s.data.movies[s.movie.id].audio, "dialogue");
-      cinema(s, dt, input.tap("use"));
+      if (!s.movie.time) {
+        const shot = shots(s, s.movie.id)[s.movie.shot ?? 0];
+        mixer.stop("dialogue");
+        mixer.play(fill(s, shot.audio), "dialogue");
+      }
+      cinema(s, dt, input.tap("pause"), input.tap("use"));
       if (!s.movie) mixer.stop("dialogue");
+    } else if (s.title) {
+      s.title.time += dt;
+      if (input.tap("use") || s.title.time >= s.title.seconds) s.title = null;
+    } else if (s.ending) {
+      if (input.tap("use")) app.title();
     } else if (!s.node) {
       if (input.tap("pause")) app.pause();
       else if (input.tap("menu")) app.inventory();
       else if (input.tap("map")) app.maps();
       else {
-        elapse(s, dt);
-        step(s, input, dt);
-        processEvents(s, (e) => {
-          if (e.kind === "discover") {
-            mixer.stop();
-            mixer.play(s.map.music, "music", true);
-            mixer.play(s.map.ambient, "ambient", true);
-          }
-          if (e.kind === "sound") mixer.play(e.target);
-          if (e.kind === "spawn")
-            s.actors.push(entity(s.data, e.target, s.p.x, s.p.y));
-          if (e.kind === "effect")
-            s.effects.push({
-              x: s.p.x,
-              y: s.p.y - 30,
-              color: e.color,
-              life: 0.3,
-            });
-        });
+        runStory(s);
+        if (!busy(s)) {
+          elapse(s, dt);
+          step(s, input, dt);
+          processEvents(s, (e) => emitted(s, e));
+          runStory(s);
+        }
       }
     }
+    soundtrack(app.s);
     input.end();
     return !app.dialog.open;
   }
@@ -111,6 +136,8 @@ async function boot() {
   document.querySelector("#status").hidden = true;
   document.querySelector("#pause").hidden = false;
   requestAnimationFrame(frame);
+  // "?sandbox" keeps the original test maps one address away from the story.
+  if (app.data.story && !new URLSearchParams(location.search).has("sandbox")) app.title();
 }
 boot().catch(
   (e) =>
