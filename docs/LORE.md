@@ -63,3 +63,11 @@ Sonraki at arabası yolculuğunda Arnin 'Sema onee-san, KOTOR ne demek?' diye so
 Arnin yetimdir; ilk karşılaşmada ailesinin olmadığı belirtilir. Arabadaki kişilerin kimliği ve kesin replikler henüz kesinleştirilmedi. Oyuncu ilk karşılaşmada yoluna devam etmeyi seçerse Arnin arabanın peşinden koşar ve Sema durur; hikâye ilk karşılaşmaya bağlanır. Görev tamamlandığında muhtar ödül verir. Sema genellikle görevden sonra köyün hanında bir gece kalır, ardından yolculuğa devam eder.
 
 At arabası sağa ilerler. Sema sağda sürücü koltuğunda, Arnin solda arabanın içinden başını uzatır. At arabası diyaloglarında varsayılan portre konumları Arnin sol üst (sağa bakış), Sema sağ üst (sola bakış); sahneye göre değişebilir. Bu düzen önceki ters yerleşim taslaklarının yerine geçer.
+
+## Boss adayları ve normal düşman sınıfları
+
+Kullanıcının seçtiği boss adayları: Sir Woof (Sif), The Plague Doctor, Radanan (Radahn esinli; yazım kesinleştirilebilir), Cellat Snough (Smough parodisi), Nalenia, Skyrim Spriggan esinli boss, Lacrimosa (çok kollu kadın; kullanıcının görsel referansı), üç cadıya karşı savaş. Petyr Daelish ana antagonist ve final bossu olarak korunur. Bosslar oyunun kendi estetiğine uyarlanarak hafif hayaletimsi tasarlanır. Adayların arc dağılımı ve kesin mekanikleri henüz onaylanmadı; mevcut boss sayısı planıyla bir aday fazlası var.
+
+Normal dungeon düşmanları: ghoullar, iskeletler ve normal seviyeli hayaletler. Ghoul hayalet değildir; ayrı bir fiziksel canavar türüdür, dört ayaklıdır, insan görünümüne dönüşebilir ve insan yer.
+
+Nalenia girişine Sema cevapları kullanıcı tarafından beğenildi: 1. O zaman bugün öğreneceksin. 2. Sikimde değil, çek kılıcını. 3. Bunu daha önce bir yerden duymuştum. Japonca seslendirme metni ayrıca hazırlanacak.
