@@ -71,3 +71,7 @@ Kullanıcının seçtiği boss adayları: Sir Woof (Sif), The Plague Doctor, Rad
 Normal dungeon düşmanları: ghoullar, iskeletler ve normal seviyeli hayaletler. Ghoul hayalet değildir; ayrı bir fiziksel canavar türüdür, dört ayaklıdır, insan görünümüne dönüşebilir ve insan yer.
 
 Nalenia girişine Sema cevapları kullanıcı tarafından beğenildi: 1. O zaman bugün öğreneceksin. 2. Sikimde değil, çek kılıcını. 3. Bunu daha önce bir yerden duymuştum. Japonca seslendirme metni ayrıca hazırlanacak.
+
+## Kesin boss dağılımı — güncelleme
+
+Prolog: Spriggan mini boss; sonrasında farklı renk/güç varyasyonlarıyla normal elite enemy olarak tekrar kullanılabilir, ana boss değildir. Arc I dört ana boss: The Plague Doctor, Üç Cadı, Radanan, Lacrimosa (sıralama henüz taslak); ardından Daelish karşılaşması. Arc II ruhlar diyarının bekçisi Cellat Snough. Arc III komutanlar Sir Woof ve Nalenia, ardından Petyr Daelish final bossu. Bu dağılım önceki aday dağılımlarının yerine geçer. Görev veren kişi her bölümde muhtar olmak zorunda değildir; kraliçe ve başka NPC'ler de görev verebilir. Bölüm isimleri, görev hikâyeleri ve diyaloglar henüz taslak.
