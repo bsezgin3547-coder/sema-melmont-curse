@@ -1,6 +1,6 @@
 # Sema Melmont Curse — Güncel durum
 
-Ghost Engine ile hazırlanan altı sahneli sandbox tarayıcıda oynanabiliyor. Sema, dururken ve koşarken yüklenen karakter görselleriyle çiziliyor.
+Ghost Engine ile hazırlanan altı sahneli sandbox tarayıcıda oynanabiliyor. Oyun viewport alanını dolduruyor. Varsayılan kamerada Sema’nın duruşu ekran yüksekliğinin yaklaşık %23,3’ünü kaplıyor.
 
 ## Tamamlanan sistemler
 
@@ -16,4 +16,4 @@ Ghost Engine ile hazırlanan altı sahneli sandbox tarayıcıda oynanabiliyor. S
 - Animasyon harmanlama, genel davranış grafiği ve eski kayıt dönüşümleri eksik.
 - Nihai hikâye, görseller, dua tasarımları ve canlı ses üretimi bekliyor.
 
-[Son ayrıntılı rapor — Görev 005](raporlar/rapor_005.md)
+[Son ayrıntılı rapor — Görev 006](raporlar/rapor_006.md)

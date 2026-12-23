@@ -22,12 +22,14 @@ export class Clock {
   }
 }
 export class Camera {
-  zoom = 1;
+  zoom = 2.1;
+  width = 960;
   shake = 0;
   follow(p, m, dt) {
-    let limit = m.width - 960 / this.zoom;
-    this.x = limit < 0 ? limit / 2 : clamp(p.x - 480 / this.zoom, 0, limit);
-    this.y = 540 - 540 / this.zoom;
+    let limit = m.width - this.width / this.zoom;
+    this.x = limit < 0 ? limit / 2 : clamp(p.x - this.width / (2 * this.zoom), 0, limit);
+    const height = 540 / this.zoom;
+    this.y = clamp(p.y - height * 0.72, 0, Math.max(0, 540 - height));
     this.shake = Math.max(0, this.shake - dt * 45);
     this.offset = this.shake * Math.sin(this.shake * 4);
   }

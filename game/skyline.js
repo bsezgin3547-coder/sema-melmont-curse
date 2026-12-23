@@ -4,13 +4,13 @@ export function skyline(c, s) {
   g.addColorStop(0.58, "#795270");
   g.addColorStop(1, "#ed9968");
   c.fillStyle = g;
-  c.fillRect(0, 0, 960, 540);
+  c.fillRect(0, 0, s.camera.width, 540);
   c.fillStyle = "#ffe7bd";
   c.beginPath();
-  c.arc(690, 147, 69, 0, Math.PI * 2);
+  c.arc(s.camera.width * .72, 147, 69, 0, Math.PI * 2);
   c.fill();
   for (let i = 0; i < 85; i++)
-    c.fillRect((i * 349) % 960, (i * i * 71) % 215, 1.6, 1.6);
+    c.fillRect((i * 349) % s.camera.width, (i * i * 71) % 215, 1.6, 1.6);
   let offset = s.map.travel ? s.elapsed * 320 : s.camera.x;
   for (let [depth, col] of [
     [0.16, "#543955"],
@@ -18,7 +18,7 @@ export function skyline(c, s) {
     [0.65, "#251e37"],
   ]) {
     c.fillStyle = col;
-    for (let j = -1; j < 16; j++) {
+    for (let j = -1; j < Math.ceil(s.camera.width / 84) + 2; j++) {
       let x = j * 84 - ((offset * depth) % 84),
         y =
           215 +
@@ -39,6 +39,8 @@ export function skyline(c, s) {
   }
   if (s.map.travel) {
     c.fillStyle = "#120f21";
+    c.save();
+    c.translate(s.camera.width / 2 - 480, 0);
     c.fillRect(320, 325, 200, 103);
     c.fillRect(500, 400, 158, 9);
     for (let x of [360, 480]) {
@@ -54,5 +56,6 @@ export function skyline(c, s) {
     }
     c.font = "78px serif";
     c.fillText("🐎", 640, 442);
+    c.restore();
   }
 }

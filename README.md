@@ -67,3 +67,7 @@ python tests/browser.py
 [Depo kuralları](AGENTS.md) · [Durum raporu](RAPOR.md) · [Motor şartnamesi](docs/ENGINE_SPEC.md) · [Veri biçimleri](docs/ASSET_SPEC.md) · [Mekanikler](docs/GAME_DESIGN.md) · [Hikâye](docs/LORE.md) · [Test kapsamı](docs/TEST_PLAN.md) · [Kararlar](docs/DECISIONS.md)
 
 engine/ ortak sistemleri, game/ içerik ve oyun ekranlarını, assets/ medyayı, editor/ geliştirme arayüzünü, tools/ yerel sunucu ve build araçlarını, tests/ testleri içerir. reference/ eski örnekler için ayrılmıştır.
+
+## Ekran ve kamera
+
+Oyun tarayıcı penceresini doldurur. F4 veya Ayarlar içindeki Tam ekran düğmesi tarayıcının tam ekran modunu açıp kapatır. Ayarlar → Yardım etkin profilin tuşlarını gösterir. Kamera varsayılan 2,1× yakınlıkta Sema’nın ayakta görünür boyunu ekran yüksekliğinin yaklaşık %23’ünde tutar. Geliştirme sürümünde F2 → Zoom canlı önizleme sağlar. Yerel sunucu açıkken `python tests/viewport.py` ile ekran ve giriş kontrollerini çalıştır.

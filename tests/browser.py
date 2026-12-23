@@ -19,7 +19,7 @@ def check(browser, url, dev):
     p.on("pageerror", lambda e: errors.append(str(e)))
     p.on("console", lambda m: errors.append(m.text) if m.type=="error" else None)
     p.goto(url)
-    p.wait_for_selector("footer b")
+    p.wait_for_selector("#pause")
     key=p.keyboard.press
     def click(name):
         p.get_by_role("button",name=name,exact=True).click()
@@ -110,7 +110,7 @@ def check(browser, url, dev):
         p.unroute("**/game/project.json")
         p.route("**/manifest.json", lambda route: route.fulfill(json=[]))
         p.reload()
-        p.wait_for_selector("footer b")
+        p.wait_for_selector("#pause")
         key("F2")
         p.locator("select").first.select_option("rig")
         close()

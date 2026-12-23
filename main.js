@@ -88,6 +88,14 @@ async function boot() {
     }
     clock.advance(dt, update, app.dialog.open || document.hidden);
     app.dialogue();
+    const width = Math.max(1, Math.round(canvas.clientWidth * devicePixelRatio));
+    const height = Math.max(1, Math.round(canvas.clientHeight * devicePixelRatio));
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+    const scale = height / 540;
+    app.c.setTransform(scale, 0, 0, scale, 0, 0);
+    app.s.camera.width = width / scale;
+    app.s.camera.follow(app.s.p, app.s.map, 0);
     draw(app);
     requestAnimationFrame(frame);
   }
@@ -95,10 +103,12 @@ async function boot() {
     last = performance.now();
     input.clear();
   });
+  document.querySelector("#status").hidden = true;
+  document.querySelector("#pause").hidden = false;
   requestAnimationFrame(frame);
 }
 boot().catch(
   (e) =>
-    (document.querySelector("#guide").textContent =
+    (document.querySelector("#status").textContent =
       "Proje yüklenemedi · " + e.message),
 );
