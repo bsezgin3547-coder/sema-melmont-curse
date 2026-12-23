@@ -35,3 +35,9 @@ Her bölümün adı ve özel giriş müziği vardır. At arabası parallax sahne
 Birinci arc dört boss içerir; arc sonunda Daelish Sema'yı öldürür. İkinci arc ruhlar âlemindeki haritadan kaçış ve bir bekçi boss içerir. Üçüncü arc iki komutan ve Daelish finalinden oluşur. İlk Daelish karşılaşmasının oynanış biçimi henüz kesinleştirilmedi.
 
 Animasyonlu ara sahneler birkaç görselden oluşur; görsel tarzı kullanıcı tarafından ayrıca belirlenecek. Diyaloglarda Sema ve Arnin'in yüz ifadeleri chatbox üstünde, sol ve sağ üst konumlarda gösterilir; konumlar değişebilir. Diyalog satırlarında ifade, sağ/sol bakış yönü ve portre konumu belirtilir; gerekli ifade listesi ve sayısı diyaloglardan çıkarılır. Kesin portre sayısı ve teknik veri şeması henüz onaylanmadı.
+
+## Oyun açılışı ve sinematik kapsamı
+
+Oyun oynanabilir girişle başlar: Sema üç bölgeli bir mağarayı temizler. At arabasıyla köye dönerken Arnin ile karşılaşır. Arnin yolculukta sürekli soru sorar; Sema'nın yaşını (30 yaşında olmasına rağmen 27 der), ailesini ve geçmişini sorar. Geçmiş konuşmasından dojo saldırısını anlatan yaklaşık sekiz görsellik animasyonlu sinematiğe geçilir. Kesin diyaloglar ve görsel dağılımı henüz taslaktır.
+
+Daelish'e kadar dojo sinematiği dışında uzun, çok görselli sinematik yoktur. Boss savaşlarının girişinde iki görsel kullanılır: (1) Sema içeri girerken yüzü kameraya dönük, kamera alttan çeker ve Sema yukarı bakar; (2) bossun Sema'ya bakışı, karşı açı. Görsel stil ve kesin kamera hareketleri ayrıca belirlenecektir.
