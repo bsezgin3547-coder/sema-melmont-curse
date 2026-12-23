@@ -75,6 +75,7 @@ export function validate(d) {
       );
   }
   for (let [id, t] of Object.entries(d.types)) {
+    if (t.runClip) check(has(d.clips, t.runClip) && has(d.clips, t.idleClip), id + ".runClip");
     check(!t.rig || (d.rigs && has(d.rigs, t.rig)), id);
     check(!t.hurtbox || tuple(t.hurtbox, 4), id);
     check(positive(t.hp) && ["npc", "player", "enemy"].includes(t.role), id);

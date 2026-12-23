@@ -71,3 +71,9 @@ Yukarıdaki sözleşmeler hedef tasarımdır. Şu an yüklenen biçimin çalış
 - rig.bones üstten alta sıralıdır. transform üçlüsü x, y ve derecedir. Parça z değeri çizim sırasıdır. variants ve varlık parts alanı slot seçer. colorMask ve tint alfa maskesini renklendirir. pose yerel, baked varlık köküne göre çözülmüş dönüşümleri taşır. waves içindeki axis sırasıyla 0, 1, 2 ile x, y ve açıyı seçer. rigs sözlüğü tür başına alternatif tanımlar alabilir.
 - nodes seçimlerinde next, flag, requires, accept ve movie bağlantıları kullanılır. left ve right duygu anahtarlarını portre kimliğine bağlar. quests.stages olay türü, target, amount ve label içerir. Kayıt saveVersion 1 ile player, rpg, quests, flags, id, spawn, discovered ve settings alanlarını saklar. İlerleme ve envanter rpg içindedir.
 - Manifest proje JSON’u ile assets/ ve game/ altındaki PNG, WebP, WAV ve MP3 dosyalarını tarar. Uzantısız dosya adı medyanın benzersiz kimliğidir. Kaynak çizimleri bu iki dizinin dışında tut. Örnekler dummy ve cut.
+
+## Oyuncunun duruş ve koşu görünümü
+
+Varlık tanımındaki `idleClip` sabit duruşu, isteğe bağlı `runClip` yatay yer değiştirme sırasında örneklenen döngüyü seçer. Her sabit adımda ölçülen hareket, döngünün zamanını ilerletir. Durmak veya sahneye girmek zamanı sıfırlar. Varsayılan `auto` görünümü oyuncunun hareket klibini örneklerken saldırı klibinin olay saati bağımsız ilerler.
+
+Sema için yaklaşık 163 cm boyun dünya karşılığı mevcut 60 piksel yüksekliğe göre seçildi. Idle kaynağında görünür yükseklik 1408 pikseldir. Koşu atlasında tüm kareler 0,145 dünya pikseli/kaynak pikseli ölçeğini ve y=395 zemin çizgisini paylaşır. Böylece koşarken eğilen gövde ve havalanan ayak kaynak görseldeki yükseklik farklarını korur. Yatay pivot, değişen saç ve bacak genişliğinden bağımsız olarak yüzün ön kenarına göre hizalanır. Ayak noktası sprite çiziminin pivotudur.

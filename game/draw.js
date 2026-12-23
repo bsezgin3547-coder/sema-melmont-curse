@@ -62,7 +62,7 @@ export function draw(app) {
     c.translate(t.x, t.y);
     c.scale(t.face, 1);
     if (t.immune) c.globalAlpha = 0.6;
-    if (!visual(c, t, s.data, media, app.mode)) {
+    if (!visual(c, t, s.data, media, app.mode, app.runFps)) {
       c.fillStyle = "#171427";
       c.fillRect(-t.w / 2 - 2, -t.h - 2, t.w + 4, t.h + 2);
       c.fillStyle = t.bound ? "#90efff" : t.color;

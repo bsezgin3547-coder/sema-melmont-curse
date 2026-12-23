@@ -18,7 +18,7 @@ async function boot() {
     clock,
     input,
     mixer,
-    mode: "box",
+    mode: "auto",
     fps: 60,
     dialog: document.querySelector("dialog"),
     c: canvas.getContext("2d"),

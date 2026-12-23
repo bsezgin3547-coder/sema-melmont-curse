@@ -98,9 +98,18 @@ function tinted(mask, color) {
   cache.set(color, layer);
   return layer;
 }
-export function visual(c, p, data, media, mode) {
-  let clip = p.clip || data.clips[p.idleClip] || data.clips.idle;
-  let index = Math.floor((p.clip ? p.time : p.age) * clip.fps);
+export function visual(c, p, data, media, mode, runFps) {
+  // Locomotion artwork is sampled independently of the combat event timeline.
+  if (mode === "auto") mode = p.idleClip ? "sprite" : "box";
+  if (mode === "box") return false;
+  const locomotion = mode === "sprite" && p.runClip;
+  const running = locomotion && p.runTime > 0;
+  const clip = locomotion
+    ? data.clips[running ? p.runClip : p.idleClip]
+    : p.clip || data.clips[p.idleClip] || data.clips.idle;
+  if (!clip) return false;
+  const time = locomotion ? p.runTime || 0 : p.clip ? p.time : p.age;
+  const index = Math.floor(time * (running ? runFps ?? clip.fps : clip.fps));
   let f =
     clip.frames[
       clip.loop

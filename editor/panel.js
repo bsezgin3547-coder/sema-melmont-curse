@@ -30,7 +30,16 @@ export function install(app) {
         app.clock.dropped.toFixed(2) +
         " s",
     );
-    select(box, ["box", "sprite", "rig"], app.mode, (v) => (app.mode = v));
+    select(box, ["auto", "box", "sprite", "rig"], app.mode, (v) => (app.mode = v));
+    const run = s.data.clips[p.runClip];
+    if (run) {
+      const fps = field(box, "Koşu FPS", app.runFps ?? run.fps, (value) => {
+        if (Number.isFinite(value)) app.runFps = Math.max(12, Math.min(24, Math.round(value)));
+        fps.value = app.runFps ?? run.fps;
+      });
+      fps.min = 12;
+      fps.max = 24;
+    }
     for (let [o, k, label] of [
       [s, "god", "God"],
       [app, "debug", "Hitbox / hurtbox"],
