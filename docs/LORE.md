@@ -49,3 +49,11 @@ Daelish'e kadar dojo sinematiği dışında uzun, çok görselli sinematik yoktu
 Bazı sorularda oyuncuya üç cevap sunulur: normal, agresif, alaycı. Bu sistem Arnin ve muhtar gibi diğer NPC'lerle konuşmalarda kullanılabilir. İlk yaş diyaloğu sabittir: Arnin 'Peki kaç yaşındasın?', Sema 'Yirmi yedi.', Arnin 'Gerçekten mi?', Sema 'Ne demek gerçekten mi?'.
 
 Bölüm 1 sonrası yaş diyaloğu: Arnin: 'Sema onee-san, kaç yaşındasın? Köydeki adam senin otuz yaşında olduğunu söyledi.' Seçenekler: Normal: 'Yirmi yedi. Köydeki adam yanlış biliyor.' Agresif: 'Siktir git Arnin, yaşımı sorgulama.' Alaycı: 'Yirmi yedi. Son üç yıldır yirmi yediyim.' Arnin'in tepkileri seçime göre değişebilir; kesin tepkiler henüz taslak. Japonca seslendirme, Türkçe altyazı; Japonca replikler ve telaffuz ayrıca hazırlanır. Arnin'in şakacı yalancı tepkisi için aday: お姉さんの嘘つき！ (Onee-san no usotsuki!).
+
+## Prolog ve yolculuk karşılaşmaları — ek kararlar
+
+Portreler karakter başına sabit ifade havuzundan seçilir; her replik için yeni portre üretilmez. Havuz ayrıca kesinleştirilecek. Prologda Arnin tanıtılmadan önce yol kenarında battaniyeye sarılmış çocuk görünür; oyuncu yaklaş/konuş veya yoluna devam et seçebilir. İkinci seçeneğin zorunlu hikâyeye bağlanması açık. Arnin saldırıya uğramış/kaza yapmış arabalarını gösterir, uyandığında kimsenin olmadığını söyler. Sema onu ghoullara yem olmaması için köye götürür. Köyde muhtara bırakmaya çalışır; Arnin yanında gitmekte ısrar eder. İlk yolculukta aile sorusu 'Peki senin ailene ne oldu, onee-san?' şeklindedir ve flashback'i tetikler.
+
+Bölüm 1 sonrası ikinci yaş diyaloğunun ardından yine battaniyeye sarılı çocuk görünür. Seçenekler: 'Hey çocuk sen iyi misin?', 'Arabada başka yer yok devam edelim.', 'Yetimhaneye döndü mk.' İlk seçenekte battaniyeden ghoul çıkar, Sema hafif yaralanır ve can kaybeder. Diğer seçeneklerde yolculuk devam eder. Hasar miktarı ve saldırı sonrası akış açık.
+
+Sonraki at arabası yolculuğunda Arnin 'Sema onee-san, KOTOR ne demek?' diye sorar. Dört cevap: 'Bilmiyorum', 'Bu çağın sorusu değil', '2 dk sus Arnin', 'Pantolon markası, yanlış yazmışlar doğrusu Koton'. Diyalog seçenek sayısı sabit üçle sınırlandırılmaz. Ek replikler ve Japonca çeviriler henüz taslaktır.
