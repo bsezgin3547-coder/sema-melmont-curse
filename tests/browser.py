@@ -1,4 +1,5 @@
 """Run with the development server on port 4173 and a fresh dist/."""
+from sema_browser import check_sema
 import json
 import shutil
 from functools import partial
@@ -11,6 +12,7 @@ class Quiet(SimpleHTTPRequestHandler):
         pass
 
 def check(browser, url, dev):
+    check_sema(browser, url, dev)
     p = browser.new_page(viewport={"width":1280,"height":800})
     p.set_default_timeout(3500)
     errors=[]

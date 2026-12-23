@@ -40,6 +40,7 @@ export function enter(s, id, spawn = "start") {
   let p = s.p;
   Object.assign(p, body(...pos, p.w, p.h), {
     clip: null,
+    runTime: 0,
     hit: null,
     dash: 0,
     push: 0,
@@ -75,7 +76,9 @@ export function step(s, i, dt) {
       return;
     }
   }
+  const previousX = p.x;
   control(s, i, dt);
+  p.runTime = p.x === previousX ? 0 : (p.runTime || 0) + dt;
   for (let t of s.actors) {
     if (!t.hp) continue;
     if (t.role === "npc") {

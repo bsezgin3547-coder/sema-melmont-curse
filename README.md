@@ -1,6 +1,6 @@
 # Sema Melmont Curse · Ghost Engine
 
-Canvas 2D ve JavaScript ES Modules ile çalışan 2.5D aksiyon RPG deneme dünyası. Kutu karakterlerle başlar. Altı sahne, örnek görev ve sentetik medya içerir. Bu sürümdeki kısa diyaloglar ve yer adları test verisidir.
+Canvas 2D ve JavaScript ES Modules ile çalışan 2.5D aksiyon RPG deneme dünyası. Sema sabit duruş görseliyle başlar ve yatay harekette sekiz karelik koşu döngüsüne geçer. Altı sahne, örnek görev ve sentetik medya içerir. Bu sürümdeki kısa diyaloglar ve yer adları test verisidir.
 
 ## Çalıştırma
 
@@ -36,7 +36,7 @@ Ayarlar menüsünde profili seç, eksen ölü bölgesini veya tuş kodlarını d
 
 ## Editör ve F2
 
-- F2 ile duraklat ve paneli aç. Görünümü box, sprite veya rig olarak değiştir. FPS, fizik durumu, hitbox, hurtbox, god mode, kamera yakınlığı, konum ve denge ayarlarını buradan dene.
+- F2 ile duraklat ve paneli aç. Varsayılan auto görünümünde Sema için koşu hızı 16 FPS’tir. F2’de Koşu FPS alanından 12–24 seçebilir, ayrıca box, sprite ve rig görünümlerini deneyebilirsin. FPS, fizik durumu, hitbox, hurtbox, god mode, kamera yakınlığı, konum ve denge ayarlarını buradan dene.
 - Sahne seçip **Git**, düşman seçip **Spawn**, mermi seçip **Mermi** düğmesine bas. Diyalog, görev ve sinematik kayıtları da aynı şekilde başlatılır. Kaydırıcı, seçilen klibin başlangıç yüzdesini belirler.
 - **İçerik editörü** içinde önce bölüm, ardından kayıt seç. maps görünümünde noktaları sürükle. clips görünümünde imleci taşı ve olay düğmesine bas. types, nodes ve quests alanlarını formdan düzenle. Yeni nesneler, bağlantılar ve diğer alanlar için alttaki JSON’u kullan.
 - **Taslağı doğrula** geçerli bölümü bellekte tutar. Bölüm değiştirmeden önce bu düğmeye bas. **Oturum ayarlarını taslağa al** geçici denge değerlerini settings bölümüne aktarır. **JSON indir** tüm projeyi dışa aktarır.
