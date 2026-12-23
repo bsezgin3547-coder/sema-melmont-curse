@@ -41,3 +41,11 @@ Animasyonlu ara sahneler birkaç görselden oluşur; görsel tarzı kullanıcı 
 Oyun oynanabilir girişle başlar: Sema üç bölgeli bir mağarayı temizler. At arabasıyla köye dönerken Arnin ile karşılaşır. Arnin yolculukta sürekli soru sorar; Sema'nın yaşını (30 yaşında olmasına rağmen 27 der), ailesini ve geçmişini sorar. Geçmiş konuşmasından dojo saldırısını anlatan yaklaşık sekiz görsellik animasyonlu sinematiğe geçilir. Kesin diyaloglar ve görsel dağılımı henüz taslaktır.
 
 Daelish'e kadar dojo sinematiği dışında uzun, çok görselli sinematik yoktur. Boss savaşlarının girişinde iki görsel kullanılır: (1) Sema içeri girerken yüzü kameraya dönük, kamera alttan çeker ve Sema yukarı bakar; (2) bossun Sema'ya bakışı, karşı açı. Görsel stil ve kesin kamera hareketleri ayrıca belirlenecektir.
+
+## Flashback ve dallanan diyalog kararları
+
+İlk dojo sinematiği Sema'nın anlık dalmasıyla başlayan, yalnızca oyuncunun gördüğü bir flashback'tir; Sema Arnin'e anlatmaz. Arnin sorunca bir şey olmadığını söyler. Geçmişini Arnin'e ikinci bölümden sonra anlatması düşünülüyor. Sinematikte yüzler görünmez veya gölgede kalır; görseller tam ekran dikdörtgen akış yerine düzensiz kenarlı, siyah negatif alanlı illüstrasyonlardır. Siyah zemin veya şeffaf PNG seçimi açık.
+
+Bazı sorularda oyuncuya üç cevap sunulur: normal, agresif, alaycı. Bu sistem Arnin ve muhtar gibi diğer NPC'lerle konuşmalarda kullanılabilir. İlk yaş diyaloğu sabittir: Arnin 'Peki kaç yaşındasın?', Sema 'Yirmi yedi.', Arnin 'Gerçekten mi?', Sema 'Ne demek gerçekten mi?'.
+
+Bölüm 1 sonrası yaş diyaloğu: Arnin: 'Sema onee-san, kaç yaşındasın? Köydeki adam senin otuz yaşında olduğunu söyledi.' Seçenekler: Normal: 'Yirmi yedi. Köydeki adam yanlış biliyor.' Agresif: 'Siktir git Arnin, yaşımı sorgulama.' Alaycı: 'Yirmi yedi. Son üç yıldır yirmi yediyim.' Arnin'in tepkileri seçime göre değişebilir; kesin tepkiler henüz taslak. Japonca seslendirme, Türkçe altyazı; Japonca replikler ve telaffuz ayrıca hazırlanır. Arnin'in şakacı yalancı tepkisi için aday: お姉さんの嘘つき！ (Onee-san no usotsuki!).
