@@ -1,6 +1,6 @@
 # Sema Melmont Curse — Güncel durum
 
-Ghost Engine ile hazırlanan altı sahneli sandbox tarayıcıda oynanabiliyor. Oyun viewport alanını dolduruyor. Varsayılan kamerada Sema’nın duruşu ekran yüksekliğinin yaklaşık %23,3’ünü kaplıyor.
+Ana hikâye başlık ekranından iki sona kadar geçici görsel ve karşılaşmalarla tarayıcıda oynanabiliyor; altı sahneli sandbox `?sandbox` ile açılıyor. Oyun viewport alanını dolduruyor. Varsayılan kamerada Sema’nın duruşu ekran yüksekliğinin yaklaşık %23,3’ünü kaplıyor.
 
 ## Tamamlanan sistemler
 
@@ -9,6 +9,7 @@ Ghost Engine ile hazırlanan altı sahneli sandbox tarayıcıda oynanabiliyor. O
 - Savaş, düşman davranışları, boss fazları, harita geçişleri ve at arabası yolculuğu
 - Diyalog, görevler, sinematikler, envanter, ruh çarkı, perkler ve yedekli kayıt
 - F2 paneli, içerik editörleri ve yerel ses simülasyonu
+- Veri odaklı hikâye komutları, on bölümlük senaryo paketleri, F2 hikâye editörü ve [asset listesi](docs/HIKAYE_ASSET_LISTESI.md)
 - Dört ghoul türü, iki yarı form, ekipman varyantlı iskelet ve arbaletli iskelet
 
 ## Açık sorunlar
@@ -16,6 +17,7 @@ Ghost Engine ile hazırlanan altı sahneli sandbox tarayıcıda oynanabiliyor. O
 - Ghoul ve iskelet denge değerleri ile ölçeği geçici. Asit, spor ve birikinti efektleri basit çizimli.
 - Eski rig dosyaları ve fiziksel gamepad uyumluluğu henüz doğrulanmadı.
 - Animasyon harmanlama, genel davranış grafiği ve eski kayıt dönüşümleri eksik.
-- Nihai hikâye, görseller, dua tasarımları ve canlı ses üretimi bekliyor.
+- Boss mekanikleri, görseller, müzik, Japonca metinlerin kalanı, dua tasarımları ve canlı ses üretimi bekliyor.
+- Senaryodaki eksik satırlar ve insan eliyle tam oynanış testi açık.
 
-[Son ayrıntılı rapor — Görev 007](raporlar/rapor_007.md)
+[Son ayrıntılı rapor — Görev 008](raporlar/rapor_008.md)

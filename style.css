@@ -141,3 +141,5 @@ summary {
 #talk img[style*="right"] { margin: 0 0 0 20px; }
 #talk .stage { font-style: italic; color: #cdbbb0; }
 #talk button { clear: both; }
+
+dialog:has(.story-mark) * { text-transform: none; }

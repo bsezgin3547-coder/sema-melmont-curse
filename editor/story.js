@@ -27,6 +27,7 @@ export function storyEditor(app) {
   const data = build(draft),
     box = app.open("Hikâye editörü");
   const redraw = () => storyEditor(app);
+  el(box, "span").className = "story-mark"; // ids are case sensitive: no uppercasing
   const owner = (section, id) => draft.find((p) => p[section] && Object.hasOwn(p[section], id));
   const changed = () =>
     draft.filter((p) => JSON.stringify(p) !== JSON.stringify(original.find((o) => o.id === p.id)));
@@ -107,10 +108,11 @@ export function storyEditor(app) {
     pick(r, "Bölüm", chapters, chapter, (v) => {
       view.scene = scenes.find((id) => data.scenes[id].chapter === v);
       view.open = -1;
+      view.node = "";
       redraw();
     });
     const own = scenes.filter((id) => data.scenes[id].chapter === chapter);
-    pick(r, "Sahne", own, view.scene, (v) => ((view.scene = v), (view.open = -1), redraw()));
+    pick(r, "Sahne", own, view.scene, (v) => ((view.scene = v), (view.open = -1), (view.node = ""), redraw()));
     el(r, "span", " " + data.scenes[view.scene].name);
   }
 
@@ -165,7 +167,8 @@ export function storyEditor(app) {
       [n.next, n.else, ...(n.choices || []).map((c) => c.next)].forEach(follow);
     };
     data.scenes[view.scene].steps.forEach((c) => [c.node, ...(c.pool || [])].forEach(follow));
-    if (!view.node || !data.nodes[view.node]) view.node = [...linked][0] || Object.keys(data.nodes)[0];
+    if (!view.node || !data.nodes[view.node])
+      view.node = [...linked][0] || Object.keys(data.nodes).find((id) => owner("nodes", id));
     const list = linked.has(view.node) ? [...linked] : [view.node, ...linked];
     const r = row();
     pick(r, "Düğüm", list, view.node, (v) => ((view.node = v), redraw()));
@@ -198,8 +201,8 @@ export function storyEditor(app) {
       json(r, "requires", c, "requires");
       json(r, "do", c, "do");
       order(r, n.choices, i);
-      if (!n.choices.length) delete n.choices;
     });
+    if (n.choices && !n.choices.length) delete n.choices; // removed the last answer
     btn(box, "Seçenek ekle", () => ((n.choices ??= []).push({ text: "Yeni seçenek" }), redraw()));
     btn(box, "Yeni düğüm (bundan sonra)", () => {
       let k = 1;
