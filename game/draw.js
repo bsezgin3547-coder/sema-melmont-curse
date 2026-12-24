@@ -5,6 +5,7 @@ import { rect } from "../engine/core.js";
 import { nearby } from "../engine/world.js";
 import { drawMovie } from "../engine/story.js";
 import { hud } from "./hud.js";
+import { overlay, isBoss } from "./overlay.js";
 import { current } from "../engine/script.js";
 import { fill, test } from "../engine/condition.js";
 let last = 0;
@@ -110,15 +111,18 @@ export function draw(app) {
     }
     c.restore();
     if (t.brain && (!t.hp || t.untargetable > 0)) continue;
-    c.fillStyle = "#fff1d8";
-    c.fillText(
-      t === p ? (s.story ? s.name : p.name) : (t.name || t.type) + (t.phases ? " · " + t.phase : ""),
-      t.x,
-      t.y - t.h - 16,
-    );
-    if (t.role === "enemy") {
-      c.fillStyle = "#f07679";
-      c.fillRect(t.x - 22, t.y - t.h - 10, (44 * t.hp) / t.max, 4);
+    // A boss has its name and health on the fixed bar at the top instead.
+    if (!isBoss(t)) {
+      c.fillStyle = "#fff1d8";
+      c.fillText(
+        t === p ? (s.story ? s.name : p.name) : (t.name || t.type) + (t.phases ? " · " + t.phase : ""),
+        t.x,
+        t.y - t.h - 16,
+      );
+      if (t.role === "enemy") {
+        c.fillStyle = "#f07679";
+        c.fillRect(t.x - 22, t.y - t.h - 10, (44 * t.hp) / t.max, 4);
+      }
     }
     if (app.debug) {
       c.strokeStyle = "#65ffd8";
@@ -134,29 +138,13 @@ export function draw(app) {
   }
   c.restore();
   hud(app, dt);
-  c.textAlign = "center";
-  let near = nearby(s);
-  let label = map.travel
-    ? "Yolculuğu atla"
-    : near?.target
-      ? s.data.maps[near.target].name
-      : near?.name;
-  c.fillStyle = "#ffdab0";
-  c.fillText(
-    label
-      ? app.input.bindings[app.input.profile].use.replace("Key", "") +
-          "   /   " +
-          label
-      : s.map.hint
-        ? fill(s, s.map.hint)
-        : p.mask
-          ? "Maske açık · Dua ile ruhları bağla"
-          : "",
-    camera.width / 2,
-    // Narrow screens lift the prompt clear of the quick slots.
-    camera.width < 700 ? 455 : 490,
-    camera.width - 16,
-  );
+  const near = nearby(s),
+    label = map.travel
+      ? "Yolculuğu atla"
+      : near?.target
+        ? s.data.maps[near.target].name
+        : near?.name;
+  overlay(app, dt, label, (map.hint && fill(s, map.hint)) || (p.mask ? "Maske açık · Dua ile ruhları bağla" : ""));
   if (s.title) {
     const t = s.title,
       mid = camera.width / 2;
