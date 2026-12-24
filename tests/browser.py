@@ -120,7 +120,9 @@ def check(browser, url, dev, static=False):
         p.reload()
         p.get_by_text("Proje yüklenemedi",exact=False).wait_for()
         p.unroute("**/game/project.json")
-        p.route("**/manifest.json", lambda route: route.fulfill(json=[]))
+        # No media at all. Content packs stay: project maps use their enemy types.
+        p.route("**/manifest.json", lambda route: route.fulfill(
+            json=[a for a in route.fetch().json() if a["path"].startswith("game/packs/")]))
         p.reload()
         p.wait_for_selector("#pause")
         key("F2")
