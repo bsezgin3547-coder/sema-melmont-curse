@@ -1,6 +1,6 @@
 import { el, field, select } from "../engine/ui.js";
 import { spin, cost, learn, useItem } from "../engine/rpg.js";
-import { choices, choose } from "../engine/story.js";
+import { dialogue } from "./dialogue.js";
 import { save, decode } from "../engine/save.js";
 import { actions } from "../engine/input.js";
 import { keyName } from "./keys.js";
@@ -205,8 +205,7 @@ export function menus(app) {
         if (v >= 0 && v <= 1) mixer.volume(k, v);
       });
   };
-  let talk = document.querySelector("#talk"),
-    last;
+  const talk = document.querySelector("#talk");
   app.navigate = (pad) => {
     let prev = app.buttons || [];
     app.buttons = pad?.buttons.map((b) => b.pressed) || [];
@@ -219,39 +218,7 @@ export function menus(app) {
     if (tap(0)) buttons[Math.max(0, i)]?.click();
     if (dialog.open && (tap(1) || tap(9))) app.close();
   };
-  app.dialogue = () => {
-    let s = app.s,
-      n = s.data.nodes[s.node];
-    if (n === last) return;
-    last = n;
-    mixer.stop("dialogue");
-    talk.replaceChildren();
-    talk.hidden = !n;
-    if (!n) return;
-    mixer.play(n.audio, "dialogue");
-    for (let side of ["left", "right"]) {
-      let im = app.media[n[side]?.[n.emotion] || n[side]?.normal];
-      if (im) {
-        let img = el(talk, "img");
-        img.src = im.src;
-        img.style.float = side;
-      }
-    }
-    el(talk, "b", n.speaker);
-    el(talk, "p", n.textTr);
-    for (let a of choices(s))
-      button(talk, a.text, () => {
-        choose(s, a);
-        input.clear();
-        app.dialogue();
-      });
-    if (!talk.querySelector("button"))
-      button(talk, "Kapat", () => {
-        s.node = null;
-        app.dialogue();
-      });
-    talk.querySelector("button").focus();
-  };
+  app.dialogue = dialogue(app);
   for (let [id, f] of [
     ["pause", app.pause],
   ])
