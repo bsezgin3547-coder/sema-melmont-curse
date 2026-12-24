@@ -15,7 +15,23 @@ export function manifest() {
           entries.push({ schemaVersion: 1, id: path.slice("assets/audio/".length), type: "music", path });
         continue;
       }
-      if (!/\.(png|webp|mp3|wav)$/.test(path) && path !== "game/project.json" && path !== "game/music.json" && !/^game\/packs\/[^/]+\.json$/.test(path))
+      // Menu video and loading pictures are uploaded by hand too: free names.
+      if (/^assets\/ui\/(menu|loading)\//.test(path)) {
+        const loading = path.startsWith("assets/ui/loading/");
+        if (
+          (loading ? /\.(png|jpe?g|webp)$/i : /\.mp4$/i).test(path) &&
+          !path.includes("/.") &&
+          fs.lstatSync(path).isFile()
+        )
+          entries.push({
+            schemaVersion: 1,
+            id: path.slice("assets/ui/".length),
+            type: loading ? "loading" : "video",
+            path,
+          });
+        continue;
+      }
+      if (!/\.(png|webp|mp3|wav)$/.test(path) && path !== "game/project.json" && path !== "game/music.json" && path !== "game/loading.json" && !/^game\/packs\/[^/]+\.json$/.test(path))
         continue;
       if (
         !/^[a-z0-9._/-]+$/.test(path) ||

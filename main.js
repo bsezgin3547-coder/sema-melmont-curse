@@ -12,6 +12,8 @@ import { initRpg, elapse } from "./engine/rpg.js";
 import { draw } from "./game/draw.js";
 import { menus } from "./game/menus.js";
 import { soundtrack } from "./game/soundtrack.js";
+import { loadingScreen } from "./game/loading.js";
+import { menuVideo } from "./game/menuvideo.js";
 async function boot() {
   let canvas = document.querySelector("canvas"),
     input = new Input(),
@@ -43,6 +45,8 @@ async function boot() {
   app.sources = { project: await json("game/project.json"), packs };
   app.reset(merge(app.sources.project, packs));
   app.music = await soundtrack(app, list);
+  app.loading = await loadingScreen(app, list);
+  const video = menuVideo(app, list);
   await import("./editor/panel.js").then((m) => m.install(app));
   menus(app);
   input.attach(canvas);
@@ -50,6 +54,8 @@ async function boot() {
     app.reset(app.data);
     app.s.name = name;
     start(app.s, app.data.story.start);
+    runStory(app.s); // enter the first map so its loading screen is the one shown
+    app.loading.show(app.s.id);
   };
   let last = performance.now();
   const busy = (s) => s.node || s.movie || s.title || s.ending;
@@ -65,6 +71,8 @@ async function boot() {
   }
   function update(dt) {
     let { s } = app;
+    app.loading.watch(s);
+    if (app.loading.active) return false;
     if (s.movie) {
       if (!s.movie.time) {
         const shot = shots(s, s.movie.id)[s.movie.shot ?? 0];
@@ -93,7 +101,8 @@ async function boot() {
       }
     }
     input.end();
-    return !app.dialog.open;
+    app.loading.watch(app.s);
+    return !app.dialog.open && !app.loading.active;
   }
   let readGamepads = navigator.getGamepads?.bind(navigator);
   function frame(now) {
@@ -109,18 +118,22 @@ async function boot() {
         console.warn("Gamepad erişimi kapalı. Klavye ve fare kullanılabilir.");
       }
     }
-    let modal = app.dialog.open || app.s.node;
+    app.loading.update(dt);
+    const waiting = app.loading.active;
+    let modal = app.dialog.open || app.s.node || waiting;
     app.navigate(pad);
     if (!modal) input.poll(pad);
-    else if (pad) {
+    else if (pad || waiting) {
       input.clear();
-      input.blocked = new Set(
-        pad.buttons.flatMap((b, i) => (b.pressed ? ["B" + i] : [])),
-      );
+      if (pad)
+        input.blocked = new Set(
+          pad.buttons.flatMap((b, i) => (b.pressed ? ["B" + i] : [])),
+        );
     }
-    clock.advance(dt, update, app.dialog.open || document.hidden);
-    app.dialogue();
+    clock.advance(dt, update, app.dialog.open || document.hidden || waiting);
+    if (!app.loading.active) app.dialogue();
     app.music.update(dt);
+    video.update(dt);
     const width = Math.max(1, Math.round(canvas.clientWidth * devicePixelRatio));
     const height = Math.max(1, Math.round(canvas.clientHeight * devicePixelRatio));
     if (canvas.width !== width) canvas.width = width;

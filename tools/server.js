@@ -13,6 +13,9 @@ let mime = {
   wav: "audio/wav",
   mp3: "audio/mpeg",
   ogg: "audio/ogg",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  mp4: "video/mp4",
 };
 http
   .createServer(async (req, res) => {
@@ -33,12 +36,13 @@ http
         return;
       }
       path = decodeURIComponent(path);
-      const music = path.startsWith("assets/audio/music/");
+      // Hand-uploaded folders keep free file names; media there can be seeked.
+      const free = /^assets\/(audio\/music|ui\/menu|ui\/loading)\//.test(path);
       let type = mime[path.split(".").at(-1).toLowerCase()];
       if (
         !type ||
         path.includes("..") ||
-        (!music &&
+        (!free &&
           !/^(index.html$|style.css$|main.js$|(assets|game|engine|editor)\/[\w./-]+$)/.test(
             path,
           ))
@@ -46,8 +50,8 @@ http
         throw Error();
       res.setHeader("Content-Type", type);
       const body = fs.readFileSync(path);
-      // Byte ranges let the browser seek inside music.
-      const range = music && /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? "");
+      // Byte ranges let the browser seek inside media.
+      const range = free && /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? "");
       if (range && +range[1] < body.length) {
         const end = Math.min(body.length - 1, range[2] ? +range[2] : body.length - 1);
         res.writeHead(206, {

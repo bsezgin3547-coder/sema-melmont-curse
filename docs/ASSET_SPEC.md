@@ -107,3 +107,9 @@ Sema için yaklaşık 163 cm boyun dünya karşılığı mevcut 60 piksel yükse
 `game/music.json`: `{ "schemaVersion": 1, "volume": 0–1, "loop": bool, "crossfade": saniye, "areas": { alan: ["boss/dosya.mp3"] } }`. Alan anahtarları `menu`, `idle`, `combat`, `boss`, `cinematic`, `region:<harita>`, `boss:<tip>`, `cinematic:<sinematik>`. Yollar müzik klasörüne göredir.
 
 Öncelik sinematik > boss > combat > bölge > idle; ana menü yalnız `menu` çalar. Ataması veya dosyası olmayan alan bir alttakine düşer. Kabul: dosya ekleyip build almak kod değişikliği gerektirmez; eksik dosya hata vermez.
+
+## Menü videosu ve yükleme ekranları
+
+`assets/ui/menu/menu_video.mp4` manifest'e `type: "video"`, `assets/ui/loading/` altındaki PNG, JPG, JPEG ve WebP dosyaları `type: "loading"` olarak yazılır. Yükleme görsellerinde dosya adı serbesttir.
+
+`game/loading.json`: `{ "schemaVersion": 1, "seconds": 0–30, "pool": ["dosya.png"], "areas": { alan: ["dosya.png"] } }`. Alan anahtarları `map:<harita>` ve `region:<bölge>`; bölge, harita kimliğinin ilk noktadan önceki kısmıdır. Sıra: harita, bölge, genel havuz, (havuz boşsa) tüm görseller.

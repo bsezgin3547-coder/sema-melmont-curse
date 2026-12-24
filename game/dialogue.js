@@ -87,7 +87,7 @@ export function dialogue(app) {
   }
   // The interact key advances a line that has a single way forward.
   window.addEventListener("keydown", (e) => {
-    if (e.repeat || app.dialog.open || !app.s.node) return;
+    if (e.repeat || app.dialog.open || app.loading.active || !app.s.node) return;
     if (e.code !== input.bindings[input.profile].use) return;
     const buttons = talk.querySelectorAll("button");
     if (buttons.length === 1) {

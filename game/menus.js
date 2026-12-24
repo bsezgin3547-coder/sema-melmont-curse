@@ -41,22 +41,32 @@ export function menus(app) {
     box.classList.add("ui-menu");
     return box;
   };
+  // Title screens: a plain list on the left, over the menu video when there is one.
+  const titleScreen = (title) => {
+    const box = screen(title);
+    box.classList.add("ui-title");
+    box.firstChild.remove();
+    return box;
+  };
+  const choose = (box) => {
+    for (const b of box.querySelectorAll("button")) b.onmouseenter = () => b.focus();
+    box.querySelector("button").focus();
+  };
   // The title screen cannot be dismissed, only answered.
   app.title = () => {
-    let box = screen("Sema Melmont's Curse");
-    box.firstChild.remove();
+    let box = titleScreen("Sema Melmont's Curse");
     app.locked = true;
     app.inMenu = true;
     const status = () => el(box, "p", "Kayıt yok veya bozuk.");
     button(box, "Yeni oyun", () => {
-      let pick = screen("Adını seç");
-      pick.firstChild.remove();
+      let pick = titleScreen("Adını seç");
       for (let name of heroNames)
         button(pick, name, () => {
           app.close();
           app.newGame(name);
         });
       button(pick, "Geri", app.title);
+      choose(pick);
     });
     if (localStorage.getItem("ghost"))
       button(box, "Devam et", () => {
@@ -66,6 +76,7 @@ export function menus(app) {
       app.reset(app.data);
       app.close();
     });
+    choose(box);
   };
   function restore(key) {
     try {
@@ -76,6 +87,7 @@ export function menus(app) {
       mixer.levels = b.levels;
       Object.assign(input, { bindings: b.bindings, profile: b.profile, zone: b.zone });
       app.close();
+      app.loading.show(s.id);
       return true;
     } catch {
       return false;
@@ -83,7 +95,7 @@ export function menus(app) {
   }
   app.open = (title) => {
     app.locked = false;
-    dialog.classList.remove("ui-menu", "ui-growth");
+    dialog.classList.remove("ui-menu", "ui-growth", "ui-title");
     input.clear();
     dialog.replaceChildren();
     button(dialog, "Kapat ×", app.close);
@@ -218,6 +230,7 @@ export function menus(app) {
   app.navigate = (pad) => {
     let prev = app.buttons || [];
     app.buttons = pad?.buttons.map((b) => b.pressed) || [];
+    if (app.loading.active) return;
     let tap = (k) => app.buttons[k] && !prev[k];
     if (!dialog.open && !app.s.node) return;
     let buttons = [...(dialog.open ? dialog : talk).querySelectorAll("button:not(:disabled)")];
