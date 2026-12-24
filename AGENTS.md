@@ -2,6 +2,8 @@
 
 Her göreve başlamadan önce AGENTS.md, RAPOR.md, README.md ve ilgili teknik belgeleri oku. Aşağıdaki kurallar tüm depo için geçerlidir.
 
+Görev bir dosyayla verildiğinde başlamadan önce ilgili `gorevler/gorev_NNN.md` dosyasını oku ve kabul ölçütlerini uygula. Arşivlenmiş görev metinlerini koru. Önceki görev dosyalarını silme, değiştirme veya üzerlerine yazma.
+
 ## Mimari ve veri
 - Motor ile oyuna özel içerik kesinlikle ayrı olmalı.
 - Bir mekanik tek bir sistem tarafından yönetilmeli.
