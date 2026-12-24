@@ -9,7 +9,6 @@ Ana hikâye başlık ekranından iki sona kadar geçici görsel ve karşılaşma
 - Savaş, düşman davranışları, boss fazları, harita geçişleri ve at arabası yolculuğu
 - Diyalog, görevler, sinematikler, envanter, ruh çarkı, perkler ve yedekli kayıt
 - F2 paneli, içerik editörleri ve yerel ses simülasyonu
-- Yeni ana HUD (portre, canlı dolan barlar, hızlı yuvalar)
 - Veri odaklı hikâye komutları, on bölümlük senaryo paketleri, F2 hikâye editörü ve [asset listesi](docs/HIKAYE_ASSET_LISTESI.md)
 - Dört ghoul türü, iki yarı form, ekipman varyantlı iskelet ve arbaletli iskelet
 - Köyden girilen düşman test haritası; savaş alanında rigli ghoul
@@ -24,4 +23,4 @@ Ana hikâye başlık ekranından iki sona kadar geçici görsel ve karşılaşma
 
 - Statik geliştirme paketinde F2 Chromium ile doğrulandı. Cloudflare canlı yayın doğrulaması açık.
 
-[Son ayrıntılı rapor — UI Aşama 1](raporlar/rapor_017.md)
+[Son ayrıntılı rapor — Görev 017](raporlar/rapor_017.md)
