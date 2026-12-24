@@ -6,6 +6,8 @@ import { nearby } from "../engine/world.js";
 import { drawMovie } from "../engine/story.js";
 import { hud } from "./hud.js";
 import { overlay } from "./overlay.js";
+import { current } from "../engine/script.js";
+import { fill, test } from "../engine/condition.js";
 let last = 0;
 export function draw(app) {
   const now = performance.now(),
@@ -19,6 +21,20 @@ export function draw(app) {
     c.restore();
     return;
   }
+  if (s.ending) {
+    c.fillStyle = "#050409";
+    c.fillRect(0, 0, camera.width, 540);
+    c.textAlign = "center";
+    c.fillStyle = "#f3ddc0";
+    c.font = "26px Georgia";
+    c.fillText(s.ending.title, camera.width / 2, 235, camera.width - 24);
+    c.font = "19px Georgia";
+    c.fillText("Sema Melmont's Curse — SON", camera.width / 2, 285);
+    c.font = "14px sans-serif";
+    c.fillText("E  ·  Ana menü", camera.width / 2, 470);
+    c.restore();
+    return;
+  }
   skyline(c, s);
   c.textAlign = "center";
   c.font = "15px system-ui";
@@ -29,6 +45,17 @@ export function draw(app) {
     if (im) c.drawImage(im, camera.x * (1 - layer.parallax), 0, map.width, 540);
   }
   terrain(c, map);
+  for (let a of map.props || []) {
+    if (!test(s, a.if)) continue;
+    let im = media[a.image];
+    if (im) c.drawImage(im, a.x - a.w / 2, a.y - a.h, a.w, a.h);
+    else {
+      c.fillStyle = a.color;
+      c.fillRect(a.x - a.w / 2, a.y - a.h, a.w, a.h);
+      c.fillStyle = "#fff1d8";
+      c.fillText(a.image, a.x, a.y - a.h - 6);
+    }
+  }
   for (let a of map.doors) {
     c.fillStyle = "#161322";
     c.fillRect(a.x - 32, a.y - 85, 64, 85);
@@ -58,7 +85,7 @@ export function draw(app) {
     c.arc(a.x, a.y, a.radius ?? (a.vx ? 7 : 18), 0, 7);
     c.fill();
   }
-  for (let t of map.travel ? [] : [...s.actors, p]) {
+  for (let t of map.travel || map.ride ? [] : [...s.actors, p]) {
     if (
       t.x < camera.x - 100 ||
       t.x > camera.x + camera.width / camera.zoom + 100 ||
@@ -86,7 +113,7 @@ export function draw(app) {
     if (t.brain && (!t.hp || t.untargetable > 0)) continue;
     c.fillStyle = "#fff1d8";
     c.fillText(
-      t === p ? p.name : (t.name || t.type) + (t.phases ? " · " + t.phase : ""),
+      t === p ? (s.story ? s.name : p.name) : (t.name || t.type) + (t.phases ? " · " + t.phase : ""),
       t.x,
       t.y - t.h - 16,
     );
@@ -114,6 +141,18 @@ export function draw(app) {
       : near?.target
         ? s.data.maps[near.target].name
         : near?.name;
-  overlay(app, dt, label, map.hint || (p.mask ? "Maske açık · Dua ile ruhları bağla" : ""));
+  overlay(app, dt, label, (map.hint && fill(s, map.hint)) || (p.mask ? "Maske açık · Dua ile ruhları bağla" : ""));
+  if (s.title) {
+    const t = s.title,
+      mid = camera.width / 2;
+    c.fillStyle = t.black ? "#050409" : "#0b0914aa";
+    c.fillRect(0, 0, camera.width, 540);
+    c.globalAlpha = Math.min(1, t.time * 2 + 0.2, Math.max(0.1, (t.seconds - t.time) * 2));
+    c.fillStyle = "#f7e3c4";
+    c.font = "38px Georgia";
+    c.fillText(fill(s, t.text), mid, 255, camera.width - 24);
+    c.font = "17px Georgia";
+    c.fillText(fill(s, t.sub), mid, 300, camera.width - 24);
+  }
   c.restore();
 }

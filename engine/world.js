@@ -2,6 +2,8 @@ import { Camera, body, inside, move } from "./core.js";
 import { entity } from "./animation.js";
 import { control, projectiles } from "./combat.js";
 import { think } from "./ai.js";
+import { test } from "./condition.js";
+import { summon } from "./script.js";
 export function world(data) {
   let s = {
     data,
@@ -14,6 +16,7 @@ export function world(data) {
       ...entity(data, data.player, 0, 0),
       mana: 100,
       souls: data.settings.souls,
+      gold: 0,
       extraJump: false,
       airDash: false,
     },
@@ -26,6 +29,8 @@ export function enter(s, id, spawn = "start") {
     pos = m?.spawns[spawn];
   if (!Array.isArray(pos)) throw Error("Geçersiz hedef " + id);
   let actors = m.entities.map(([type, x, y]) => entity(s.data, type, x, y));
+  // Script-spawned enemies come back after a respawn or load until they are defeated.
+  (s.story?.live[id] || []).forEach((row, i) => row && actors.push(summon(s, row, i)));
   Object.assign(s, {
     map: m,
     id,
@@ -52,7 +57,7 @@ export function enter(s, id, spawn = "start") {
 }
 export function nearby(s) {
   let near = (t) => Math.abs(s.p.x - t.x) < 70 && Math.abs(s.p.y - t.y) < 85;
-  return [...s.actors.filter((t) => t.role === "npc"), ...s.map.doors]
+  return [...s.actors.filter((t) => t.role === "npc" && !t.silent), ...s.map.doors]
     .filter(near)
     .sort((a, b) => Math.abs(a.x - s.p.x) - Math.abs(b.x - s.p.x))[0];
 }
@@ -60,6 +65,8 @@ export function step(s, i, dt) {
   let { p, map } = s;
   s.time += dt;
   s.elapsed += dt;
+  // A scripted ride only advances through the story.
+  if (map.ride) return;
   if (map.travel) {
     if (s.elapsed >= map.travel.seconds || i.tap("use"))
       enter(s, map.travel.target);
@@ -68,12 +75,12 @@ export function step(s, i, dt) {
   if (i.tap("use")) {
     let t = nearby(s);
     if (t?.target) {
-      if (t.requires && !s.flags?.[t.requires]) return;
+      if (!test(s, t.requires)) return;
       enter(s, t.target, t.spawn);
       return;
     }
     if (t?.dialogue) {
-      s.events.push({ kind: "talk", target: t.dialogue });
+      s.events.push({ kind: "talk", target: t.dialogue, actor: t.type });
       return;
     }
   }
@@ -90,6 +97,9 @@ export function step(s, i, dt) {
   }
   if (s.spawned) s.actors.push(...s.spawned.splice(0));
   projectiles(s, dt);
+  // Forget fallen story enemies before they leave the list, or their fight never ends.
+  for (let t of s.actors)
+    if (t.tag && !t.hp && s.story?.live[s.id]) s.story.live[s.id][t.liveId] = null;
   // Rigged actors stay until their death clip has finished.
   s.actors = s.actors.filter((t) => (t.brain ? !t.gone : t.hp) && t.y < 700);
   s.effects = s.effects.filter((a) => (a.life -= dt) > 0);
@@ -101,7 +111,7 @@ export function step(s, i, dt) {
       else s.touch.delete(t.id);
     }
   }
-  if (p.y > 690 || !p.hp) {
+  if (p.y > 690 || (!p.hp && !s.story?.holdDeath)) {
     p.hp = p.max;
     enter(s, s.id, s.spawn);
   }

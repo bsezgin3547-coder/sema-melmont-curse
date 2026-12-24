@@ -1,17 +1,25 @@
-# Rapor 014 — UI Aşama 4: perk ağacı ve ruh çarkı
+# Görev 014 — Hikâye dalını güncel `main` ile uyumlu hale getirme (PR #8)
 
-24 Aralık 2026.
+24 Aralık 2026. 011–013 numaraları açık arayüz PR'larında kullanıldığı için bu rapor 014.
 
 ## Yapılanlar
-Solda dinamik perk ağacı (dört çerçeve durumu, aktif/pasif bağlantı), sağda yarım ruh çarkı (yuva dilimleri, kilitler, pozitif/negatif işaretleri, dönüş animasyonu). Dilim görseli kenar kalınlığı korunarak 180/7 dereceye uyarlandı.
 
-## Değişen dosyalar
-`game/growth.js` (yeni), `game/menus.js`, `style.css`, `tools/ui_assets.py`, `assets/ui/`, `tests/growth.test.js`, `docs/UI.md`, `RAPOR.md`.
-
-## Sınırlamalar
-- Perk ikonu görseli yok; adın baş harfi gösteriliyor.
-- Gamepad gezinmesi sıralıdır (yönlü ağaç gezinmesi yok).
-- Negatif statlar mevcut mekanikteki gibi ayrı yuvalardadır ve kilitlenemez.
+- PR #4 ve #9 sonrası `main` hikâye dalına alındı. Çakışmalar `main.js`, `tests/browser.py` ve `RAPOR.md` dosyalarındaydı. PR #4'ün F2 yükleme sırası, gamepad hata yakalaması, statik paket ve tarayıcı testleri korundu.
+- [PR 8 denetimindeki](../incelemeler/pr_008.md) bulgular:
+  - Koşul ağaçları (sahne adımı, düğüm, seçenek, görev aşaması, kapı, sahne nesnesi) artık yükleme ve içe aktarmada doğrulanıyor (`engine/validate.js`).
+  - Kayıttaki hikâye düşmanı satırlarında koordinat, etiket ve can türü denetleniyor.
+  - Hikâye boss'unun hasarı kayıtta korunuyor. Ölünce karşılaşma yine tam canla başlıyor (`engine/save.js`).
+  - Gamepad bulgusu birleştirmeyle giderildi.
+- `tests/enemy_browser.py` başlık ekranı yüzünden `?sandbox` adresini kullanıyor.
 
 ## Testler
-`npm test` 50/50; `tests/browser.py`, `tests/viewport.py` geçti; taklit gamepad ile perk alma, çevirme ve kapatma denendi (fiziksel cihaz sınanmadı).
+
+- `npm test`: 63/63 (üç yeni gerileme testi dahil).
+- `npm run build`, `build:dev`, `build:cloudflare`: başarılı.
+- Chromium: `browser.py`, `viewport.py`, `editor_browser.py`, `enemy_browser.py` geçti. `story_browser.py`: geçti (dövüşlerin çoğu F2 araçlarıyla).
+- İnsan eliyle oynanış ve Cloudflare canlı yayını doğrulanmadı.
+
+## Açık konular
+
+- Düşman test alanına artık `?sandbox` adresinden girilir.
+- PR #10–#12 `game/draw.js`, `game/menus.js` ve `style.css` dosyalarına dokunuyor. Bu dalla yeniden çakışma beklenir; iki arayüz birlikte sınanmalı.

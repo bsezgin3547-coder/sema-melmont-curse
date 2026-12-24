@@ -11,7 +11,7 @@ export function skyline(c, s) {
   c.fill();
   for (let i = 0; i < 85; i++)
     c.fillRect((i * 349) % s.camera.width, (i * i * 71) % 215, 1.6, 1.6);
-  let offset = s.map.travel ? s.elapsed * 320 : s.camera.x;
+  let offset = s.map.travel || s.map.ride ? s.elapsed * 320 : s.camera.x;
   for (let [depth, col] of [
     [0.16, "#543955"],
     [0.38, "#372a47"],

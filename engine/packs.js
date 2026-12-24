@@ -1,5 +1,17 @@
 // Content packs add records next to the project file. Project records override pack records.
-const sections = ["rigs", "clips", "types", "shots"];
+export const sections = [
+  "rigs",
+  "clips",
+  "types",
+  "shots",
+  "maps",
+  "nodes",
+  "quests",
+  "movies",
+  "scenes",
+  "speakers",
+  "values",
+];
 export function merge(project, packs) {
   const added = Object.fromEntries(sections.map((k) => [k, {}]));
   for (let pack of packs) {
@@ -12,5 +24,7 @@ export function merge(project, packs) {
   }
   const result = { ...project };
   for (let k of sections) result[k] = { ...project[k], ...added[k], ...project[k] };
+  // The story entry point may come from a pack.
+  for (let pack of packs) if (pack.story) result.story = pack.story;
   return result;
 }
