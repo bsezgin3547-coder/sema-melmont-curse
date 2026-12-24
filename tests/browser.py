@@ -1,4 +1,5 @@
 """Run with the development server on port 4173 and a fresh dist/."""
+from sema_browser import check_sema
 import json
 import shutil
 from functools import partial
@@ -11,6 +12,7 @@ class Quiet(SimpleHTTPRequestHandler):
         pass
 
 def check(browser, url, dev, static=False):
+    check_sema(browser, url, dev)
     p = browser.new_page(viewport={"width":1280,"height":800})
     p.set_default_timeout(3500)
     errors=[]
@@ -24,7 +26,7 @@ def check(browser, url, dev, static=False):
     for entry in p.request.get(url + "/manifest.json").json():
         response = p.request.get(url + "/" + entry["path"])
         assert response.ok and response.body(), entry["path"]
-    p.wait_for_selector("footer b")
+    p.wait_for_selector("#pause")
     key=p.keyboard.press
     def click(name):
         p.get_by_role("button",name=name,exact=True).click()
@@ -72,6 +74,7 @@ def check(browser, url, dev, static=False):
             key(k)
         p.wait_for_timeout(350)
         key("F2")
+        p.get_by_role("button", name="Düşman spawn", exact=True).wait_for()
         click("ElevenLabs · Mock")
         click("Eksikleri üret")
         audio = p.wait_for_selector("audio")
@@ -119,7 +122,7 @@ def check(browser, url, dev, static=False):
         p.unroute("**/game/project.json")
         p.route("**/manifest.json", lambda route: route.fulfill(json=[]))
         p.reload()
-        p.wait_for_selector("footer b")
+        p.wait_for_selector("#pause")
         key("F2")
         p.locator("select").first.select_option("rig")
         close()

@@ -1,10 +1,27 @@
 import { previewVoices } from "./voice.js";
 import { preview } from "./preview.js";
+import { enemySection } from "./enemies.js";
 import { el, select, field } from "../engine/ui.js";
 import { entity, play, advance, duration } from "../engine/animation.js";
 import { fire } from "../engine/combat.js";
 import { enter } from "../engine/world.js";
 import { validate } from "../engine/validate.js";
+// Keyed tracks are generated data: hidden from the text editor and restored on validation.
+const editable = (section, value) =>
+  section === "clips"
+    ? Object.fromEntries(
+        Object.entries(value).map(([id, clip]) => [
+          id,
+          clip.tracks ? { ...clip, tracks: "(üretilmiş)" } : clip,
+        ]),
+      )
+    : value;
+function restore(section, value, draft) {
+  if (section === "clips")
+    for (let [id, clip] of Object.entries(value))
+      if (clip.tracks === "(üretilmiş)") clip.tracks = draft.clips[id]?.tracks;
+  return value;
+}
 export function install(app) {
   let draft,
     section = "maps";
@@ -31,7 +48,16 @@ export function install(app) {
         app.clock.dropped.toFixed(2) +
         " s",
     );
-    select(box, ["box", "sprite", "rig"], app.mode, (v) => (app.mode = v));
+    select(box, ["auto", "box", "sprite", "rig"], app.mode, (v) => (app.mode = v));
+    const run = s.data.clips[p.runClip];
+    if (run) {
+      const fps = field(box, "Koşu FPS", app.runFps ?? run.fps, (value) => {
+        if (Number.isFinite(value)) app.runFps = Math.max(12, Math.min(24, Math.round(value)));
+        fps.value = app.runFps ?? run.fps;
+      });
+      fps.min = 12;
+      fps.max = 24;
+    }
     for (let [o, k, label] of [
       [s, "god", "God"],
       [app, "debug", "Hitbox / hurtbox"],
@@ -74,7 +100,10 @@ export function install(app) {
     });
     function action(k, label, fn) {
       let ids = Object.keys(s.data[k]).filter(
-        (id) => k !== "types" || s.data.types[id].role !== "player",
+        (id) =>
+          k === "types"
+            ? s.data.types[id].role !== "player"
+            : k !== "clips" || !s.data.clips[id].rig,
       );
       if (!ids.length) return;
       let a = select(box, ids, ids[0], () => {});
@@ -109,6 +138,7 @@ export function install(app) {
       play(p, c);
       advance(p, (duration(c) * slider.value) / 100, () => {});
     });
+    enemySection(box, app, panel);
     el(box, "h3", "Proje verisi");
     btn("İçerik editörü", edit);
     btn("Oturum ayarlarını taslağa al", () => {
@@ -135,7 +165,7 @@ export function install(app) {
     input.type = "file";
     input.accept = ".json";
     let area = el(box, "textarea");
-    area.value = JSON.stringify(draft[section], null, 2);
+    area.value = JSON.stringify(editable(section, draft[section]), null, 2);
     let status = el(box, "pre");
     preview(box, section, area, draft, app.media, status);
     function report(e) {
@@ -151,7 +181,10 @@ export function install(app) {
     };
     function stage(fn) {
       try {
-        let next = validate({ ...draft, [section]: JSON.parse(area.value) });
+        let next = validate({
+          ...draft,
+          [section]: restore(section, JSON.parse(area.value), draft),
+        });
         draft = next;
         status.textContent =
           "Doğrulandı · " +

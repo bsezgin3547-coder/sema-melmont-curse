@@ -138,6 +138,31 @@
     }
   },
   "clips": {
+    "sema_idle": {
+      "image": "sema_idle",
+      "frames": [{ "rect": [4, 4, 394, 1408], "foot": [206, 1408] }],
+      "scale": 0.04261363636,
+      "fps": 1,
+      "loop": true,
+      "events": []
+    },
+    "sema_run": {
+      "image": "sema_run",
+      "frames": [
+        { "rect": [4, 0, 243, 400], "foot": [150, 395] },
+        { "rect": [303, 0, 215, 400], "foot": [123, 395] },
+        { "rect": [558, 0, 231, 400], "foot": [138, 395] },
+        { "rect": [814, 0, 247, 400], "foot": [154, 395] },
+        { "rect": [1088, 0, 267, 400], "foot": [153, 395] },
+        { "rect": [1380, 0, 224, 400], "foot": [131, 395] },
+        { "rect": [1650, 0, 226, 400], "foot": [133, 395] },
+        { "rect": [1925, 0, 222, 400], "foot": [129, 395] }
+      ],
+      "scale": 0.145,
+      "fps": 16,
+      "loop": true,
+      "events": []
+    },
     "idle": {
       "frames": [
         {
@@ -237,6 +262,8 @@
       "color": "#df5964",
       "role": "player",
       "name": "Sema",
+      "idleClip": "sema_idle",
+      "runClip": "sema_run",
       "hurtbox": [-15, -57, 30, 57]
     },
     "wolf": {

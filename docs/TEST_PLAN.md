@@ -43,3 +43,4 @@ Eski rig için kabul testi gerçek kaynak ve beklenen poz örnekleri geldikten s
 | browser.py | F01 dahil tarayıcıda giriş, kayıt, diyalog, editör, geçersiz JSON ve üretim sürümü |
 
 Bunlar yukarıdaki senaryoların alt kümeleridir. Özellikle gamepad donanımı, bütün görsel varyantlar, karışık ses çıkışı ve uzun süreli kare zamanı elle veya ek otomasyonla ölçülmelidir.
+| enemies.test.js | A01, B01, D01, E01 için rig dönüşümü, anahtarlı poz, olay zamanı, ekipman, uzuv, bölünme ve gömülme |

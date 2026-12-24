@@ -3,6 +3,7 @@ import { Input } from "./engine/input.js";
 import { world, step } from "./engine/world.js";
 import { entity, loadMedia } from "./engine/animation.js";
 import { validate } from "./engine/validate.js";
+import { merge } from "./engine/packs.js";
 import { Mixer } from "./engine/audio.js";
 import { initStory, processEvents, cinema } from "./engine/story.js";
 import { initRpg, elapse } from "./engine/rpg.js";
@@ -18,7 +19,7 @@ async function boot() {
     clock,
     input,
     mixer,
-    mode: "box",
+    mode: "auto",
     fps: 60,
     dialog: document.querySelector("dialog"),
     c: canvas.getContext("2d"),
@@ -31,7 +32,11 @@ async function boot() {
     app.s = s;
     mixer.stop();
   };
-  app.reset(await (await fetch("/game/project.json")).json());
+  const json = async (path) => (await fetch("/" + path)).json();
+  const packs = await Promise.all(
+    list.filter((a) => a.path.startsWith("game/packs/")).map((a) => json(a.path)),
+  );
+  app.reset(merge(await json("game/project.json"), packs));
   await import("./editor/panel.js").then((m) => m.install(app));
   menus(app);
   input.attach(canvas);
@@ -97,6 +102,14 @@ async function boot() {
     }
     clock.advance(dt, update, app.dialog.open || document.hidden);
     app.dialogue();
+    const width = Math.max(1, Math.round(canvas.clientWidth * devicePixelRatio));
+    const height = Math.max(1, Math.round(canvas.clientHeight * devicePixelRatio));
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+    const scale = height / 540;
+    app.c.setTransform(scale, 0, 0, scale, 0, 0);
+    app.s.camera.width = width / scale;
+    app.s.camera.follow(app.s.p, app.s.map, 0);
     draw(app);
     requestAnimationFrame(frame);
   }
@@ -104,10 +117,12 @@ async function boot() {
     last = performance.now();
     input.clear();
   });
+  document.querySelector("#status").hidden = true;
+  document.querySelector("#pause").hidden = false;
   requestAnimationFrame(frame);
 }
 boot().catch(
   (e) =>
-    (document.querySelector("#guide").textContent =
+    (document.querySelector("#status").textContent =
       "Proje yüklenemedi · " + e.message),
 );

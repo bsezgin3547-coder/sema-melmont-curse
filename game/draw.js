@@ -42,27 +42,28 @@ export function draw(app) {
     c.fillText("✦", x, y + 5);
   }
   for (let a of s.areas) {
-    c.fillStyle = "#b1f86a";
-    c.fillRect(a.x - 46, a.y - 5, 92, 6);
+    const r = a.radius ?? 46;
+    c.fillStyle = a.color || "#b1f86a";
+    c.fillRect(a.x - r, a.y - 5, 2 * r, 6);
   }
   for (let a of [...s.shots, ...s.effects]) {
     c.fillStyle = a.color;
     c.beginPath();
-    c.arc(a.x, a.y, a.vx ? 7 : 18, 0, 7);
+    c.arc(a.x, a.y, a.radius ?? (a.vx ? 7 : 18), 0, 7);
     c.fill();
   }
   for (let t of map.travel ? [] : [...s.actors, p]) {
     if (
       t.x < camera.x - 100 ||
-      t.x > camera.x + 960 / camera.zoom + 100 ||
+      t.x > camera.x + camera.width / camera.zoom + 100 ||
       (t.spirit && !t.bound && !t.reveal && !p.mask && !app.debug)
     )
       continue;
     c.save();
-    c.translate(t.x, t.y);
+    c.translate(t.x - (t.moved || 0), t.y);
     c.scale(t.face, 1);
     if (t.immune) c.globalAlpha = 0.6;
-    if (!visual(c, t, s.data, media, app.mode)) {
+    if (!visual(c, t, s.data, media, app.mode, app.runFps)) {
       c.fillStyle = "#171427";
       c.fillRect(-t.w / 2 - 2, -t.h - 2, t.w + 4, t.h + 2);
       c.fillStyle = t.bound ? "#90efff" : t.color;
@@ -76,6 +77,7 @@ export function draw(app) {
       }
     }
     c.restore();
+    if (t.brain && (!t.hp || t.untargetable > 0)) continue;
     c.fillStyle = "#fff1d8";
     c.fillText(
       t === p ? p.name : (t.name || t.type) + (t.phases ? " · " + t.phase : ""),
@@ -100,6 +102,9 @@ export function draw(app) {
   }
   c.restore();
   c.fillStyle = "#100d20bf";
+  const hudScale = Math.min(1, camera.width / 650);
+  c.save();
+  c.scale(hudScale, hudScale);
   c.fillRect(18, 18, 231, 73);
   c.fillStyle = "#fff0db";
   c.fillText("CAN " + p.hp + "　·　RUH " + p.souls, 133, 41);
@@ -115,18 +120,20 @@ export function draw(app) {
   c.textAlign = "right";
   c.fillStyle = "#ffebc9";
   c.font = "24px Georgia";
-  c.fillText(map.name, 932, 46);
+  c.fillText(map.name, camera.width / hudScale - 20, 46);
   c.font = "15px system-ui";
   let y = 75;
   for (let [id, q] of Object.entries(s.quests)) {
     let a = s.data.quests[id];
     c.fillText(
       a.name + " · " + (q.paid ? "Tamamlandı" : a.stages[q.stage].label),
-      932,
+      camera.width / hudScale - 20,
       y,
     );
     y += 21;
   }
+  c.textAlign = "center";
+  c.restore();
   c.textAlign = "center";
   let near = nearby(s);
   let label = map.travel
@@ -145,8 +152,9 @@ export function draw(app) {
         : p.mask
           ? "Maske açık · Dua ile ruhları bağla"
           : "",
-    480,
-    510,
+    camera.width / 2,
+    490,
+    camera.width - 16,
   );
   c.restore();
 }

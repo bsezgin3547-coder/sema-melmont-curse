@@ -1,6 +1,14 @@
 import { inside, rect, move, overlap } from "./core.js";
 import { play, advance, duration } from "./animation.js";
 export function hurt(s, t, n, dir) {
+  if (t.untargetable > 0) return;
+  // A raised guard stops frontal damage; thorned guards answer a close attacker.
+  if (t.guard > 0 && dir === -t.face) {
+    if (t.thorns && Math.abs(s.p.x - t.x) < t.thorns.radius)
+      hurt(s, s.p, t.thorns.damage, -dir);
+    s.effects.push({ x: t.x + t.face * 10, y: t.y - t.h / 2, color: "#cfd8ff", life: 0.12 });
+    return;
+  }
   if (
     t.immune > 0 ||
     t.hp <= 0 ||
@@ -43,6 +51,7 @@ export function projectiles(s, dt) {
         (t) =>
           t.role !== "npc" &&
           t.hp &&
+          !(t.untargetable > 0) &&
           (!t.spirit || t.bound) &&
           inside(a.x, a.y, rect(t)),
       );
@@ -78,7 +87,7 @@ export function projectiles(s, dt) {
       for (let t of a.ally ? s.actors : [s.p])
         if (
           t.role !== "npc" &&
-          Math.abs(t.x - a.x) < 50 &&
+          Math.abs(t.x - a.x) < (a.radius ?? 50) &&
           Math.abs(t.y - a.y) < 65
         )
           hurt(s, t, a.damage, 0);

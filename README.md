@@ -1,6 +1,6 @@
 # Sema Melmont Curse · Ghost Engine
 
-Canvas 2D ve JavaScript ES Modules ile çalışan 2.5D aksiyon RPG deneme dünyası. Kutu karakterlerle başlar. Altı sahne, örnek görev ve sentetik medya içerir. Bu sürümdeki kısa diyaloglar ve yer adları test verisidir.
+Canvas 2D ve JavaScript ES Modules ile çalışan 2.5D aksiyon RPG deneme dünyası. Sema sabit duruş görseliyle başlar ve yatay harekette sekiz karelik koşu döngüsüne geçer. Altı sahne, örnek görev ve sentetik medya içerir. Bu sürümdeki kısa diyaloglar ve yer adları test verisidir.
 
 ## Çalıştırma
 
@@ -36,7 +36,7 @@ Ayarlar menüsünde profili seç, eksen ölü bölgesini veya tuş kodlarını d
 
 ## Editör ve F2
 
-- F2 ile duraklat ve paneli aç. Görünümü box, sprite veya rig olarak değiştir. FPS, fizik durumu, hitbox, hurtbox, god mode, kamera yakınlığı, konum ve denge ayarlarını buradan dene.
+- F2 ile duraklat ve paneli aç. Varsayılan auto görünümünde Sema için koşu hızı 16 FPS’tir. F2’de Koşu FPS alanından 12–24 seçebilir, ayrıca box, sprite ve rig görünümlerini deneyebilirsin. FPS, fizik durumu, hitbox, hurtbox, god mode, kamera yakınlığı, konum ve denge ayarlarını buradan dene.
 - Sahne seçip **Git**, düşman seçip **Spawn**, mermi seçip **Mermi** düğmesine bas. Diyalog, görev ve sinematik kayıtları da aynı şekilde başlatılır. Kaydırıcı, seçilen klibin başlangıç yüzdesini belirler.
 - **İçerik editörü** içinde önce bölüm, ardından kayıt seç. maps görünümünde noktaları sürükle. clips görünümünde imleci taşı ve olay düğmesine bas. types, nodes ve quests alanlarını formdan düzenle. Yeni nesneler, bağlantılar ve diğer alanlar için alttaki JSON’u kullan.
 - **Taslağı doğrula** geçerli bölümü bellekte tutar. Bölüm değiştirmeden önce bu düğmeye bas. **Oturum ayarlarını taslağa al** geçici denge değerlerini settings bölümüne aktarır. **JSON indir** tüm projeyi dışa aktarır.
@@ -67,6 +67,10 @@ python tests/browser.py
 
 `npm run build:dev` F2, kutu/sprite/rig görünümleri ve editörlerle birlikte `dist-dev/` üretir. Yerelde `python -m http.server 8081 --bind 127.0.0.1 --directory dist-dev` ile sunup tarayıcıda 8081 portunu aç. Statik geliştirme paketinde mock önizleme, build sırasında oluşturulan test tonunu oynatır. Önbellek sayfa oturumu boyunca tutulur. Yerel Node sunucusundaki `POST /voice` uç noktasını sınamak için `npm run dev` kullan. Gamepad erişimi tarayıcı politikasıyla kapalıysa klavye ve fareyle devam edebilirsin. JSON içe/dışa aktarımı yerel dosya seçici ve indirme üzerinden çalışır.
 
+### Mevcut korumalı geliştirme adresinde F2
+
+Dashboard’daki mevcut Worker adı, rota ve deploy komutu aynı kalır. Yetkili kullanıcılara ayrılmış bu Worker için build komutunu `npm run build:cloudflare` seç. Bu komut statik geliştirme paketini mevcut deploy komutunun okuduğu `./dist` dizinine yazar. Sonraki bir `npm run build` aynı dizini üretim paketiyle değiştirir. Yayına almadan önce mevcut hostname’in Access ile korunduğunu doğrula. Nihai üretim sürümü için build komutu `npm run build` olarak kalır.
+
 ## Cloudflare Workers kurulumu
 
 Üretim Worker’ı `sema-melmont-curse` için kök yapılandırma `wrangler.jsonc`, asset dizini `./dist` ve uyumluluk tarihi `2026-12-17`. Mevcut dashboard build komutu `npm run build` ile kullanılabilen üretim deploy komutu aşağıdadır.
@@ -89,3 +93,7 @@ GitHub Actions, PR’larda ve main güncellemelerinde yalnızca testleri ve iki 
 [Depo kuralları](AGENTS.md) · [Durum raporu](RAPOR.md) · [Motor şartnamesi](docs/ENGINE_SPEC.md) · [Veri biçimleri](docs/ASSET_SPEC.md) · [Mekanikler](docs/GAME_DESIGN.md) · [Hikâye](docs/LORE.md) · [Test kapsamı](docs/TEST_PLAN.md) · [Kararlar](docs/DECISIONS.md)
 
 engine/ ortak sistemleri, game/ içerik ve oyun ekranlarını, assets/ medyayı, editor/ geliştirme arayüzünü, tools/ yerel sunucu ve build araçlarını, tests/ testleri içerir. reference/ eski örnekler için ayrılmıştır.
+
+## Ekran ve kamera
+
+Oyun tarayıcı penceresini doldurur. F4 veya Ayarlar içindeki Tam ekran düğmesi tarayıcının tam ekran modunu açıp kapatır. Ayarlar → Yardım etkin profilin tuşlarını gösterir. Kamera varsayılan 2,1× yakınlıkta Sema’nın ayakta görünür boyunu ekran yüksekliğinin yaklaşık %23’ünde tutar. Geliştirme sürümünde F2 → Zoom canlı önizleme sağlar. Yerel sunucu açıkken `python tests/viewport.py` ile ekran ve giriş kontrollerini çalıştır.

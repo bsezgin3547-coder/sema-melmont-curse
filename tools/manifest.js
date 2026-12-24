@@ -5,7 +5,7 @@ export function manifest() {
   for (let dir of ["assets", "game"]) {
     for (let name of fs.readdirSync(dir, { recursive: true }).sort()) {
       let path = dir + "/" + name.replaceAll("\\", "/");
-      if (!/\.(png|webp|mp3|wav)$/.test(path) && path !== "game/project.json")
+      if (!/\.(png|webp|mp3|wav)$/.test(path) && path !== "game/project.json" && !/^game\/packs\/[^/]+\.json$/.test(path))
         continue;
       if (
         !/^[a-z0-9._/-]+$/.test(path) ||
