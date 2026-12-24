@@ -14,5 +14,5 @@ Kaynak sayfalar `reference/ui/`, oyun çıktıları `assets/ui/ui-*.png`. `pytho
 
 ## Menü, boss barı ve bildirimler
 - Oyun ekranları `ui-menu` sınıfını alır; F2 geliştirici pencereleri sade kalır.
-- `game/overlay.js`: boss barı (boss türü oyuncuyu fark mesafesine girince, boss yaşadıkça), görev bildirimleri, etkileşim tuşu çerçevesi, çark etkileri.
+- `game/overlay.js`: ekranın en üstünde sabit boss barı, ad barın içinde (boss türü oyuncuyu fark mesafesine girince, boss yaşadıkça; boss üzerinde dünya içi ad ve küçük can çubuğu çizilmez), görev bildirimleri, etkileşim tuşu çerçevesi, çark etkileri.
 - Boss sayılan düşman: türü `boss` veya `boss.` ile başlayan ya da `phases` taşıyan.
