@@ -81,14 +81,14 @@ export function draw(app) {
   }
   for (let t of map.travel || map.ride ? [] : [...s.actors, p]) {
     if (
-      t.x < camera.x - 100 ||
-      t.x > camera.x + camera.width / camera.zoom + 100 ||
+      t.x < camera.x - 100 * (t.size ?? 1) ||
+      t.x > camera.x + camera.width / camera.zoom + 100 * (t.size ?? 1) ||
       (t.spirit && !t.bound && !t.reveal && !p.mask && !app.debug)
     )
       continue;
     c.save();
     c.translate(t.x - (t.moved || 0), t.y);
-    c.scale(t.face, 1);
+    c.scale(t.face * (t.size ?? 1), t.size ?? 1);
     if (t.immune) c.globalAlpha = 0.6;
     if (!visual(c, t, s.data, media, app.mode, app.runFps)) {
       c.fillStyle = "#171427";
