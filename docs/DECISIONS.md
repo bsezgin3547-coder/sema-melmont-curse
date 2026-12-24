@@ -23,3 +23,10 @@
 
 - Eski rig paketleri kare kare `baked` poz yerine sadeleştirilmiş anahtar karelerle saklanır. Aynı veri proje dosyasını onlarca MB büyütürdü. Konum sadeleştirme toleransı 0,02 birimdir.
 - Rig düşmanlarının davranışı `engine/actor.js` içindedir. `brain` taşımayan düşmanlar mevcut davranışı korur.
+
+## Görev 008
+
+- Hikâye, sahne başına düz komut listesidir; ayrı bir betik dili veya ikinci bir paket yükleyici eklenmedi. Konum `{scene, step}` olduğu için bekleme sırasında alınan kayıt aynı yerden sürer.
+- Altın ve ruh puanı ayrı kaynaktır. Ödül, ücret ve eşikler `story.core.json` `values` içindedir ve F2'den değiştirilebilir.
+- Finalde ilk iki seçenek iyi sona, üçüncüsü kötü sona bağlanır.
+- Kayıt sürümü 2'ye çıktı; sürüm 1 kayıtlar okunur.

@@ -1,0 +1,398 @@
+{
+ "schemaVersion": 1,
+ "id": "story.ch09",
+ "type": "pack",
+ "maps": {
+  "s09.throne": {
+   "name": "Taht salonu",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [],
+   "doors": [],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s09.throne",
+   "music": "music.ch09",
+   "props": [{"x": 1050, "y": 460, "w": 60, "h": 110, "color": "#4a3550", "image": "prop.throne"}]
+  }
+ },
+ "nodes": {
+  "l686": {
+   "speaker": "Daelish",
+   "speakerId": "daelish",
+   "emotion": "normal",
+   "portrait": "portrait.daelish.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "... Onee-san?",
+   "textJa": "",
+   "audio": "vo.l686",
+   "next": "l688"
+  },
+  "l688": {"speaker": "", "speakerId": "note", "textTr": "{name} susar.", "textJa": "", "audio": "", "next": "l690"},
+  "l690": {
+   "speaker": "Daelish",
+   "speakerId": "daelish",
+   "emotion": "normal",
+   "portrait": "portrait.daelish.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Seni öldürdüğüme oldukça emindim.",
+   "textJa": "",
+   "audio": "vo.l690",
+   "next": "l692"
+  },
+  "l692": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Öldürdün.",
+   "textJa": "",
+   "audio": "vo.l692",
+   "next": "l694"
+  },
+  "l694": {
+   "speaker": "Daelish",
+   "speakerId": "daelish",
+   "emotion": "normal",
+   "portrait": "portrait.daelish.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Ölülerin geri dönmesi ne kadar rahatsız edici.",
+   "textJa": "",
+   "audio": "vo.l694",
+   "next": "l696"
+  },
+  "l696": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Bir hayalet avcısına mı söylüyorsun bunu?",
+   "textJa": "",
+   "audio": "vo.l696",
+   "next": "l698"
+  },
+  "l698": {"speaker": "", "speakerId": "note", "textTr": "Daelish kalkar.", "textJa": "", "audio": "", "next": "l700"},
+  "l700": {
+   "speaker": "Daelish",
+   "speakerId": "daelish",
+   "emotion": "normal",
+   "portrait": "portrait.daelish.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Bütün bunları intikam için mi yaptın?",
+   "textJa": "",
+   "audio": "vo.l700",
+   "choices": [
+    {"text": "Ustam için. Dojom için.", "tone": "normal", "next": "l706", "textJa": "", "audio": "vo.l700.c1"},
+    {"text": "Seni gebertmek için.", "tone": "aggressive", "next": "l706", "textJa": "", "audio": "vo.l700.c2"},
+    {
+     "text": "Yolculuğumuzu tamamlamak için.",
+     "tone": "sarcastic",
+     "next": "l706",
+     "textJa": "",
+     "audio": "vo.l700.c3"
+    }
+   ]
+  },
+  "l706": {
+   "speaker": "Daelish",
+   "speakerId": "daelish",
+   "emotion": "normal",
+   "portrait": "portrait.daelish.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Öyleyse tamamlayalım.",
+   "textJa": "",
+   "audio": "vo.l706"
+  },
+  "l712": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Onee-san...",
+   "textJa": "",
+   "audio": "vo.l712",
+   "next": "l714"
+  },
+  "l714": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "...",
+   "textJa": "",
+   "audio": "vo.l714",
+   "next": "l716"
+  },
+  "l716": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Lütfen... Özür dilerim.",
+   "textJa": "",
+   "audio": "vo.l716",
+   "next": "l718"
+  },
+  "l718": {"speaker": "", "speakerId": "note", "textTr": "{name} duraksar.", "textJa": "", "audio": "", "next": "l720"},
+  "l720": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Canım çok acıyor... Eve gidelim mi, onee-san?",
+   "textJa": "",
+   "audio": "vo.l720",
+   "next": "l722"
+  },
+  "l722": {"speaker": "", "speakerId": "note", "textTr": "Elini uzatır.", "textJa": "", "audio": "", "next": "l724"},
+  "l724": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Lütfen, onee-san...",
+   "textJa": "",
+   "audio": "vo.l724",
+   "choices": [
+    {
+     "text": "Sen Arnin değilsin.",
+     "next": "l727.sema",
+     "do": [{"do": "flag", "set": "end.good", "value": true}],
+     "textJa": "",
+     "audio": "vo.l724.c1"
+    },
+    {
+     "text": "Bu numarayı bir daha yemeyeceğim.",
+     "next": "l728.sema",
+     "do": [{"do": "flag", "set": "end.good", "value": true}],
+     "textJa": "",
+     "audio": "vo.l724.c2"
+    },
+    {
+     "text": "Arnin...",
+     "next": "l729.note",
+     "do": [{"do": "flag", "set": "end.bad", "value": true}],
+     "textJa": "",
+     "audio": "vo.l724.c3"
+    }
+   ]
+  },
+  "l727.sema": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Arnin hiçbir zaman var olmadı.",
+   "textJa": "",
+   "audio": "vo.l727.sema"
+  },
+  "l728.sema": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Elveda, Arnin.",
+   "textJa": "",
+   "audio": "vo.l728.sema"
+  },
+  "l729.note": {
+   "speaker": "",
+   "speakerId": "note",
+   "textTr": "{name} kılıcını indirip yaklaşır.",
+   "textJa": "",
+   "audio": "",
+   "next": "l729.arnin"
+  },
+  "l729.arnin": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Seni çok seviyorum, onee-san.",
+   "textJa": "",
+   "audio": "vo.l729.arnin"
+  }
+ },
+ "movies": {
+  "cine.ch09.revert": {
+   "frames": [
+    {
+     "id": "1",
+     "image": "cine.ch09.revert",
+     "note": "Daelish Arnin formuna döner, yerde oturur ve ağlar",
+     "seconds": 4,
+     "pan": 0,
+     "zoom": 0.1,
+     "textTr": "",
+     "audio": "sfx.cine.ch09.revert"
+    }
+   ]
+  },
+  "cine.ending.blow": {
+   "frames": [
+    {
+     "id": "1",
+     "image": "cine.ending.blow",
+     "note": "Son darbe",
+     "seconds": 2.5,
+     "pan": 0,
+     "zoom": 0.2,
+     "textTr": "",
+     "audio": "sfx.cine.ending.blow"
+    }
+   ]
+  },
+  "cine.ending.good": {
+   "frames": [
+    {
+     "id": "1",
+     "image": "cine.ending.good.release",
+     "note": "Daelish yok olur, ruhlar serbest kalır",
+     "seconds": 4,
+     "pan": 0,
+     "zoom": 0.15,
+     "textTr": "",
+     "audio": "sfx.cine.ending.good.release"
+    },
+    {
+     "id": "2",
+     "image": "cine.ending.good.sheathe",
+     "note": "Boş taht önünde Muramasa kınına girer",
+     "seconds": 4,
+     "pan": 0,
+     "zoom": 0.1,
+     "textTr": "",
+     "audio": "sfx.cine.ending.good.sheathe"
+    },
+    {
+     "id": "3",
+     "image": "cine.ending.good.road",
+     "note": "Gün doğarken boş orman yolu",
+     "seconds": 5,
+     "pan": 100,
+     "zoom": 0.05,
+     "textTr": "",
+     "audio": "sfx.cine.ending.good.road"
+    }
+   ]
+  },
+  "cine.ending.bad": {
+   "frames": [
+    {
+     "id": "1",
+     "image": "cine.ending.bad.consume",
+     "note": "Masum ifade kaybolur; Daelish Sema’yı öldürür",
+     "seconds": 4,
+     "pan": 0,
+     "zoom": 0.2,
+     "textTr": "",
+     "audio": "sfx.cine.ending.bad.consume"
+    },
+    {
+     "id": "2",
+     "image": "cine.ending.bad.throne",
+     "note": "Daelish tahtında kolyeyi takar",
+     "seconds": 4,
+     "pan": 0,
+     "zoom": 0.1,
+     "textTr": "",
+     "audio": "sfx.cine.ending.bad.throne"
+    },
+    {
+     "id": "3",
+     "image": "cine.ending.bad.road",
+     "note": "Yol kenarında battaniyeye sarılmış çocuk; yaklaşan araba sesi",
+     "seconds": 5,
+     "pan": 60,
+     "zoom": 0.1,
+     "textTr": "",
+     "audio": "sfx.cine.ending.bad.road"
+    }
+   ]
+  }
+ },
+ "scenes": {
+  "s09.throne": {
+   "chapter": "09 — Melmont’un Laneti",
+   "name": "Yeniden karşılaşma",
+   "steps": [
+    {"do": "map", "id": "s09.throne"},
+    {"do": "music", "id": "music.ch09"},
+    {"do": "title", "text": "Melmont’un Laneti", "sub": "Arc III", "seconds": 3.5},
+    {"do": "wait", "if": {"x": 700}, "label": "Tahta yürü"},
+    {"do": "say", "node": "l686"}
+   ],
+   "next": "s09.fight"
+  },
+  "s09.fight": {
+   "chapter": "09 — Melmont’un Laneti",
+   "name": "Final savaşı",
+   "steps": [
+    {"do": "title", "text": "PETYR DAELISH, THE GLUTTONY", "sub": "", "seconds": 2.5},
+    {"do": "music", "id": "music.boss.daelish_final"},
+    {"do": "spawn", "type": "boss.daelish_final", "x": 850, "y": 460, "tag": "daelish2"},
+    {"do": "waitKill", "tag": "daelish2", "label": "Petyr Daelish"}
+   ],
+   "next": "s09.choice"
+  },
+  "s09.choice": {
+   "chapter": "09 — Melmont’un Laneti",
+   "name": "Son oyun",
+   "steps": [
+    {"do": "music", "id": "music.finale"},
+    {"do": "movie", "id": "cine.ch09.revert"},
+    {"do": "spawn", "type": "npc.arnin", "x": 760, "y": 460, "tag": "arnin"},
+    {"do": "flag", "set": "end.good", "value": false},
+    {"do": "flag", "set": "end.bad", "value": false},
+    {"do": "say", "node": "l712"},
+    {"do": "goto", "scene": "s09.bad", "if": "end.bad"}
+   ],
+   "next": "s09.good"
+  },
+  "s09.good": {
+   "chapter": "İyi son",
+   "name": "Lanetin Sonu",
+   "steps": [
+    {"do": "movie", "id": "cine.ending.blow"},
+    {"do": "movie", "id": "cine.ending.good"},
+    {"do": "ending", "id": "good", "title": "ENDING I — THE CURSE IS BROKEN"}
+   ]
+  },
+  "s09.bad": {
+   "chapter": "Kötü son",
+   "name": "Oburluk",
+   "steps": [
+    {"do": "movie", "id": "cine.ending.bad"},
+    {"do": "ending", "id": "bad", "title": "ENDING II — THE GLUTTONY LIVES"}
+   ]
+  }
+ }
+}
