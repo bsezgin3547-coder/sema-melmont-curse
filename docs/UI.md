@@ -1,0 +1,13 @@
+# Arayüz
+
+## Assetler
+Kaynak sayfalar `reference/ui/`, oyun çıktıları `assets/ui/ui-*.png`. `python3 tools/ui_assets.py` çıktıları yeniden üretir (Pillow, numpy, scipy). Görsel eksikse arayüz yer tutucu çizer.
+
+## HUD
+- `game/hud.js` portre, barlar, adrenalin, hızlı yuvalar ve para göstergelerini çizer; `game/bar.js` uzayabilen barı ve canlı dolumu sağlar.
+- Oyuncu HUD parçaları `reference/ui/hud-player.png`, boss barı `reference/ui/boss-bar.png` kaynağından kesilir. Süslü kırmızı bar yalnız boss içindir.
+- Barların uçları sabittir, orta bölüm azami değerle uzar.
+- Yeşil bar mevcut manayı gösterir (ayrı bir stamina mekaniği yoktur).
+- Adrenalin mekaniği yoktur; `p.adrenaline` tanımlanana kadar dört gösterge boş kalır.
+- Yağ eşyası yoktur; yuva 0 gösterir. Yuvalar yalnızca stok gösterir, kullanım çantadandır.
+- Altın hikâye modunda görünür; hikâye hedefi görevlerin altında yazılır.
