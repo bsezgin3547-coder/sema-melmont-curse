@@ -5,6 +5,7 @@ Kaynak sayfalar `reference/ui/`, oyun çıktıları `assets/ui/ui-*.png`. `pytho
 
 ## HUD
 - `game/hud.js` portre, barlar, adrenalin, hızlı yuvalar ve para göstergelerini çizer; `game/bar.js` uzayabilen barı ve canlı dolumu sağlar.
+- Oyuncu HUD parçaları `reference/ui/hud-player.png`, boss barı `reference/ui/boss-bar.png` kaynağından kesilir. Süslü kırmızı bar yalnız boss içindir.
 - Barların uçları sabittir, orta bölüm azami değerle uzar.
 - Yeşil bar mevcut manayı gösterir (ayrı bir stamina mekaniği yoktur).
 - Adrenalin mekaniği yoktur; `p.adrenaline` tanımlanana kadar dört gösterge boş kalır.
@@ -13,7 +14,7 @@ Kaynak sayfalar `reference/ui/`, oyun çıktıları `assets/ui/ui-*.png`. `pytho
 
 ## Menü, boss barı ve bildirimler
 - Oyun ekranları `ui-menu` sınıfını alır; F2 geliştirici pencereleri sade kalır.
-- `game/overlay.js`: boss barı (boss türü oyuncuyu fark mesafesine girince, boss yaşadıkça), görev bildirimleri, etkileşim tuşu çerçevesi, çark etkileri.
+- `game/overlay.js`: ekranın en üstünde sabit boss barı, ad barın içinde (boss türü oyuncuyu fark mesafesine girince, boss yaşadıkça; boss üzerinde dünya içi ad ve küçük can çubuğu çizilmez), görev bildirimleri, etkileşim tuşu çerçevesi, çark etkileri.
 - Boss sayılan düşman: türü `boss` veya `boss.` ile başlayan ya da `phases` taşıyan.
 
 ## Diyalog

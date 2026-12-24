@@ -5,7 +5,7 @@ import { rect } from "../engine/core.js";
 import { nearby } from "../engine/world.js";
 import { drawMovie } from "../engine/story.js";
 import { hud } from "./hud.js";
-import { overlay } from "./overlay.js";
+import { overlay, isBoss } from "./overlay.js";
 import { current } from "../engine/script.js";
 import { fill, test } from "../engine/condition.js";
 let last = 0;
@@ -111,15 +111,18 @@ export function draw(app) {
     }
     c.restore();
     if (t.brain && (!t.hp || t.untargetable > 0)) continue;
-    c.fillStyle = "#fff1d8";
-    c.fillText(
-      t === p ? (s.story ? s.name : p.name) : (t.name || t.type) + (t.phases ? " · " + t.phase : ""),
-      t.x,
-      t.y - t.h - 16,
-    );
-    if (t.role === "enemy") {
-      c.fillStyle = "#f07679";
-      c.fillRect(t.x - 22, t.y - t.h - 10, (44 * t.hp) / t.max, 4);
+    // A boss has its name and health on the fixed bar at the top instead.
+    if (!isBoss(t)) {
+      c.fillStyle = "#fff1d8";
+      c.fillText(
+        t === p ? (s.story ? s.name : p.name) : (t.name || t.type) + (t.phases ? " · " + t.phase : ""),
+        t.x,
+        t.y - t.h - 16,
+      );
+      if (t.role === "enemy") {
+        c.fillStyle = "#f07679";
+        c.fillRect(t.x - 22, t.y - t.h - 10, (44 * t.hp) / t.max, 4);
+      }
     }
     if (app.debug) {
       c.strokeStyle = "#65ffd8";

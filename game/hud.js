@@ -1,6 +1,6 @@
 import { current } from "../engine/script.js";
 import { fill } from "../engine/condition.js";
-import { drawBar, ease } from "./bar.js";
+import { slimBar, ease } from "./bar.js";
 
 // Which inventory entries each quick slot counts. "oil" has no item yet and shows zero.
 export const slots = [
@@ -43,18 +43,22 @@ export function text(c, value, x, y, size = 15, align = "left", color = "#fff0db
 function portrait(c, media, p) {
   const id = p.mask ? "ui-sema-mask" : "ui-sema",
     im = media[id],
-    [x, y, r] = [58, 60, 37];
+    [x, y, r] = [58, 62, 29];
+  const disc = (radius, color) => {
+    c.beginPath();
+    c.arc(x, y, radius, 0, 2 * Math.PI);
+    c.fillStyle = color;
+    c.fill();
+  };
   c.save();
-  c.beginPath();
-  c.arc(x, y, r + 2, 0, 2 * Math.PI);
-  c.fillStyle = "#24161f";
-  c.fill();
+  disc(48, "#24161fc8"); // behind the openwork of the ring
+  disc(r, "#24161f");
   c.clip();
-  if (im) c.drawImage(im, ...faces[id], faces[id][2], x - r - 2, y - r - 2, 2 * r + 4, 2 * r + 4);
+  if (im) c.drawImage(im, ...faces[id], faces[id][2], x - r, y - r, 2 * r, 2 * r);
   else text(c, p.mask ? "◆" : "S", x, y + 9, 26, "center");
   c.restore();
   const ring = media["ui-portrait-ring"];
-  if (ring) c.drawImage(ring, x - 46, y - 49.7, 92, (92 * ring.height) / ring.width);
+  if (ring) c.drawImage(ring, x - 50, y - 50, 100, (100 * ring.height) / ring.width);
 }
 
 export function hud(app, dt) {
@@ -69,14 +73,21 @@ export function hud(app, dt) {
   c.scale(scale, scale);
 
   const base = s.data.types[s.data.player].hp;
-  drawBar(c, media, "hp", 100, 30, barLength(200, p.max, base), 27, ease(state.hp, p.hp / p.max, dt), "#c92f2f");
-  text(c, Math.ceil(p.hp) + " / " + p.max, 218, 48, 12, "center");
+  const health = barLength(260, p.max, base);
+  slimBar(c, media, "hp", 90, 33, health, 30, ease(state.hp, p.hp / p.max, dt), "#b1473f");
+  text(c, Math.ceil(p.hp) + " / " + p.max, 90 + health / 2, 52, 12, "center");
   const manaMax = 100;
-  drawBar(c, media, "st", 100, 59, barLength(170, manaMax, 100), 22, ease(state.mana, p.mana / manaMax, dt), "#3f8a55");
+  slimBar(c, media, "st", 94, 66, barLength(230, manaMax, 100), 21, ease(state.mana, p.mana / manaMax, dt), "#4f9a6a");
   portrait(c, media, p);
   // No adrenaline mechanic exists yet, so the four gems stay empty until one sets p.adrenaline.
-  for (let i = 0; i < 4; i++)
-    icon(c, media, i < (p.adrenaline || 0) ? "ui-adrenaline-full" : "ui-adrenaline-empty", 130 + i * 25, 98, 26);
+  for (let i = 0; i < 4; i++) {
+    // A dark backing keeps the open frame readable over the scene.
+    c.beginPath();
+    for (const [dx, dy] of [[0, -11], [11, 0], [0, 11], [-11, 0]]) c.lineTo(130 + i * 26 + dx, 102 + dy);
+    c.fillStyle = "#171016c0";
+    c.fill();
+    icon(c, media, i < (p.adrenaline || 0) ? "ui-adrenaline-full" : "ui-adrenaline-empty", 130 + i * 26, 102, 26);
+  }
 
   // Currencies, map name and objectives, top right.
   let right = width - 18;
