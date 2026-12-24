@@ -24,4 +24,4 @@ Ana hikâye başlık ekranından iki sona kadar geçici görsel ve karşılaşma
 
 - Statik geliştirme paketinde F2 Chromium ile doğrulandı. Cloudflare canlı yayın doğrulaması açık.
 
-[Son ayrıntılı rapor — UI Aşama 4](raporlar/rapor_020.md)
+[Son ayrıntılı rapor — HUD ve boss barı düzeltmesi](raporlar/rapor_021.md)
