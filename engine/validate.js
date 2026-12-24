@@ -92,7 +92,7 @@ export function validate(d) {
     if (!t.brain) continue;
     const b = t.brain,
       clip = (name) => check(has(d.clips, name) && d.clips[name].rig === t.rig, id + ".clip " + name);
-    check(t.role === "enemy" && positive(b.walkSpeed) && positive(t.w) && positive(t.h), id);
+    check(t.role === "enemy" && positive(b.walkSpeed) && positive(t.w) && positive(t.h) && positive(t.size ?? 1), id);
     Object.values(b.anims).forEach(clip);
     for (let set of Object.values(b.weapons || { default: b })) {
       check(set.attacks.length, id + ".attacks");

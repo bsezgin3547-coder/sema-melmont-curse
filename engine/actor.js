@@ -25,6 +25,9 @@ function setup(s, t) {
     if (!t.parts?.[slot] && !t.off.includes(slot))
       equip(t, slot, pick(s, choices));
 }
+const size = (t) => t.size ?? 1;
+// Distances written for the normal body start further out on an enlarged one.
+const spread = (t) => ((size(t) - 1) * t.w) / size(t) / 2;
 const weapon = (t) => t.brain.weapons?.[t.parts?.[t.brain.weaponSlot]] ?? t.brain;
 function anim(s, t, name) {
   const a = t.brain.anims;
@@ -44,18 +47,20 @@ function area(s, x, y, radius, damage, life, color) {
   s.areas.push({ x, y, radius, damage, life, color, ally: false, cool: 0 });
 }
 function blast(s, t, e) {
-  const x = t.x + t.face * (e.x ?? 0),
-    y = t.y + (e.y ?? 0);
-  s.effects.push({ x, y, radius: e.radius / 2, color: t.brain.effectColor || "#b2ed75", life: 0.25 });
-  if (Math.abs(s.p.x - x) < e.radius && Math.abs(s.p.y - 30 - y) < e.radius)
+  const n = size(t),
+    x = t.x + t.face * (e.x ?? 0) * n,
+    y = t.y + (e.y ?? 0) * n,
+    radius = e.radius * n;
+  s.effects.push({ x, y, radius: radius / 2, color: t.brain.effectColor || "#b2ed75", life: 0.25 });
+  if (Math.abs(s.p.x - x) < radius && Math.abs(s.p.y - 30 - y) < radius)
     hurt(s, s.p, t.damage, Math.sign(s.p.x - x) || 1);
 }
 function launch(s, t, shot, x, y, vx, vy, gravity) {
   const a = s.data.shots[shot.id];
   s.shots.push({
     ...a,
-    x: t.x + t.face * x,
-    y: t.y + y,
+    x: t.x + t.face * x * size(t),
+    y: t.y + y * size(t),
     vx: t.face * vx,
     vy,
     gravity,
@@ -67,7 +72,13 @@ function event(s, t, e) {
   if (e.kind === "hit") {
     const reach = weapon(t).reach ?? 0;
     const [x, y, w, h] = e.rect;
-    t.swing = { rect: [x, y, w + reach, h], left: e.dur ?? 0.1, done: false };
+    // An enlarged swing also covers where the normal one struck, so Sema cannot stand
+    // under or inside a large body and be safe.
+    const n = size(t),
+      near = Math.min(x * n, x),
+      top = y * n,
+      bottom = Math.max((y + h) * n, y + h);
+    t.swing = { rect: [near, top, (x + w) * n - near + reach, bottom - top], left: e.dur ?? 0.1, done: false };
   } else if (e.kind !== "effect") return;
   else if (e.name === "fire") {
     const shot = shots.fire;
@@ -82,19 +93,19 @@ function event(s, t, e) {
     for (let i = 0; i < shot.count; i++) {
       const target = shot.x1 + ((shot.x2 - shot.x1) * i) / Math.max(1, shot.count - 1),
         gravity = 260,
-        vy = (-e.y) / shot.flight - (gravity * shot.flight) / 2;
+        vy = (-e.y * size(t)) / shot.flight - (gravity * shot.flight) / 2;
       launch(s, t, shot, e.x, e.y, (target - e.x) / shot.flight, vy, gravity);
     }
   } else if (e.name === "explode" || e.name === "emerge" || e.name === "spore") blast(s, t, e);
   else if (e.name === "acid_pool")
-    area(s, t.x + t.face * e.x, t.y, e.radius, t.damage / 2, t.brain.poolTime ?? 3);
+    area(s, t.x + t.face * e.x * size(t), t.y, e.radius * size(t), t.damage / 2, t.brain.poolTime ?? 3);
   else if (e.name === "block") t.guard = e.dur;
-  else if (e.name === "thorns") t.thorns = { radius: e.radius, damage: t.damage, left: e.dur };
+  else if (e.name === "thorns") t.thorns = { radius: e.radius * size(t), damage: t.damage, left: e.dur };
   else if (e.name === "roll")
-    t.roll = { radius: e.radius, every: e.hit_every, left: e.dur, cool: 0 };
+    t.roll = { radius: e.radius * size(t), every: e.hit_every, left: e.dur, cool: 0 };
   else if (e.name === "ground_hit") s.camera.shake = 3;
   else if (e.name === "split" && t.action?.kind === "split") {
-    const offsets = [e.on_dx, e.arka_dx];
+    const offsets = [e.on_dx, e.arka_dx].map((v) => v * size(t));
     t.brain.split.into.forEach((type, i) => {
       const half = entity(s.data, type, t.x + t.face * offsets[i], t.y);
       half.face = t.face;
@@ -123,7 +134,7 @@ export function sever(s, t, part) {
 function drive(s, t, clip, speed) {
   t.vx += t.face * speed;
   // Play locomotion at the rate that keeps the feet planted.
-  return clip.moveSpeed ? Math.min(4, speed / clip.moveSpeed) : 1;
+  return clip.moveSpeed ? Math.min(4, speed / (clip.moveSpeed * size(t))) : 1;
 }
 export function act(s, t, dt) {
   if (!t.ready) setup(s, t);
@@ -179,7 +190,7 @@ export function act(s, t, dt) {
     t.face = Math.sign(dx) || 1;
     const clip = s.data.clips[b.burrow.move];
     if (t.clip !== clip) play(t, clip);
-    if (d <= b.burrow.exit || lost) {
+    if (d <= b.burrow.exit + spread(t) || lost) {
       t.underground = false;
       once(t, s.data.clips[b.burrow.up], "emerge");
     } else rate = drive(s, t, clip, clip.moveSpeed);
@@ -195,8 +206,8 @@ export function act(s, t, dt) {
   } else {
     const set = weapon(t),
       reach = (a) =>
-        a.range ??
-        Math.max(0, ...s.data.clips[a.clip].events.filter((e) => e.kind === "hit").map((e) => e.rect[0] + e.rect[2])) +
+        (a.range && a.range + spread(t)) ??
+        Math.max(0, ...s.data.clips[a.clip].events.filter((e) => e.kind === "hit").map((e) => e.rect[0] + e.rect[2])) * size(t) +
           (set.reach ?? 0) +
           rect(p)[2] / 2 -
           2;
@@ -206,21 +217,21 @@ export function act(s, t, dt) {
       guard &&
       p.clip &&
       level &&
-      d < guard.near &&
+      d < guard.near + spread(t) &&
       !(t.guardCool > t.age) &&
       (!guard.slot || !t.off.includes(guard.slot));
     if (guarding) t.guardCool = t.age + guard.every;
     if (guarding && random(s) < guard.chance) {
       t.armed = true;
       once(t, s.data.clips[guard.clip], "guard");
-    } else if (b.burrow && d > b.burrow.min && !(t.burrowCool > t.age)) {
+    } else if (b.burrow && d > b.burrow.min + spread(t) && !(t.burrowCool > t.age)) {
       t.burrowCool = t.age + b.burrow.every;
       once(t, s.data.clips[b.burrow.down], "burrow");
     } else if (b.anims.draw && !t.armed) {
       once(t, anim(s, t, "draw"), "draw");
     } else {
       t.armed = true;
-      const fits = level ? set.attacks.filter((a) => d <= reach(a) && d >= (a.min ?? 0)) : [];
+      const fits = level ? set.attacks.filter((a) => d <= reach(a) && d >= (a.min ? a.min + spread(t) : 0)) : [];
       const far = Math.max(...set.attacks.map(reach));
       if (!t.cool && fits.length) {
         const next = fits[(t.used = (t.used ?? -1) + 1) % fits.length];
@@ -245,7 +256,7 @@ export function act(s, t, dt) {
   }
   const current = t.action;
   if (current?.clip.rootMove && t.time < duration(current.clip))
-    t.vx += (t.face * current.clip.rootMove) / duration(current.clip);
+    t.vx += (t.face * current.clip.rootMove * size(t)) / duration(current.clip);
   const before = t.x,
     // Actions that started this step begin advancing on the same step.
     finishedBefore = t.time >= duration(t.clip);

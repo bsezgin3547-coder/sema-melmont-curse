@@ -21,4 +21,4 @@ Ghost Engine ile hazırlanan altı sahneli sandbox tarayıcıda oynanabiliyor. O
 
 - Statik geliştirme paketinde F2 Chromium ile doğrulandı. Cloudflare canlı yayın doğrulaması açık.
 
-[Son ayrıntılı rapor — Görev 010](raporlar/rapor_010.md)
+[Son ayrıntılı rapor — Görev 015](raporlar/rapor_015.md)
