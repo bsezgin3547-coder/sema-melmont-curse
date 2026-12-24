@@ -1,9 +1,9 @@
-# Rapor 021 — Oyuncu HUD'u ve boss barı düzeltmesi
+# ui-hud-boss — Oyuncu HUD'u ve boss barı düzeltmesi
 
 24 Aralık 2026.
 
 ## Görev
-Rapor 017 ve 018'deki düzeltme: süslü kırmızı bar oyuncu HUD'unda da kullanılmıştı. Bu bar yalnız boss içindir ve ekranın üstünde sabit durmalıdır. Oyuncu HUD'u kullanıcının yeniden gönderdiği sol HUD görselinden kurulur.
+ui-hud.md ve ui-menu.md'deki düzeltme: süslü kırmızı bar oyuncu HUD'unda da kullanılmıştı. Bu bar yalnız boss içindir ve ekranın üstünde sabit durmalıdır. Oyuncu HUD'u kullanıcının yeniden gönderdiği sol HUD görselinden kurulur.
 
 ## Yapılanlar
 - Portre halkası, can ve mana barı çerçeveleri, dolumlar ve adrenalin göstergeleri `reference/ui/hud-player.png` görselinden kesildi.
@@ -11,7 +11,7 @@ Rapor 017 ve 018'deki düzeltme: süslü kırmızı bar oyuncu HUD'unda da kulla
 - Boss barı ekranın en üstüne alındı; boss adı barın içinde. Boss'un üzerindeki dünya içi ad ve küçük can çubuğu kaldırıldı.
 
 ## Değişen dosyalar
-`game/hud.js`, `game/bar.js`, `game/overlay.js`, `game/draw.js`, `tools/ui_assets.py`, `assets/ui/`, `reference/ui/`, `docs/UI.md`, `RAPOR.md`.
+`game/hud.js`, `game/bar.js`, `game/overlay.js`, `game/draw.js`, `tools/ui_assets.py`, `assets/ui/`, `reference/ui/`, `docs/UI.md`.
 
 ## Kararlar
 - Barlar azami değerle uzamaya devam ediyor; uçlar sabit, yalnız raylar uzuyor.
