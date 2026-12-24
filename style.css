@@ -14,7 +14,6 @@ main {
   overflow: hidden;
 }
 #pause, #status { position: absolute; right: 8px; bottom: 8px; }
-#talk { z-index: 1; max-height: 90%; overflow: auto; }
 #guide { display: flex; flex-wrap: wrap; gap: 12px; }
 h1,
 h2 {
@@ -69,8 +68,7 @@ b {
   color: #f2c190;
   font-weight: 500;
 }
-dialog,
-#talk {
+dialog {
   background: #171420f7;
   border: 1px solid #95634e;
   color: #efe4d8;
@@ -106,18 +104,6 @@ textarea {
   padding: 12px;
   margin-top: 10px;
   font: 14px monospace;
-}
-#talk {
-  position: absolute;
-  bottom: 2%;
-  left: 2%;
-  right: 2%;
-  padding: 15px;
-}
-#talk img {
-  height: 90px;
-  float: left;
-  margin-right: 20px;
 }
 pre {
   white-space: pre-wrap;
@@ -199,11 +185,98 @@ dialog.ui-menu::backdrop { background: #07051273; }
 .ui-menu .ui-purify::before { background-image: url(/assets/ui/ui-purify.png); }
 .ui-menu .ui-gear { padding-left: 0.8em; }
 
-#talk .portrait { width: 92px; height: 92px; margin: 0 16px 0 0; border: 1px dashed #95634e; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
-#talk .portrait[style*="right"] { margin: 0 0 0 16px; }
-#talk .portrait small { font-size: 9px; text-transform: none; letter-spacing: 0; word-break: break-all; text-align: center; }
-#talk img[style*="right"] { margin: 0 0 0 20px; }
-#talk .stage { font-style: italic; color: #cdbbb0; }
-#talk button { clear: both; }
+/* Dialogue: busts rise from behind the panel, answers sit above it. */
+#talk {
+  position: absolute;
+  z-index: 1;
+  bottom: 1.5vh;
+  left: 50%;
+  width: min(62em, 98vw);
+  transform: translateX(-50%);
+  font-size: clamp(13px, 2.1vmin, 22px);
+  color: #efe4d8;
+}
+#talk[hidden] { display: none; }
+.talk-stage { position: relative; }
+.talk-face {
+  position: absolute;
+  bottom: calc(100% - 2.4em);
+  height: min(24em, 44vh);
+  max-width: 46%;
+  object-fit: contain;
+  object-position: bottom;
+  pointer-events: none;
+  animation: talk-rise 0.25s ease-out;
+}
+.talk-face.left { left: 1em; }
+.talk-face.right { right: 1em; }
+.talk-face.mirror { transform: scaleX(-1); }
+.talk-face.small { height: 9em; image-rendering: pixelated; }
+.talk-panel {
+  position: relative;
+  min-height: 9em;
+  border: 1.3em solid transparent;
+  border-image: url(/assets/ui/ui-dialog.png) 105 220 fill / 3.6em 7.5em stretch;
+  padding: 0.6em 4.5em 0;
+}
+.talk-panel p { margin: 0.4em 0; font-size: 1.15em; max-height: 22vh; overflow: auto; }
+.talk-name {
+  position: absolute;
+  top: -2.3em;
+  left: 3em;
+  min-width: 11em;
+  text-align: center;
+  line-height: 1.2;
+  border: 0.7em solid transparent;
+  border-image: url(/assets/ui/ui-nameplate.png) 24 50 fill / 0.7em 1.5em stretch;
+  padding: 0 1.4em;
+  font: 1.1em Georgia, serif;
+}
+.talk-name:empty { display: none; }
+.talk-name.right { left: auto; right: 3em; }
+.talk-choices {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2em;
+  width: min(30em, 100%);
+  max-height: 34vh;
+  overflow: auto;
+  margin: 0 auto 2.2em;
+  padding: 0.4em;
+}
+.talk-choices button {
+  width: 100%;
+  flex: none;
+  margin: 0;
+  min-height: 2.6em;
+  background: transparent;
+  border: 0.7em solid transparent;
+  border-image: url(/assets/ui/ui-choice.png) 22 fill / 0.7em stretch;
+  border-radius: 0;
+  padding: 0 0.6em;
+}
+.talk-choices button:hover,
+.talk-choices button:focus {
+  background: transparent;
+  outline: none;
+  border-image: url(/assets/ui/ui-choice-selected.png) 31 fill / 1em / 0.3em stretch;
+}
+.talk-next {
+  position: absolute;
+  right: 2.4em;
+  bottom: -0.2em;
+  width: 2em;
+  height: 1.3em;
+  background: url(/assets/ui/ui-continue.png) center / contain no-repeat;
+  animation: talk-next 0.9s ease-in-out infinite alternate;
+}
+@keyframes talk-rise { from { opacity: 0; translate: 0 2em; } }
+@keyframes talk-next { to { translate: 0 0.35em; } }
+.talk-face.placeholder { width: 8em; height: 10em; border: 1px dashed #95634e; background: #171420d9; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.talk-face.placeholder small { font-size: 0.6em; margin: 0; letter-spacing: 0; text-transform: none; overflow-wrap: anywhere; text-align: center; }
+.talk-panel .stage { font-style: italic; color: #cdbbb0; }
 
 dialog:has(.story-mark) * { text-transform: none; }

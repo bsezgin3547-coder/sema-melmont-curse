@@ -1,7 +1,7 @@
 import { el, field, select } from "../engine/ui.js";
 import { spin, cost, learn, useItem } from "../engine/rpg.js";
-import { choices, choose, proceed } from "../engine/story.js";
-import { fill, heroNames } from "../engine/condition.js";
+import { heroNames } from "../engine/condition.js";
+import { dialogue } from "./dialogue.js";
 import { save, decode } from "../engine/save.js";
 import { actions } from "../engine/input.js";
 import { keyName } from "./keys.js";
@@ -231,8 +231,7 @@ export function menus(app) {
         if (v >= 0 && v <= 1) mixer.volume(k, v);
       });
   };
-  let talk = document.querySelector("#talk"),
-    last;
+  const talk = document.querySelector("#talk");
   app.navigate = (pad) => {
     let prev = app.buttons || [];
     app.buttons = pad?.buttons.map((b) => b.pressed) || [];
@@ -245,69 +244,7 @@ export function menus(app) {
     if (tap(0)) buttons[Math.max(0, i)]?.click();
     if (dialog.open && !app.locked && (tap(1) || tap(9))) app.close();
   };
-  function portrait(s, n) {
-    const flip = n.facing === "left" ? "scaleX(-1)" : "";
-    let im = app.media[n.portrait];
-    if (im) {
-      let img = el(talk, "img");
-      img.src = im.src;
-      img.style.float = n.side;
-      img.style.transform = flip;
-    } else {
-      let box = el(talk, "div");
-      box.className = "portrait";
-      box.style.float = n.side;
-      el(box, "span", n.facing === "left" ? "◀" : "▶");
-      el(box, "small", fill(s, n.portrait));
-    }
-  }
-  app.dialogue = () => {
-    let s = app.s,
-      n = s.data.nodes[s.node];
-    if (n === last) return;
-    last = n;
-    mixer.stop("dialogue");
-    talk.replaceChildren();
-    talk.hidden = !n;
-    if (!n) return;
-    mixer.play(fill(s, n.audio), "dialogue");
-    if (n.portrait) portrait(s, n);
-    for (let side of ["left", "right"]) {
-      let im = app.media[n[side]?.[n.emotion] || n[side]?.normal];
-      if (im) {
-        let img = el(talk, "img");
-        img.src = im.src;
-        img.style.float = side;
-      }
-    }
-    if (n.speaker) el(talk, "b", fill(s, n.speaker));
-    if (n.textTr) el(talk, "p", fill(s, n.textTr)).className = n.speaker ? "" : "stage";
-    const answered = (fn) => () => {
-      fn();
-      input.clear();
-      last = null; // rebuild even when the same node, or none, follows
-      app.dialogue();
-    };
-    const pick = (a) => () => {
-      answered(() => choose(s, a))();
-      // After the redraw, so the next line's stop() does not cut the answer off.
-      mixer.play(fill(s, a.audio), "dialogue");
-    };
-    for (let a of choices(s)) button(talk, fill(s, a.text), pick(a));
-    if (!talk.querySelector("button"))
-      button(talk, n.next ? "Devam ▸" : "Kapat", answered(() => proceed(s)));
-    talk.querySelector("button").focus();
-  };
-  // The interact key advances a line that has a single way forward.
-  window.addEventListener("keydown", (e) => {
-    if (e.repeat || dialog.open || !app.s.node) return;
-    if (e.code !== input.bindings[input.profile].use) return;
-    let buttons = talk.querySelectorAll("button");
-    if (buttons.length === 1) {
-      e.preventDefault();
-      buttons[0].click();
-    }
-  });
+  app.dialogue = dialogue(app);
   for (let [id, f] of [
     ["pause", app.pause],
   ])
