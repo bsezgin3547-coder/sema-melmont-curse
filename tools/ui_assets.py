@@ -7,13 +7,15 @@ from scipy import ndimage
 ROOT = Path(__file__).resolve().parent.parent
 # name: rough rectangle (x0, y0, x1, y1) that holds the centre of every part of one piece
 SHEETS = {
-    "hud": {
-        "portrait-ring": (10, 60, 460, 560),
-        "hp-cap-left": (470, 150, 610, 290), "hp-frame": (610, 150, 1378, 290), "hp-cap-right": (1378, 150, 1520, 290),
-        "hp-fill": (600, 290, 1380, 370),
-        "st-cap-left": (470, 410, 610, 540), "st-frame": (610, 410, 1378, 540), "st-cap-right": (1378, 410, 1520, 540),
-        "st-fill": (600, 545, 1380, 630),
-        "adrenaline-empty": (1045, 715, 1260, 925), "adrenaline-full": (1265, 715, 1490, 925),
+    "boss-bar": {
+        "boss-cap-left": (470, 150, 610, 290), "boss-frame": (610, 150, 1378, 290), "boss-cap-right": (1378, 150, 1520, 290),
+        "boss-fill": (600, 290, 1380, 370),
+    },
+    "hud-player": {
+        "portrait-ring": (520, 20, 830, 320),
+        "hp-left": (60, 320, 495, 410), "hp-right": (850, 320, 1290, 410), "hp-fill": (500, 410, 850, 450),
+        "st-left": (60, 468, 495, 532), "st-right": (850, 468, 1290, 532), "st-fill": (500, 532, 850, 575),
+        "adrenaline-empty": (520, 590, 670, 735), "adrenaline-full": (670, 590, 830, 735),
     },
     "items": {
         "slot": (90, 180, 310, 400), "slot-selected": (320, 170, 550, 400),
@@ -59,6 +61,19 @@ for sheet, pieces in SHEETS.items():
         ys, xs = np.nonzero(mask)
         part = np.where(mask[:, :, None], pixels, 0)[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
         save(Image.fromarray(part.astype(np.uint8)), name)
+
+# The player frames are drawn as two ends with loose rails between them: join the ends.
+for name in ("hp", "st"):
+    ends = [ROOT / f"assets/ui/ui-{name}-{side}.png" for side in ("left", "right")]
+    left, right = (Image.open(path).convert("RGBA") for path in ends)
+    # The loose rail ends are soft; trim them so no seam shows at the joint.
+    left, right = left.crop((0, 0, left.width - 3, left.height)), right.crop((3, 0, right.width, right.height))
+    whole = Image.new("RGBA", (left.width + right.width, max(left.height, right.height)))
+    whole.paste(left, (0, 0))
+    whole.paste(right, (left.width, 0))
+    save(whole, f"{name}-frame")
+    for path in ends:
+        path.unlink()
 
 portraits = Image.open(ROOT / "reference/ui/portraits.png").convert("RGBA")
 middle = portraits.width // 2

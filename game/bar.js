@@ -70,3 +70,35 @@ export function drawBar(c, media, kind, x, y, length, height, bar, color) {
     if (cap) c.drawImage(cap, cx, y + height / 2 - (cap.height * k) / 2, cap.width * k, cap.height * k);
   return end + capWidth - x;
 }
+
+// The player's slim bars: a dark trough and fill between two rails, the frame on top.
+// x, y is the outer top left corner and width the whole frame, ends included.
+const RAILS = { hp: { inset: 100, top: 15, bottom: 53 }, st: { inset: 84, top: 11, bottom: 35 } };
+export function slimBar(c, media, kind, x, y, width, height, bar, color) {
+  const frame = media[`ui-${kind}-frame`],
+    fill = media[`ui-${kind}-fill`],
+    art = RAILS[kind],
+    source = frame?.height ?? height,
+    k = height / source,
+    ix = x + art.inset * k,
+    iw = width - 2 * art.inset * k,
+    iy = y + art.top * k,
+    ih = (art.bottom - art.top) * k;
+  c.save();
+  pointed(c, ix, iy, iw, ih);
+  c.clip();
+  c.fillStyle = "#130b12e8";
+  c.fillRect(ix, iy, iw, ih);
+  c.fillStyle = "#f4d9a0b0";
+  c.fillRect(ix + iw * bar.shown, iy, iw * (bar.trail - bar.shown), ih);
+  c.beginPath();
+  c.rect(ix, iy, iw * bar.shown, ih);
+  c.clip();
+  if (fill) slice3(c, fill, ix, iy, iw, ih, 40);
+  else {
+    c.fillStyle = color;
+    c.fillRect(ix, iy, iw, ih);
+  }
+  c.restore();
+  if (frame) slice3(c, frame, x, y, width, height, 170);
+}
