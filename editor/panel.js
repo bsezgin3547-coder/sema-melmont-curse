@@ -8,6 +8,7 @@ import { enter } from "../engine/world.js";
 import { validate } from "../engine/validate.js";
 import { fill } from "../engine/condition.js";
 import { storyEditor } from "./story.js";
+import { musicPanel } from "./music.js";
 // Keyed tracks are generated data: hidden from the text editor and restored on validation.
 const editable = (section, value) =>
   section === "clips"
@@ -69,6 +70,7 @@ export function install(app) {
         o[k] = !o[k];
         panel();
       });
+    btn("Müzik", () => musicPanel(app));
     btn("RPG", app.inventory);
     btn("Dünya", app.maps);
     btn("Ruh +500", () => {

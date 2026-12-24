@@ -99,3 +99,11 @@ Sema için yaklaşık 163 cm boyun dünya karşılığı mevcut 60 piksel yükse
 - Kayıt `saveVersion` 2: `name`, `story`, `choices`, `music` ve `player.gold` eklendi. Sürüm 1 kayıtlar bu alanlar varsayılanla doldurularak okunur.
 - Açılış artık başlık ekranıdır. Eski sandbox `?sandbox` adresiyle veya başlıktaki düğmeyle açılır.
 - Asset kimlikleri [asset ihtiyaç listesinde](HIKAYE_ASSET_LISTESI.md) tutulur.
+
+## Müzik
+
+`assets/audio/music/{menu,idle,combat,boss,dungeon,cinematic,other}/` altındaki MP3, OGG ve WAV dosyaları build sırasında manifest'e `type: "music"` olarak yazılır. Dosya adı serbesttir. Klasörler yalnız düzen içindir, atama yapmaz.
+
+`game/music.json`: `{ "schemaVersion": 1, "volume": 0–1, "loop": bool, "crossfade": saniye, "areas": { alan: ["boss/dosya.mp3"] } }`. Alan anahtarları `menu`, `idle`, `combat`, `boss`, `cinematic`, `region:<harita>`, `boss:<tip>`, `cinematic:<sinematik>`. Yollar müzik klasörüne göredir.
+
+Öncelik sinematik > boss > combat > bölge > idle; ana menü yalnız `menu` çalar. Ataması veya dosyası olmayan alan bir alttakine düşer. Kabul: dosya ekleyip build almak kod değişikliği gerektirmez; eksik dosya hata vermez.
