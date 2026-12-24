@@ -532,19 +532,19 @@
  },
  "scenes": {
   "s05.road": {
-   "chapter": "05 — Oburluk",
+   "chapter": "05 — İhanet",
    "name": "Kaleye yolculuk",
    "steps": [
     {"do": "map", "id": "s05.cart"},
     {"do": "music", "id": "music.ch05"},
-    {"do": "title", "text": "Oburluk", "sub": "Bölüm 5", "seconds": 3.5},
+    {"do": "title", "text": "İhanet", "sub": "Bölüm 5", "seconds": 3.5},
     {"do": "say", "node": "l468"},
     {"do": "say", "node": "l785"}
    ],
    "next": "s05.castle"
   },
   "s05.castle": {
-   "chapter": "05 — Oburluk",
+   "chapter": "05 — İhanet",
    "name": "Kale ve taht salonu",
    "steps": [
     {"do": "map", "id": "s05.gate"},
@@ -555,7 +555,7 @@
    "next": "s05.betrayal"
   },
   "s05.betrayal": {
-   "chapter": "05 — Oburluk",
+   "chapter": "05 — İhanet",
    "name": "Kimsenin kaçtığı yok",
    "steps": [
     {"do": "movie", "id": "cine.turn.01"},
@@ -573,7 +573,7 @@
    "next": "s05.fight"
   },
   "s05.fight": {
-   "chapter": "05 — Oburluk",
+   "chapter": "05 — İhanet",
    "name": "İlk Daelish savaşı",
    "steps": [
     {"do": "title", "text": "PETYR DAELISH, THE GLUTTONY", "sub": "", "seconds": 2.5},

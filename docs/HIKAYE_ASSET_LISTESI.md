@@ -434,7 +434,7 @@ Sinematik içeren sahnelerde kullanılan portreler: `portrait.sema.normal`
 | `vo.l461` | Arnin | İyi geceler, onee-san. |  |
 | `vo.l463` | Sema | İyi geceler, Arnin. |  |
 
-## 05 — Oburluk (`story.ch05`)
+## 05 — İhanet (`story.ch05`)
 
 ### Haritalar
 

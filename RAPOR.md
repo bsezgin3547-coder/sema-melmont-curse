@@ -23,4 +23,4 @@ Ana hikâye başlık ekranından iki sona kadar geçici görsel ve karşılaşma
 
 - Statik geliştirme paketinde F2 Chromium ile doğrulandı. Cloudflare canlı yayın doğrulaması açık.
 
-[Son ayrıntılı rapor — Görev 014](raporlar/rapor_014.md)
+[Son ayrıntılı rapor — Görev 016](raporlar/rapor_016.md)
