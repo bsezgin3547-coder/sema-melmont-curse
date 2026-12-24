@@ -9,7 +9,7 @@ Ghost Engine ile hazırlanan altı sahneli sandbox tarayıcıda oynanabiliyor. O
 - Savaş, düşman davranışları, boss fazları, harita geçişleri ve at arabası yolculuğu
 - Diyalog, görevler, sinematikler, envanter, ruh çarkı, perkler ve yedekli kayıt
 - F2 paneli, içerik editörleri ve yerel ses simülasyonu
-- Yeni ana HUD (portre, canlı dolan barlar, hızlı yuvalar), temalı menüler, boss barı, bildirimler ve yeni diyalog ekranı
+- Yeni ana HUD (portre, canlı dolan barlar, hızlı yuvalar), temalı menüler, boss barı, bildirimler ve yeni diyalog ekranı, perk ağacı ve ruh çarkı
 - Dört ghoul türü, iki yarı form, ekipman varyantlı iskelet ve arbaletli iskelet
 
 ## Açık sorunlar
@@ -21,4 +21,4 @@ Ghost Engine ile hazırlanan altı sahneli sandbox tarayıcıda oynanabiliyor. O
 
 - Statik geliştirme paketinde F2 Chromium ile doğrulandı. Cloudflare canlı yayın doğrulaması açık.
 
-[Son ayrıntılı rapor — UI Aşama 3](raporlar/rapor_013.md)
+[Son ayrıntılı rapor — UI Aşama 4](raporlar/rapor_014.md)

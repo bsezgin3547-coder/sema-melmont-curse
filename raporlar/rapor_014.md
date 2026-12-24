@@ -1,0 +1,17 @@
+# Rapor 014 — UI Aşama 4: perk ağacı ve ruh çarkı
+
+24 Aralık 2026.
+
+## Yapılanlar
+Solda dinamik perk ağacı (dört çerçeve durumu, aktif/pasif bağlantı), sağda yarım ruh çarkı (yuva dilimleri, kilitler, pozitif/negatif işaretleri, dönüş animasyonu). Dilim görseli kenar kalınlığı korunarak 180/7 dereceye uyarlandı.
+
+## Değişen dosyalar
+`game/growth.js` (yeni), `game/menus.js`, `style.css`, `tools/ui_assets.py`, `assets/ui/`, `tests/growth.test.js`, `docs/UI.md`, `RAPOR.md`.
+
+## Sınırlamalar
+- Perk ikonu görseli yok; adın baş harfi gösteriliyor.
+- Gamepad gezinmesi sıralıdır (yönlü ağaç gezinmesi yok).
+- Negatif statlar mevcut mekanikteki gibi ayrı yuvalardadır ve kilitlenemez.
+
+## Testler
+`npm test` 50/50; `tests/browser.py`, `tests/viewport.py` geçti; taklit gamepad ile perk alma, çevirme ve kapatma denendi (fiziksel cihaz sınanmadı).

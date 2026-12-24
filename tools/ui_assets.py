@@ -2,7 +2,7 @@
 from pathlib import Path
 import numpy as np
 from PIL import Image
-from scipy import ndimage
+from scipy import ndimage, optimize
 
 ROOT = Path(__file__).resolve().parent.parent
 # name: rough rectangle (x0, y0, x1, y1) that holds the centre of every part of one piece
@@ -65,3 +65,46 @@ middle = portraits.width // 2
 for name, box in (("sema", (0, 0, middle, portraits.height)), ("sema-mask", (middle, 0, portraits.width, portraits.height))):
     half = portraits.crop(box)
     save(half.crop(half.getbbox()), name, 640)
+
+
+def sector(shape, cx, cy, r0, r1, a0, a1):
+    y, x = np.indices(shape)
+    r, a = np.hypot(x - cx, cy - y), np.arctan2(cy - y, x - cx)
+    return (r >= r0) & (r <= r1) & (a >= a0) & (a <= a1)
+
+
+def wheel_wedges(slots=7, edge=15, pad=16):
+    """Re-bends the slice art to 180/slots degrees. The borders keep their width."""
+    base = np.array(Image.open(ROOT / "assets/ui/ui-slice-open.png"))[:, :, 3] > 128
+    start = [-11, 193, 106, 192, np.radians(18), np.radians(83)]
+    miss = lambda q: (sector(base.shape, *q) ^ base).sum()
+    fit = start
+    for _ in range(3):
+        fit = optimize.minimize(miss, fit, method="Nelder-Mead", options={"maxiter": 4000, "xatol": 1e-4}).x
+    cx, cy, r0, r1, a0, a1 = fit
+    print("slice fit", np.round(fit, 3), "mismatched pixels", miss(fit), "of", base.sum())
+    half, source_half, middle = np.pi / slots / 2, (a1 - a0) / 2, (a0 + a1) / 2
+    side = int(2 * (r1 + pad)) + 1
+    y, x = np.indices((side, side))
+    dx, dy = x - side / 2, side / 2 - y
+    r = np.maximum(np.hypot(dx, dy), 1)
+    angle = np.arctan2(dy, -dx)  # zero points left, the middle of the visible arc
+    border = np.minimum(edge / r, half * 0.6)
+    inner = np.abs(angle) / np.maximum(half - border, 1e-6) * (source_half - edge / r)
+    outer = source_half - (half - np.abs(angle)) * np.maximum(1, (edge / r) / border)
+    source = middle + np.sign(angle) * np.where(np.abs(angle) <= half - border, inner, outer)
+    for state in ("locked", "open", "selected"):
+        art = np.array(Image.open(ROOT / f"assets/ui/ui-slice-{state}.png").convert("RGBA")).astype(float)
+        dh, dw = (art.shape[0] - base.shape[0]) / 2, (art.shape[1] - base.shape[1]) / 2  # glow margin
+        at = [cy + dh - r * np.sin(source), cx + dw + r * np.cos(source)]
+        art[:, :, :3] *= art[:, :, 3:] / 255
+        out = np.stack([ndimage.map_coordinates(art[:, :, i], at, order=1) for i in range(4)], axis=2)
+        out[:, :, :3] /= np.maximum(out[:, :, 3:] / 255, 1e-6)
+        out[(r > r1 + pad) | (r < r0 - pad) | (np.abs(angle) > half + pad / r)] = 0
+        save(Image.fromarray(out.clip(0, 255).astype(np.uint8)), f"wedge-{state}")
+    return r0, r1
+
+
+wheel_wedges()
+for state in ("off", "on"):
+    save(Image.open(ROOT / f"assets/ui/ui-link-{state}.png").transpose(Image.ROTATE_90), f"link-{state}-v")

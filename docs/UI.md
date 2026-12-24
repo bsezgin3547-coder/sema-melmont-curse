@@ -19,3 +19,8 @@ Kaynak sayfalar `reference/ui/`, oyun çıktıları `assets/ui/ui-*.png`. `pytho
 ## Diyalog
 - `game/dialogue.js` mevcut hikâye düğümünü çizer: altta panel ve isim plakası, üstünde cevaplar, arkasında portreler. Tek seçenek varsa devam işareti görünür.
 - Konuşan kahramansa maske durumuna göre Sema portresi sağda aynalanmış gösterilir; diğerleri düğümün kendi görsellerini kullanır.
+
+## Perk ağacı ve ruh çarkı
+- `game/growth.js`: ağaç `perks` verisinden kurulur (`requires`); isteğe bağlı `desc` ve `icon` alanları kullanılır, yoksa açıklama istatistikten üretilir.
+- Bağlantı, üst perk açıldıysa aktif görseli kullanır.
+- Çark sol yarım dairedir: 5 pozitif, 2 negatif yuva. Negatifler kilitlenemez; arınmada soluk ve "pasif" görünür. Dönüş yalnızca görseldir, sonuç `engine/rpg.js` tarafından hemen belirlenir.
