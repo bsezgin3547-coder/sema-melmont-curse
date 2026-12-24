@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import d from "../game/project.json" with { type: "json" };
+import d from "./data.js";
 import { entity } from "../engine/animation.js";
 import { hurt, fire, projectiles, tick } from "../engine/combat.js";
 import { think } from "../engine/ai.js";
