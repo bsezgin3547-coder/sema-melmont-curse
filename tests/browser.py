@@ -11,14 +11,22 @@ class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-def check(browser, url, dev):
+def check(browser, url, dev, static=False):
     check_sema(browser, url, dev)
     p = browser.new_page(viewport={"width":1280,"height":800})
     p.set_default_timeout(3500)
     errors=[]
     p.on("pageerror", lambda e: errors.append(str(e)))
     p.on("console", lambda m: errors.append(m.text) if m.type=="error" else None)
+    if static:
+        p.add_init_script("""Object.defineProperty(navigator, 'getGamepads', {
+          value() { throw new DOMException('Denied', 'SecurityError') }
+        })""")
     p.goto(url)
+    base = url.split("?")[0].rstrip("/")
+    for entry in p.request.get(base + "/manifest.json").json():
+        response = p.request.get(base + "/" + entry["path"])
+        assert response.ok and response.body(), entry["path"]
     p.wait_for_selector("#pause")
     key=p.keyboard.press
     def click(name):
@@ -67,9 +75,14 @@ def check(browser, url, dev):
             key(k)
         p.wait_for_timeout(350)
         key("F2")
+        p.get_by_role("button", name="Düşman spawn", exact=True).wait_for()
         click("ElevenLabs · Mock")
         click("Eksikleri üret")
-        p.wait_for_selector("audio")
+        audio = p.wait_for_selector("audio")
+        assert audio.get_attribute("src")
+        p.wait_for_function("document.querySelector('audio').readyState >= 1")
+        click("Eksikleri üret")
+        p.get_by_text("Önbellek", exact=True).first.wait_for()
         close()
         key("F2")
         click("İçerik editörü")
@@ -108,7 +121,9 @@ def check(browser, url, dev):
         p.reload()
         p.get_by_text("Proje yüklenemedi",exact=False).wait_for()
         p.unroute("**/game/project.json")
-        p.route("**/manifest.json", lambda route: route.fulfill(json=[]))
+        # No media at all. Content packs stay: project maps use their enemy types.
+        p.route("**/manifest.json", lambda route: route.fulfill(
+            json=[a for a in route.fetch().json() if a["path"].startswith("game/packs/")]))
         p.reload()
         p.wait_for_selector("#pause")
         key("F2")
@@ -124,7 +139,11 @@ def check(browser, url, dev):
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which("chromium"))
     check(browser,"http://127.0.0.1:4173/?sandbox",True)
-    with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory="dist")) as server:
-        Thread(target=server.serve_forever,daemon=True).start()
-        check(browser,"http://127.0.0.1:"+str(server.server_port)+"/?sandbox",False)
-        server.shutdown()
+    for directory, dev in [("dist", False), ("dist-dev", True)]:
+        handler = partial(Quiet, directory=directory)
+        with ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
+            Thread(target=server.serve_forever,daemon=True).start()
+            try:
+                check(browser,"http://127.0.0.1:"+str(server.server_port)+"/?sandbox",dev,static=True)
+            finally:
+                server.shutdown()

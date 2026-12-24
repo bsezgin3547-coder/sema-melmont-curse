@@ -49,18 +49,44 @@ Ayarlar menüsünde profili seç, eksen ölü bölgesini veya tuş kodlarını d
 ```sh
 npm test
 npm run build
+npm run build:dev
 python -m http.server 8080 --bind 127.0.0.1 --directory dist
 ```
 
 Son komut Python 3 ile statik paketi [yerel olarak](http://127.0.0.1:8080) sunar. Build, üretilmiş dist dizinini yeniden oluşturur. Özel dosyaları burada saklama. Dağıtımda dist içeriğini HTTP kökünden sun. Geliştirici paneli ve yerel servis pakete girmez.
 
-İsteğe bağlı tarayıcı testi için Python 3.10+ ve Playwright gerekir. Sistemde chromium yoksa Playwright tarayıcısını kur. Ayrı terminalde `npm run dev` çalışırken, güncel build ile aşağıdakileri çalıştır.
+İsteğe bağlı tarayıcı testi için Python 3.10+ ve Playwright gerekir. Sistemde chromium yoksa Playwright tarayıcısını kur. Ayrı terminalde `npm run dev` çalışırken, iki güncel build ile aşağıdakileri çalıştır.
 
 ```sh
 python -m pip install playwright
 python -m playwright install chromium
 python tests/browser.py
 ```
+
+## Web geliştirme paketi
+
+`npm run build:dev` F2, kutu/sprite/rig görünümleri ve editörlerle birlikte `dist-dev/` üretir. Yerelde `python -m http.server 8081 --bind 127.0.0.1 --directory dist-dev` ile sunup tarayıcıda 8081 portunu aç. Statik geliştirme paketinde mock önizleme, build sırasında oluşturulan test tonunu oynatır. Önbellek sayfa oturumu boyunca tutulur. Yerel Node sunucusundaki `POST /voice` uç noktasını sınamak için `npm run dev` kullan. Gamepad erişimi tarayıcı politikasıyla kapalıysa klavye ve fareyle devam edebilirsin. JSON içe/dışa aktarımı yerel dosya seçici ve indirme üzerinden çalışır.
+
+### Mevcut korumalı geliştirme adresinde F2
+
+Dashboard’daki mevcut Worker adı, rota ve deploy komutu aynı kalır. Yetkili kullanıcılara ayrılmış bu Worker için build komutunu `npm run build:cloudflare` seç. Bu komut statik geliştirme paketini mevcut deploy komutunun okuduğu `./dist` dizinine yazar. Sonraki bir `npm run build` aynı dizini üretim paketiyle değiştirir. Yayına almadan önce mevcut hostname’in Access ile korunduğunu doğrula. Nihai üretim sürümü için build komutu `npm run build` olarak kalır.
+
+## Cloudflare Workers kurulumu
+
+Üretim Worker’ı `sema-melmont-curse` için kök yapılandırma `wrangler.jsonc`, asset dizini `./dist` ve uyumluluk tarihi `2026-12-17`. Mevcut dashboard build komutu `npm run build` ile kullanılabilen üretim deploy komutu aşağıdadır.
+
+```sh
+npx wrangler deploy --name sema-melmont-curse --assets=./dist --compatibility-date 2026-12-17
+```
+
+Korumalı geliştirme ortamı için aşağıdaki adımları yetkili bir Cloudflare hesabında uygula.
+
+1. Workers & Pages içinde ayrı `sema-melmont-curse-dev` Worker’ını seç. Depo kökünü, Node 24’ü ve build komutu olarak `npm run build:dev` seç. İlk kurulum boyunca otomatik yayınları kapalı tut. `wrangler.dev.jsonc` yalnızca `./dist-dev` dizinini kullanır. Genel workers.dev adresi ve sürüm önizleme URL’leri kapalıdır.
+2. Ayrı bir dev hostname belirle. Zero Trust → Access → Applications içinde bu hostname ve tüm yolları kapsayan self-hosted uygulamanın, yalnız yetkili kimliklere izin veren politikayla korunduğunu doğrula. Var olan üretim rotasını ve Access politikalarını koru. Gerekli koruma henüz hazır değilse dev paketini yerelde kullan.
+3. Dev içeriğini yüklemeden önce gelecekteki dev hostname üzerinde boş bir yanıtla erişimi sına. Oturumsuz tarayıcıda hem kök hem `/editor/panel.js` için Access girişi veya ret beklenir. Yetkisiz hesap engellenmeli, izinli hesap korunan hedefe ulaşabilmelidir. Dashboard’da alternatif genel rota ve açık önizleme adresi bulunmadığını kontrol et.
+4. Bu kontroller geçince dashboard’da korumalı dev hostname’i ayrı Worker’a bağla. Rotayı dashboard’da yönetiyorsan sonraki dağıtımlarda korunduğunu kontrol et. Dev için manuel deploy komutu `npx wrangler deploy --config wrangler.dev.jsonc`. Yayından sonra aynı erişim denemelerini tekrarla. Yetkili oturumda F2, JSON aktarımı ve mock ses önizlemesini doğruladıktan sonra adresi yetkili kullanıcılarla paylaş.
+
+GitHub Actions, PR’larda ve main güncellemelerinde yalnızca testleri ve iki build’i çalıştırır.
 
 ## Teknik belgeler
 

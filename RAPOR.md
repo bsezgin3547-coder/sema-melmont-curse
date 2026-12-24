@@ -11,6 +11,7 @@ Ana hikâye başlık ekranından iki sona kadar geçici görsel ve karşılaşma
 - F2 paneli, içerik editörleri ve yerel ses simülasyonu
 - Veri odaklı hikâye komutları, on bölümlük senaryo paketleri, F2 hikâye editörü ve [asset listesi](docs/HIKAYE_ASSET_LISTESI.md)
 - Dört ghoul türü, iki yarı form, ekipman varyantlı iskelet ve arbaletli iskelet
+- Köyden girilen düşman test haritası; savaş alanında rigli ghoul
 
 ## Açık sorunlar
 
@@ -20,4 +21,6 @@ Ana hikâye başlık ekranından iki sona kadar geçici görsel ve karşılaşma
 - Boss mekanikleri, görseller, müzik, Japonca metinlerin kalanı, dua tasarımları ve canlı ses üretimi bekliyor.
 - Senaryodaki eksik satırlar ve insan eliyle tam oynanış testi açık.
 
-[Son ayrıntılı rapor — Görev 008](raporlar/rapor_008.md)
+- Statik geliştirme paketinde F2 Chromium ile doğrulandı. Cloudflare canlı yayın doğrulaması açık.
+
+[Son ayrıntılı rapor — Görev 014](raporlar/rapor_014.md)

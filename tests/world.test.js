@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { world, step, enter } from "../engine/world.js";
-import d from "../game/project.json" with { type: "json" };
+import d from "./data.js";
 import { Input } from "../engine/input.js";
 test("atomic doors and travel", () => {
   let s = world(d),

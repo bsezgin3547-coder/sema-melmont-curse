@@ -245,3 +245,41 @@ test("oyun döngüsünde ölen boss karşılaşmayı bitirir", () => {
     assert(current(s)?.do !== "waitKill" || s.story.scene !== id, id);
   }
 });
+
+// PR 8 denetim bulguları
+test("bozuk koşul ağacı doğrulamada reddedilir", () => {
+  for (const bad of [null, "", 5, [], {}, { not: null }, { all: "a" }, { any: [null] }, { at: "yok" }, { gold: "$yok" }, { x: 1, at: "field" }, { flag: "a" }]) {
+    const d = structuredClone(data);
+    d.scenes["s00.cave"].steps.unshift({ do: "wait", if: bad });
+    assert.throws(() => validate(d), /Geçersiz alan/, JSON.stringify(bad));
+    const e = structuredClone(data);
+    Object.values(e.nodes).find((n) => n.choices).choices[0].requires = bad;
+    assert.throws(() => validate(e), /Geçersiz alan/, "choice " + JSON.stringify(bad));
+  }
+});
+test("kayıttaki düşman satırı bozuksa reddedilir", () => {
+  const s = game();
+  toFight(s);
+  const good = encode(s, new Input(), mixer);
+  decode(data, good);
+  for (const [at, bad] of [[1, "bad"], [2, null], [3, 7], [4, "x"], [4, -5]]) {
+    const v = JSON.parse(good);
+    v.story.live[v.id][0][at] = bad;
+    assert.throws(() => decode(data, JSON.stringify(v)), /Geçersiz/, at + " " + bad);
+  }
+});
+test("boss canı kayıtta korunur, ölünce karşılaşma tam canla başlar", () => {
+  const s = game();
+  toFight(s);
+  const tag = current(s).tag,
+    boss = () => (a) => a.tag === tag;
+  s.actors.find(boss()).hp = 7;
+  let loaded = decode(data, encode(s, new Input(), mixer)).s;
+  assert.equal(loaded.actors.find(boss()).hp, 7);
+  loaded = decode(data, encode(loaded, new Input(), mixer)).s;
+  assert.equal(loaded.actors.find(boss()).hp, 7);
+  loaded.p.hp = 0;
+  step(loaded, new Input(), 1 / 60);
+  const fresh = loaded.actors.find(boss());
+  assert.equal(fresh.hp, fresh.max);
+});

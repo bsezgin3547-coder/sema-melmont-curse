@@ -2,12 +2,20 @@ import { world, enter } from "./world.js";
 import { derive } from "./rpg.js";
 import { actions } from "./input.js";
 import { heroNames } from "./condition.js";
+// Live story enemies keep their damage in the save: the row gets a fifth value, hp.
+// It is dropped again after loading, so dying still restarts the encounter at full health.
+function wounds(s) {
+  const live = structuredClone(s.story.live);
+  for (const a of s.actors)
+    if (a.tag && a.hp > 0 && a.hp < a.max && live[s.id]?.[a.liveId]) live[s.id][a.liveId][4] = a.hp;
+  return live;
+}
 export function encode(s, input, mixer) {
   let { x, y, hp, mana, souls, mask, gold } = s.p;
   return JSON.stringify({
     saveVersion: 2,
     name: s.name,
-    story: s.story,
+    story: s.story && { ...s.story, live: wounds(s) },
     choices: s.choices,
     music: s.music,
     id: s.id,
@@ -59,12 +67,27 @@ export function decode(data, text) {
           ([map, rows]) =>
             Object.hasOwn(data.maps, map) &&
             Array.isArray(rows) &&
-            rows.every((r) => !r || Object.hasOwn(data.types, r[0])),
+            rows.every(
+              (r) =>
+                r === null ||
+                (Array.isArray(r) &&
+                  Object.hasOwn(data.types, r[0]) &&
+                  Number.isFinite(r[1]) &&
+                  Number.isFinite(r[2]) &&
+                  typeof r[3] === "string" &&
+                  (r[4] === undefined || number(r[4]))),
+            ),
         ),
     );
   }
   Object.assign(s, { story: v.story, flags: v.flags });
   enter(s, v.id, v.spawn);
+  for (const a of s.actors) {
+    const row = a.tag && s.story.live[s.id]?.[a.liveId];
+    if (row?.[4] > 0) a.hp = Math.min(a.max, row[4]);
+  }
+  for (const rows of Object.values(s.story?.live || {}))
+    for (const row of rows) if (row?.length > 4) row.length = 4;
   s.events = [];
   for (let a of [v.flags, v.quests, v.rpg.inventory, v.rpg.equipment])
     check(a && typeof a === "object" && !Array.isArray(a));
