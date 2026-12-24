@@ -11,6 +11,7 @@ import { fill } from "./engine/condition.js";
 import { initRpg, elapse } from "./engine/rpg.js";
 import { draw } from "./game/draw.js";
 import { menus } from "./game/menus.js";
+import { soundtrack } from "./game/soundtrack.js";
 async function boot() {
   let canvas = document.querySelector("canvas"),
     input = new Input(),
@@ -33,7 +34,6 @@ async function boot() {
     initRpg(s);
     app.s = s;
     app.data = data;
-    app.track = null;
     mixer.stop();
   };
   const json = async (path) => (await fetch("/" + path)).json();
@@ -42,6 +42,7 @@ async function boot() {
   );
   app.sources = { project: await json("game/project.json"), packs };
   app.reset(merge(app.sources.project, packs));
+  app.music = await soundtrack(app, list);
   await import("./editor/panel.js").then((m) => m.install(app));
   menus(app);
   input.attach(canvas);
@@ -61,13 +62,6 @@ async function boot() {
     if (e.kind === "spawn") s.actors.push(entity(s.data, e.target, s.p.x, s.p.y));
     if (e.kind === "effect")
       s.effects.push({ x: s.p.x, y: s.p.y - 30, color: e.color, life: 0.3 });
-  }
-  function soundtrack(s) {
-    const track = s.music ?? s.map.music ?? "";
-    if (track === app.track) return;
-    app.track = track;
-    mixer.stop("music");
-    mixer.play(track, "music", true);
   }
   function update(dt) {
     let { s } = app;
@@ -98,7 +92,6 @@ async function boot() {
         }
       }
     }
-    soundtrack(app.s);
     input.end();
     return !app.dialog.open;
   }
@@ -127,6 +120,7 @@ async function boot() {
     }
     clock.advance(dt, update, app.dialog.open || document.hidden);
     app.dialogue();
+    app.music.update(dt);
     const width = Math.max(1, Math.round(canvas.clientWidth * devicePixelRatio));
     const height = Math.max(1, Math.round(canvas.clientHeight * devicePixelRatio));
     if (canvas.width !== width) canvas.width = width;

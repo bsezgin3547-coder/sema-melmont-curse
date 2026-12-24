@@ -12,6 +12,7 @@ let mime = {
   webp: "image/webp",
   wav: "audio/wav",
   mp3: "audio/mpeg",
+  ogg: "audio/ogg",
 };
 http
   .createServer(async (req, res) => {
@@ -31,17 +32,32 @@ http
         res.end(JSON.stringify(manifest()));
         return;
       }
-      let type = mime[path.split(".").at(-1)];
+      path = decodeURIComponent(path);
+      const music = path.startsWith("assets/audio/music/");
+      let type = mime[path.split(".").at(-1).toLowerCase()];
       if (
         !type ||
         path.includes("..") ||
-        !/^(index.html$|style.css$|main.js$|(assets|game|engine|editor)\/[\w./-]+$)/.test(
-          path,
-        )
+        (!music &&
+          !/^(index.html$|style.css$|main.js$|(assets|game|engine|editor)\/[\w./-]+$)/.test(
+            path,
+          ))
       )
         throw Error();
       res.setHeader("Content-Type", type);
-      res.end(fs.readFileSync(path));
+      const body = fs.readFileSync(path);
+      // Byte ranges let the browser seek inside music.
+      const range = music && /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? "");
+      if (range && +range[1] < body.length) {
+        const end = Math.min(body.length - 1, range[2] ? +range[2] : body.length - 1);
+        res.writeHead(206, {
+          "Accept-Ranges": "bytes",
+          "Content-Range": `bytes ${range[1]}-${end}/${body.length}`,
+        });
+        res.end(body.subarray(+range[1], end + 1));
+        return;
+      }
+      res.end(body);
     } catch {
       res.writeHead(404);
       res.end("Unavailable");

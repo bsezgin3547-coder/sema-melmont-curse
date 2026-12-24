@@ -27,6 +27,7 @@ export function menus(app) {
   input.changed = guide;
   app.close = () => {
     app.locked = false;
+    app.inMenu = false;
     dialog.close();
     input.clear();
     guide();
@@ -45,6 +46,7 @@ export function menus(app) {
     let box = screen("Sema Melmont's Curse");
     box.firstChild.remove();
     app.locked = true;
+    app.inMenu = true;
     const status = () => el(box, "p", "Kayıt yok veya bozuk.");
     button(box, "Yeni oyun", () => {
       let pick = screen("Adını seç");
@@ -70,7 +72,6 @@ export function menus(app) {
       let { s, settings: b } = decode(app.data, localStorage.getItem(key));
       app.s = s;
       app.debug = false;
-      app.track = null;
       mixer.stop();
       mixer.levels = b.levels;
       Object.assign(input, { bindings: b.bindings, profile: b.profile, zone: b.zone });
