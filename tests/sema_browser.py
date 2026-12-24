@@ -63,7 +63,7 @@ def check_sema(browser, url, dev):
     # A constant offset to this landmark avoids drift as hair/legs change width.
     face_x = dict(zip([s[0] for s in spans], [240, 213, 228, 244, 243, 221, 223, 219]))
     page.evaluate("window.beginFrames()")
-    page.wait_for_function("window.hasFrame()")
+    page.wait_for_function("window.hasFrame()", polling=20)
     page.evaluate("window.frames(6)")
     if dev:
         page.keyboard.press("F2")

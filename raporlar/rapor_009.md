@@ -15,6 +15,7 @@
 - `npm run build:cloudflare` çıktısı statik HTTP üzerinden Chromium’da açıldı. F2 ile panel, düşman oluşturma aracı ve içerik editörünün metin alanı açıldı.
 - GitHub Actions 51472739265 koşusunda manifest isteği yeniden denemeyle başarılı oldu. Testi durduran hata Sema’nın bir saniyelik hareketinde beklenen sayıda animasyon karesinin ölçülememesiydi. Ölçüm için zaman kaynağı sabitlendi.
 - Düzeltmeden sonraki [verify koşusu](https://github.com/bsezgin3547-coder/sema-melmont-curse/actions/runs/51473041805) başarılı. Birim testleri, iki paket ve üç tarayıcı senaryosu çalıştı.
+- İzleyen koşuda Playwright beklemesinin duraklatılan kare zamanlayıcısını kullanması kilitlenmeye yol açtı. Hazır olma kontrolü bağımsız bir zamanlayıcıyla sorgulanacak şekilde düzeltildi.
 - PR 8 ayrı çalışma ağacında denetlendi. [Hikâye, kayıt ve motor bulguları](../incelemeler/pr_008.md).
 
 ## Açık kalanlar
