@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { validate } from "../engine/validate.js";
 import { mockVoice, voiceService } from "../tools/voice.js";
-import d from "../game/project.json" with { type: "json" };
+import d from "./data.js";
 test("editor roundtrip and invalid references", () => {
   assert.deepEqual(validate(JSON.parse(JSON.stringify(d))), d);
   for (let change of [

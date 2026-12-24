@@ -1,4 +1,4 @@
-# Rapor 011 — UI Aşama 1: assetler ve ana HUD
+# Rapor 017 — UI Aşama 1: assetler ve ana HUD
 
 24 Aralık 2026. Görev: UI / HUD entegrasyonu (sohbetten verildi).
 
@@ -15,11 +15,11 @@
 
 ## Sınırlamalar
 - Can ve mana azami değerini artıran mekanik yok; uzama yalnız birim testle sınandı.
-- PR #8 `game/draw.js` içindeki eski HUD satırlarını değiştiriyor. Birleştirirken eski blok yerine `hud(app, dt)` korunmalı; #8'in hikâye hedefi satırı `hud.js` içine taşınmalı.
+- PR #8 birleştikten sonra güncel main alındı: hikâye hedefi satırı ve altın göstergesi `game/hud.js` içine taşındı.
 - Fiziksel gamepad, mobil cihaz, Safari ve Firefox sınanmadı.
 
 ## Testler
-- `npm test`: 42/42.
+- `npm test`: main ile birleştirmeden sonra tamamı geçti.
 - `npm run build`, `npm run build:dev`: başarılı.
 - `tests/browser.py`, `tests/viewport.py` (DPR 1, 2): geçti.
 - Ekran görüntüsü kontrolü: 1280×720, 900×600, 390×844.
