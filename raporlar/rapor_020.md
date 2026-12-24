@@ -14,4 +14,4 @@ Solda dinamik perk ağacı (dört çerçeve durumu, aktif/pasif bağlantı), sa�
 - Negatif statlar mevcut mekanikteki gibi ayrı yuvalardadır ve kilitlenemez.
 
 ## Testler
-`npm test` 50/50; `tests/browser.py`, `tests/viewport.py` geçti; taklit gamepad ile perk alma, çevirme ve kapatma denendi (fiziksel cihaz sınanmadı).
+Güncel main ile birleştirdikten sonra: `npm test` 75/75; `tests/browser.py`, `viewport.py`, `story_browser.py`, `editor_browser.py`, `enemy_browser.py` geçti. Birleştirmeden önce taklit gamepad ile perk alma, çevirme ve kapatma denendi (fiziksel cihaz sınanmadı).
