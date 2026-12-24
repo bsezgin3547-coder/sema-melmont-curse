@@ -3,6 +3,7 @@ import { spin, cost, learn, useItem } from "../engine/rpg.js";
 import { choices, choose } from "../engine/story.js";
 import { save, decode } from "../engine/save.js";
 import { actions } from "../engine/input.js";
+import { keyName } from "./keys.js";
 const labels =
   "Sol Sağ Zıpla Dash Kılıç Kırbaç Dua Maske Rüzgâr Etkileşim Çanta Harita Duraklat".split(
     " ",
@@ -17,15 +18,7 @@ export function menus(app) {
     for (let [i, a] of actions.entries()) {
       let code = input.bindings[input.profile][a];
       let span = el(root, "span");
-      el(
-        span,
-        "b",
-        code
-          .replace("Key", "")
-          .replace("Mouse0", "Sol tık")
-          .replace("Mouse2", "Sağ tık")
-          .replace("ShiftLeft", "Shift"),
-      );
+      el(span, "b", keyName(code));
       span.append(" " + labels[i]);
     }
   }
@@ -39,7 +32,13 @@ export function menus(app) {
     e.preventDefault();
     app.close();
   };
+  const screen = (title) => {
+    const box = app.open(title);
+    box.classList.add("ui-menu");
+    return box;
+  };
   app.open = (title) => {
+    dialog.classList.remove("ui-menu");
     input.clear();
     dialog.replaceChildren();
     button(dialog, "Kapat ×", app.close);
@@ -49,7 +48,7 @@ export function menus(app) {
   };
   app.maps = () => {
     let { s } = app,
-      box = app.open("Dünya haritası");
+      box = screen("Dünya haritası");
     for (let id of s.discovered) {
       let a = s.data.maps[id];
       el(
@@ -76,18 +75,24 @@ export function menus(app) {
     let { s } = app,
       { rpg: r, data: d } = s,
       w = r.wheel,
-      box = app.open("Çanta · " + s.p.souls + " ruh");
-    let act = (name, f) =>
-      button(box, name, () => {
+      box = screen("Çanta · " + s.p.souls + " ruh");
+    let act = (name, f, off) => {
+      const b = button(box, name, () => {
         f();
         app.inventory();
       });
+      b.disabled = !!off;
+      return b;
+    };
     el(box, "h3", "Ekipman ve iksirler");
     for (let [k, n] of Object.entries(r.inventory)) {
       let a = d.items[k];
-      act((r.equipment[a.slot] === k ? "✓ " : "") + a.name + " ×" + n, () =>
-        useItem(s, k),
+      const b = act(
+        (r.equipment[a.slot] === k ? "✓ " : "") + a.name + " ×" + n,
+        () => useItem(s, k),
+        !n,
       );
+      b.classList.add("ui-item", a.heal ? "ui-potion" : a.minutes ? "ui-purify" : "ui-gear");
     }
     el(box, "h3", "Perk ağacı");
     for (let [k, a] of Object.entries(d.perks))
@@ -98,6 +103,7 @@ export function menus(app) {
           a.price +
           (a.requires ? " ← " + d.perks[a.requires].name : ""),
         () => learn(s, k),
+        !r.perks.includes(k) && (s.p.souls < a.price || (a.requires && !r.perks.includes(a.requires))),
       );
     el(
       box,
@@ -110,27 +116,27 @@ export function menus(app) {
         () => (a.lock = !a.lock),
       );
     el(box, "p", w.negative.map((a) => a.stat + " " + a.value).join(" / "));
-    act("Çevir · " + cost(s), () => spin(s));
+    act("Çevir · " + cost(s), () => spin(s), s.p.souls < cost(s));
   };
   async function fullscreen() {
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
       else await document.documentElement.requestFullscreen();
     } catch {
-      el(app.open("Tam ekran"), "p", "Tarayıcı bu görünümde tam ekrana izin vermiyor.");
+      el(screen("Tam ekran"), "p", "Tarayıcı bu görünümde tam ekrana izin vermiyor.");
     }
   }
   window.addEventListener("keydown", e => {
     if (e.code === "F4" && !e.repeat) { e.preventDefault(); fullscreen(); }
   });
   app.pause = () => {
-    let box = app.open("Duraklatıldı"),
+    let box = screen("Duraklatıldı"),
       status = el(box, "p");
     button(box, "Tam ekran · F4", fullscreen);
     button(box, "Çanta", app.inventory);
     button(box, "Harita", app.maps);
     button(box, "Yardım", () => {
-      const help = app.open("Sema Melmont Curse");
+      const help = screen("Sema Melmont Curse");
       el(help, "p", "Ghost Engine · F4 tam ekran");
       el(help, "div").id = "guide";
       guide();
@@ -146,8 +152,8 @@ export function menus(app) {
     for (let [name, key] of [
       ["Yükle", "ghost"],
       ["Yedekten yükle", "ghost.backup"],
-    ])
-      button(box, name, () => {
+    ]) {
+      const load = button(box, name, () => {
         try {
           let { s, settings: b } = decode(
             app.s.data,
@@ -167,6 +173,8 @@ export function menus(app) {
           status.textContent = "Kayıt yok veya bozuk. Oyun korundu.";
         }
       });
+      load.classList.add("ui-load");
+    }
     el(box, "h3", "Kontrol profili");
     let names = ["Klavye + fare", "Sol el", "Gamepad · Xbox / PS"];
     select(box, names, names[input.profile], (v) => {
@@ -204,7 +212,7 @@ export function menus(app) {
     app.buttons = pad?.buttons.map((b) => b.pressed) || [];
     let tap = (k) => app.buttons[k] && !prev[k];
     if (!dialog.open && !app.s.node) return;
-    let buttons = [...(dialog.open ? dialog : talk).querySelectorAll("button")];
+    let buttons = [...(dialog.open ? dialog : talk).querySelectorAll("button:not(:disabled)")];
     let i = buttons.indexOf(document.activeElement);
     let dir = tap(12) || tap(14) ? -1 : tap(13) || tap(15) ? 1 : 0;
     if (dir) buttons[(i + dir + buttons.length) % buttons.length]?.focus();

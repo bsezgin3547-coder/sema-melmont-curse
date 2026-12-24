@@ -10,3 +10,8 @@ Kaynak sayfalar `reference/ui/`, oyun çıktıları `assets/ui/ui-*.png`. `pytho
 - Adrenalin mekaniği yoktur; `p.adrenaline` tanımlanana kadar dört gösterge boş kalır.
 - Yağ eşyası yoktur; yuva 0 gösterir. Yuvalar yalnızca stok gösterir, kullanım çantadandır.
 - Altın, `p.gold` tanımlıysa (PR #8) görünür.
+
+## Menü, boss barı ve bildirimler
+- Oyun ekranları `ui-menu` sınıfını alır; F2 geliştirici pencereleri sade kalır.
+- `game/overlay.js`: boss barı (boss türü oyuncuyu fark mesafesine girince, boss yaşadıkça), görev bildirimleri, etkileşim tuşu çerçevesi, çark etkileri.
+- Boss sayılan düşman: türü `boss` veya `boss.` ile başlayan ya da `phases` taşıyan.

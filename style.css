@@ -135,3 +135,66 @@ details {
 summary {
   cursor: pointer;
 }
+
+/* Themed game screens. The F2 developer panels use the plain dialog. */
+dialog.ui-menu {
+  border: 40px solid transparent;
+  border-image: url(/assets/ui/ui-panel.png) 90 fill / 40px stretch;
+  background: transparent;
+  box-shadow: none;
+  padding: 0 8px;
+  font-size: clamp(14px, 1.9vmin, 21px);
+  width: min(52em, 96vw);
+  max-height: 92vh;
+}
+dialog.ui-menu::backdrop { background: #07051273; }
+.ui-menu h2 {
+  font-size: 1.9em;
+  text-align: center;
+  padding-bottom: 44px;
+  background: url(/assets/ui/ui-divider.png) center bottom / min(289px, 80%) auto no-repeat;
+}
+.ui-menu button {
+  position: relative;
+  min-height: 2.8em;
+  border: 10px solid transparent;
+  border-image: url(/assets/ui/ui-button.png) 22 fill / 10px stretch;
+  background: transparent;
+  border-radius: 0;
+  padding: 0 0.8em;
+}
+.ui-menu button:hover:enabled,
+.ui-menu button:focus-visible {
+  border-image: url(/assets/ui/ui-button-selected.png) 31 fill / 14px / 4px stretch;
+  background: transparent;
+  outline: none;
+}
+.ui-menu button:focus-visible::after {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 50%;
+  width: 17px;
+  height: 20px;
+  margin-top: -10px;
+  background: url(/assets/ui/ui-pointer.png) center / contain no-repeat;
+}
+.ui-menu button:disabled {
+  border-image: url(/assets/ui/ui-button-disabled.png) 22 fill / 10px stretch;
+  color: #8f8790;
+  cursor: default;
+}
+.ui-menu .ui-item { padding-left: 2.4em; }
+.ui-menu .ui-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 2em;
+  height: 2.2em;
+  margin-top: -1.1em;
+  background: center / contain no-repeat;
+}
+.ui-menu .ui-potion::before { background-image: url(/assets/ui/ui-potion.png); }
+.ui-menu .ui-purify::before { background-image: url(/assets/ui/ui-purify.png); }
+.ui-menu .ui-gear { padding-left: 0.8em; }

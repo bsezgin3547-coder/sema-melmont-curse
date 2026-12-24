@@ -5,6 +5,7 @@ import { rect } from "../engine/core.js";
 import { nearby } from "../engine/world.js";
 import { drawMovie } from "../engine/story.js";
 import { hud } from "./hud.js";
+import { overlay } from "./overlay.js";
 let last = 0;
 export function draw(app) {
   const now = performance.now(),
@@ -107,28 +108,12 @@ export function draw(app) {
   }
   c.restore();
   hud(app, dt);
-  c.textAlign = "center";
-  let near = nearby(s);
-  let label = map.travel
-    ? "Yolculuğu atla"
-    : near?.target
-      ? s.data.maps[near.target].name
-      : near?.name;
-  c.fillStyle = "#ffdab0";
-  c.fillText(
-    label
-      ? app.input.bindings[app.input.profile].use.replace("Key", "") +
-          "   /   " +
-          label
-      : s.map.hint
-        ? s.map.hint
-        : p.mask
-          ? "Maske açık · Dua ile ruhları bağla"
-          : "",
-    camera.width / 2,
-    // Narrow screens lift the prompt clear of the quick slots.
-    camera.width < 700 ? 455 : 490,
-    camera.width - 16,
-  );
+  const near = nearby(s),
+    label = map.travel
+      ? "Yolculuğu atla"
+      : near?.target
+        ? s.data.maps[near.target].name
+        : near?.name;
+  overlay(app, dt, label, map.hint || (p.mask ? "Maske açık · Dua ile ruhları bağla" : ""));
   c.restore();
 }
