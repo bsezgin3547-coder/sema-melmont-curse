@@ -1,9 +1,12 @@
 import { body } from "./core.js";
 export function entity(data, type, x, y) {
   let t = data.types[type];
+  // `size` enlarges a rigged actor: body and hurtbox here, art and attacks where they are used.
+  const n = t.size ?? 1;
   return {
     ...structuredClone(t),
-    ...body(x, y, t.w, t.h),
+    ...(t.hurtbox && { hurtbox: t.hurtbox.map((v) => v * n) }),
+    ...body(x, y, t.w && t.w * n, t.h && t.h * n),
     type,
     origin: x,
     max: t.hp,
