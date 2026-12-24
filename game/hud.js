@@ -1,0 +1,113 @@
+import { drawBar, ease } from "./bar.js";
+
+// Which inventory entries each quick slot counts. "oil" has no item yet and shows zero.
+export const slots = [
+  { icon: "ui-potion", items: ["potion"], color: "#c43c3c" },
+  { icon: "ui-purify", items: ["water5", "water10", "water20"], color: "#9fd8ff", timed: true },
+  { icon: "ui-oil", items: ["oil"], color: "#7a4b22" },
+];
+export const count = (inventory, items) => items.reduce((n, k) => n + (inventory[k] || 0), 0);
+// A larger maximum gives a longer bar, up to the room left on screen.
+export const barLength = (base, max, baseMax, limit = base * 2) =>
+  Math.min(limit, base * (max / baseMax));
+export const clock = (seconds) =>
+  Math.floor(Math.ceil(seconds) / 60) + ":" + String(Math.ceil(seconds) % 60).padStart(2, "0");
+
+// Portrait crop inside each source image: x, y, side.
+const faces = { "ui-sema": [215, 45, 390], "ui-sema-mask": [225, 60, 420] };
+const bars = new WeakMap();
+
+export function icon(c, media, id, x, y, height, color = "#8a6b52") {
+  const im = media[id];
+  if (!im) {
+    c.fillStyle = color;
+    c.fillRect(x - height / 4, y - height / 2, height / 2, height);
+    return;
+  }
+  const width = (im.width / im.height) * height;
+  c.drawImage(im, x - width / 2, y - height / 2, width, height);
+}
+
+export function text(c, value, x, y, size = 15, align = "left", color = "#fff0db") {
+  c.font = size + "px Georgia";
+  c.textAlign = align;
+  c.lineWidth = 3;
+  c.strokeStyle = "#0b0810d0";
+  c.strokeText(value, x, y);
+  c.fillStyle = color;
+  c.fillText(value, x, y);
+}
+
+function portrait(c, media, p) {
+  const id = p.mask ? "ui-sema-mask" : "ui-sema",
+    im = media[id],
+    [x, y, r] = [58, 60, 37];
+  c.save();
+  c.beginPath();
+  c.arc(x, y, r + 2, 0, 2 * Math.PI);
+  c.fillStyle = "#24161f";
+  c.fill();
+  c.clip();
+  if (im) c.drawImage(im, ...faces[id], faces[id][2], x - r - 2, y - r - 2, 2 * r + 4, 2 * r + 4);
+  else text(c, p.mask ? "◆" : "S", x, y + 9, 26, "center");
+  c.restore();
+  const ring = media["ui-portrait-ring"];
+  if (ring) c.drawImage(ring, x - 46, y - 49.7, 92, (92 * ring.height) / ring.width);
+}
+
+export function hud(app, dt) {
+  const { s, c, media } = app,
+    { p, camera, map, rpg } = s,
+    scale = Math.min(1, camera.width / 650),
+    width = camera.width / scale,
+    bottom = 540 / scale;
+  let state = bars.get(s);
+  if (!state) bars.set(s, (state = { hp: {}, mana: {} }));
+  c.save();
+  c.scale(scale, scale);
+
+  const base = s.data.types[s.data.player].hp;
+  drawBar(c, media, "hp", 100, 30, barLength(200, p.max, base), 27, ease(state.hp, p.hp / p.max, dt), "#c92f2f");
+  text(c, Math.ceil(p.hp) + " / " + p.max, 218, 48, 12, "center");
+  const manaMax = 100;
+  drawBar(c, media, "st", 100, 59, barLength(170, manaMax, 100), 22, ease(state.mana, p.mana / manaMax, dt), "#3f8a55");
+  portrait(c, media, p);
+  // No adrenaline mechanic exists yet, so the four gems stay empty until one sets p.adrenaline.
+  for (let i = 0; i < 4; i++)
+    icon(c, media, i < (p.adrenaline || 0) ? "ui-adrenaline-full" : "ui-adrenaline-empty", 130 + i * 25, 98, 26);
+
+  // Currencies, map name and objectives, top right.
+  let right = width - 18;
+  const money = (id, value, color) => {
+    text(c, String(value), right, 38, 19, "right");
+    c.font = "19px Georgia";
+    right -= c.measureText(String(value)).width + 17;
+    icon(c, media, id, right, 31, 30, color);
+    right -= 32;
+  };
+  money("ui-soul", p.souls, "#7fd4ff");
+  if (p.gold !== undefined) money("ui-coin", p.gold, "#d9ad4e");
+  text(c, map.name, width - 18, 72, 20, "right", "#ffebc9");
+  let y = 94;
+  for (const [id, q] of Object.entries(s.quests)) {
+    const quest = s.data.quests[id];
+    if (q.paid && s.story) continue;
+    text(c, quest.name + " · " + (q.paid ? "Tamamlandı" : quest.stages[q.stage].label), width - 18, y, 13, "right");
+    y += 19;
+  }
+
+  // Quick slots, bottom left. They only report stock; items are still used from the bag.
+  slots.forEach((slot, i) => {
+    const x = 42 + i * 60,
+      cy = bottom - 42,
+      n = count(rpg.inventory, slot.items),
+      active = slot.timed && rpg.wheel.seconds > 0;
+    icon(c, media, active ? "ui-slot-selected" : "ui-slot", x, cy, active ? 58 : 54, "#1c1620");
+    c.globalAlpha = n || active ? 1 : 0.35;
+    icon(c, media, slot.icon, x, cy - 1, 38, slot.color);
+    c.globalAlpha = 1;
+    text(c, "×" + n, x + 23, cy + 22, 13, "right");
+    if (active) text(c, clock(rpg.wheel.seconds), x, cy - 33, 12, "center", "#bfe8ff");
+  });
+  c.restore();
+}

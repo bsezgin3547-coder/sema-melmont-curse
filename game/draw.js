@@ -4,7 +4,12 @@ import { visual } from "../engine/animation.js";
 import { rect } from "../engine/core.js";
 import { nearby } from "../engine/world.js";
 import { drawMovie } from "../engine/story.js";
+import { hud } from "./hud.js";
+let last = 0;
 export function draw(app) {
+  const now = performance.now(),
+    dt = Math.min(0.1, (now - last) / 1000);
+  last = now;
   let { s, c, media } = app,
     { camera, p, map } = s;
   c.save();
@@ -101,39 +106,7 @@ export function draw(app) {
     c.fillRect(x, y + h / 2, w, 4);
   }
   c.restore();
-  c.fillStyle = "#100d20bf";
-  const hudScale = Math.min(1, camera.width / 650);
-  c.save();
-  c.scale(hudScale, hudScale);
-  c.fillRect(18, 18, 231, 73);
-  c.fillStyle = "#fff0db";
-  c.fillText("CAN " + p.hp + "　·　RUH " + p.souls, 133, 41);
-  for (let [j, n, col] of [
-    [0, p.hp / p.max, "#ef676b"],
-    [1, p.mana / 100, "#80d7dd"],
-  ]) {
-    c.fillStyle = "#423548";
-    c.fillRect(34, 51 + j * 15, 199, 8);
-    c.fillStyle = col;
-    c.fillRect(34, 51 + j * 15, 199 * n, 8);
-  }
-  c.textAlign = "right";
-  c.fillStyle = "#ffebc9";
-  c.font = "24px Georgia";
-  c.fillText(map.name, camera.width / hudScale - 20, 46);
-  c.font = "15px system-ui";
-  let y = 75;
-  for (let [id, q] of Object.entries(s.quests)) {
-    let a = s.data.quests[id];
-    c.fillText(
-      a.name + " · " + (q.paid ? "Tamamlandı" : a.stages[q.stage].label),
-      camera.width / hudScale - 20,
-      y,
-    );
-    y += 21;
-  }
-  c.textAlign = "center";
-  c.restore();
+  hud(app, dt);
   c.textAlign = "center";
   let near = nearby(s);
   let label = map.travel
@@ -153,7 +126,8 @@ export function draw(app) {
           ? "Maske açık · Dua ile ruhları bağla"
           : "",
     camera.width / 2,
-    490,
+    // Narrow screens lift the prompt clear of the quick slots.
+    camera.width < 700 ? 455 : 490,
     camera.width - 16,
   );
   c.restore();
