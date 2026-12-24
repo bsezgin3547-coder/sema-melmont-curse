@@ -107,19 +107,20 @@ export function overlay(app, dt, label, hint) {
   if (boss) {
     let bar = state.bars.get(boss);
     if (!bar) state.bars.set(boss, (bar = {}));
-    const length = Math.min(360, width - 140),
-      y = wide ? 36 : 164,
-      height = 28,
+    // Fixed at the very top of the screen, clear of the player bars below it.
+    const height = 26,
       k = height / 86,
-      cap = (media["ui-hp-cap-left"]?.width ?? 86) * k;
-    drawBar(c, media, "hp", width / 2 - length / 2 - cap + 6 * k, y, length, height, ease(bar, boss.hp / boss.max, dt), "#c92f2f");
-    text(c, boss.name || "Boss", width / 2, y - 6, 17, "center", "#ffe2bd");
+      cap = (media["ui-boss-cap-left"]?.width ?? 86) * k,
+      total = Math.min(440, width - 300),
+      length = total - 2 * cap + 12 * k;
+    drawBar(c, media, "boss", (width - total) / 2, 6, length, height, ease(bar, boss.hp / boss.max, dt), "#c92f2f");
+    text(c, boss.name || "Boss", width / 2, 24, 14, "center", "#ffe2bd"); // inside the bar
   }
 
   state.queue.push(...questNews(s, state.seen));
   if (state.queue.length) {
     state.age += dt;
-    const y = boss ? (wide ? 80 : 208) : wide ? 36 : 164,
+    const y = wide ? (boss ? 44 : 36) : 164,
       w = Math.min(420, width - 40),
       im = media["ui-nameplate"];
     c.globalAlpha = Math.max(0, Math.min(1, state.age * 5, (SECONDS - state.age) * 3));
