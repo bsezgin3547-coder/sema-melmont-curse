@@ -1,4 +1,4 @@
-# Rapor 019 — UI Aşama 3: diyalog arayüzü
+# ui-diyalog — UI Aşama 3: diyalog arayüzü
 
 24 Aralık 2026.
 
@@ -6,7 +6,7 @@
 Panel, isim plakası, cevaplar, devam işareti ve panelin arkasından yükselen portreler. Hikâye motoru ve diyalog verisi değişmedi.
 
 ## Değişen dosyalar
-`game/dialogue.js` (yeni), `game/menus.js`, `style.css`, `tests/dialogue.test.js`, `docs/UI.md`, `RAPOR.md`.
+`game/dialogue.js` (yeni), `game/menus.js`, `style.css`, `tests/dialogue.test.js`, `docs/UI.md`.
 
 ## Sınırlamalar
 - Yalnız Sema portresi var; diğer konuşmacılar adlı yer tutucu gösteriyor.

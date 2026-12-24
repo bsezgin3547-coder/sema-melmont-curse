@@ -29,11 +29,26 @@ Görev bir dosyayla verildiğinde başlamadan önce ilgili `gorevler/gorev_NNN.m
 - Veri sözleşmesi değişince docs/ASSET_SPEC.md ile ilgili kabul senaryolarını birlikte güncelle. Kayıt sürümü değişirse eski verinin nasıl korunacağını belirt.
 - Commit öncesi farkı kapsam ve gizli bilgi açısından incele.
 
-## Raporlama
+## Paralel çalışma ve merge
+- Göreve güncel main üzerinden başla. Görev adı, branch ve değiştirilecek ortak dosyaları başlangıçta bildir.
+- UI, düşman/animasyon, hikâye ve harita görevleri kendi modüllerinde kalır. Ortak motor, game/draw.js, game/main.js, game/project.json ve ortak teknik belgelerde zorunlu değişiklikleri önceden koordinasyona bildir.
+- Aynı ortak dosyayı değiştiren görevleri mümkünse sırala. İlgisiz refactor yapma.
+- Varsayılan olarak görev başına tek branch ve tek PR kullan. Bağımlı PR zinciri ancak yönetim onayıyla.
+- Teslim öncesi güncel main ile eşitle; çakışmada iki çalışmanın işlevini koru. Belirsiz durumda yönetimden karar iste.
+- Merge yönetimin sorumluluğudur. Geliştirme ajanları kendiliğinden merge yapmaz. Başarısız veya eksik CI ile merge yapılmaz.
 
-- Her geliştirme görevinin sonunda Türkçe bir ayrıntılı rapor oluştur. Depo kökündeki `raporlar/` klasörünü kontrol et ve sıradaki boş numarayı en az üç basamakla yaz. Örneğin 001 ve 002 mevcutsa `raporlar/rapor_003.md` oluştur.
-- Önceki raporları silme, değiştirme veya üzerlerine yazma. Düzeltmeleri yeni raporda ilgili rapor numarasına atıfla belirt.
-- Ayrıntılı rapora görev adını ve tarihini, yapılan işleri, değiştirilen dosyaları, alınan kararları ve gerekçelerini yaz. Kısmen tamamlanan işleri, eksikleri, hataları ve sınırlamaları ayrı belirt.
-- Test komutlarını ve gerçek sonuçlarını kaydet. Başarısız testlerle çalıştırılmayan testleri ayır ve nedenlerini açıkla.
-- Kök `RAPOR.md` dosyasını her görev sonunda Türkçe güncelle. Yalnızca kısa güncel durum, tamamlanan sistemler, açık sorunlar ve son ayrıntılı rapora göreli bağlantı içersin. Görev geçmişini ve ayrıntılı sonuçları arşivde tut.
-- Teslimden önce son rapor bağlantısını doğrula ve önceki raporların değişmediğini kontrol et.
+## Test ve kota verimliliği
+- Küçük asset/veri değişikliklerinde dosya, format ve ilgili doğrulama; küçük kod değişikliklerinde hedefli test yeterlidir.
+- Yeni mekanik veya motor değişikliğinde ilgili regresyon testlerini ekle ve çalıştır.
+- Görev tesliminde genel motor testi ve build bir kez çalıştır; aynı kod için başarılı testleri gereksiz tekrarlama. GitHub CI genel doğrulama kapısıdır.
+- Chromium testini değişen kullanıcı akışına odakla. Her küçük değişiklikte tüm tarayıcı, çözünürlük ve ekran görüntüsü matrisini tekrarlama. Kritik kayıt, hikâye, savaş ve giriş değişikliklerinde gerekli regresyonları koru.
+- Main eşitlemesinden sonra etkilenen testleri çalıştır ve CI sonucunu kontrol et. Yalnız dokümantasyon çakışması için kapsamlı tarayıcı testi gerekmez.
+- Test çıktısını kısa tut; başarısızlıkta ilgili ayrıntıyı incele. Başarılı testleri tekrar tekrar bağımsız denetleme. Test edilmemiş işleri açıkça belirt.
+- Canlı oynanış testi kullanıcıya aittir; otomatik test bunu ikame etmez.
+
+## Raporlama
+- Her görev için Türkçe, kısa ve yeterli bir rapor oluştur: raporlar/<benzersiz-gorev-adi>.md (ör. ui-hud.md, enemy-ghoul-scale.md). Aynı isim varsa benzersiz görev/branch eki kullan; mevcut raporu ezme.
+- Eski numaralı raporları koru. Düzeltmeleri ilgili rapora atıfla yeni raporda belirt.
+- Görev, tarih, değişen dosyalar, kararlar, eksikler, test komutları ve gerçek sonuçları yaz. Başarısız ve çalıştırılmamış testleri ayır.
+- Kök RAPOR.md yalnız yönetim tarafından güncellenir. Geliştirme ajanları bu dosyayı değiştirmez.
+- Teslimde PR açıklamasına görev raporunun yolunu ekle.

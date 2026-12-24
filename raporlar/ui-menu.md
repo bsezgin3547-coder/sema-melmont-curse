@@ -1,4 +1,4 @@
-# Rapor 018 — UI Aşama 2: menü, eşya yuvaları, boss barı, bildirimler
+# ui-menu — UI Aşama 2: menü, eşya yuvaları, boss barı, bildirimler
 
 24 Aralık 2026.
 
@@ -8,7 +8,7 @@
 - Boss barı, görev bildirimi, etkileşim tuşu çerçevesi (klavye ve gamepad adları), buff/debuff satırı.
 
 ## Değişen dosyalar
-`game/overlay.js`, `game/keys.js` (yeni), `game/draw.js`, `game/menus.js`, `style.css`, `tests/overlay.test.js`, `docs/UI.md`, `RAPOR.md`.
+`game/overlay.js`, `game/keys.js` (yeni), `game/draw.js`, `game/menus.js`, `style.css`, `tests/overlay.test.js`, `docs/UI.md`.
 
 ## Kararlar ve sınırlamalar
 - Bildirim ve tuş çerçevesi için ayrı görsel olmadığından isim plakası ve eşya yuvası kullanıldı.

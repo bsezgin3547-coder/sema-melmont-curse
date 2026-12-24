@@ -1,25 +1,18 @@
-# Rapor 017 — UI Aşama 1: assetler ve ana HUD
+# Görev 017 — Ghoul boyutu dalını güncel `main` ile eşitleme (PR #13)
 
-24 Aralık 2026. Görev: UI / HUD entegrasyonu (sohbetten verildi).
+24 Aralık 2026.
 
 ## Yapılanlar
-- Altı kaynak sayfa `reference/ui/` altına alındı, `tools/ui_assets.py` ile şeffaf parçalara kesildi (`assets/ui/`).
-- Yeni HUD: maskeli/maskesiz portre, uzayabilen can ve yeşil bar, canlı dolum ve iz, dört adrenalin göstergesi, üç hızlı yuva, ruh (ve varsa altın) göstergesi.
 
-## Değişen dosyalar
-`game/hud.js`, `game/bar.js` (yeni), `game/draw.js`, `assets/ui/`, `reference/ui/`, `tools/ui_assets.py`, `tests/hud.test.js`, `docs/UI.md`, `RAPOR.md`.
-
-## Kararlar
-- HUD için sonradan gönderilen süslemeli set kullanıldı (önerilen A seçeneği). Önceki ince bar seti dağıtıma alınmadı.
-- Yeşil bar manaya bağlı; adrenalin ve yağ boş gösteriliyor; yeni mekanik veya tuş eklenmedi.
-
-## Sınırlamalar
-- Can ve mana azami değerini artıran mekanik yok; uzama yalnız birim testle sınandı.
-- PR #8 birleştikten sonra güncel main alındı: hikâye hedefi satırı ve altın göstergesi `game/hud.js` içine taşındı.
-- Fiziksel gamepad, mobil cihaz, Safari ve Firefox sınanmadı.
+- PR #8 sonrası `main` dala alındı. Çakışma yalnız `RAPOR.md` son rapor bağlantısındaydı; iki çalışmanın durum maddeleri korundu.
+- [Görev 015](rapor_015.md) ghoul boyutları ve [Görev 016](rapor_016.md) hikâye güncellemesi geçerli.
+- Hikâye motorunda ve arayüz dosyalarında yeni değişiklik yapılmadı. PR'ın `validate.js` ve `draw.js` içindeki `size` değişiklikleri otomatik birleşti.
 
 ## Testler
-- `npm test`: main ile birleştirmeden sonra tamamı geçti.
-- `npm run build`, `npm run build:dev`: başarılı.
-- `tests/browser.py`, `tests/viewport.py` (DPR 1, 2): geçti.
-- Ekran görüntüsü kontrolü: 1280×720, 900×600, 390×844.
+
+`npm test` 65/65; `npm run build`, `build:dev`, `build:cloudflare` başarılı. Chromium: `browser.py`, `viewport.py`, `editor_browser.py`, `enemy_browser.py`, `story_browser.py` geçti (hikâye testinde dövüşlerin çoğu F2 araçlarıyla).
+
+## Açık konular
+
+- Büyük ghoul dengesi insan eliyle sınanmadı.
+- Birleştirmeyi GPT yapacak; sıradaki iş UI PR'ları.
