@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { advance, play, pose, visual } from "../engine/animation.js";
-import d from "../game/project.json" with { type: "json" };
+import d from "./data.js";
 import { manifest } from "../tools/manifest.js";
 test("event wrap", () => {
   let p = {},

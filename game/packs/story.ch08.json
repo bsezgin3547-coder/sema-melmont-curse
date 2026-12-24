@@ -1,0 +1,234 @@
+{
+ "schemaVersion": 1,
+ "id": "story.ch08",
+ "type": "pack",
+ "maps": {
+  "s08.inner": {
+   "name": "İç Kale",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [["skeleton", 650, 460], ["skeleton", 950, 460]],
+   "doors": [{"x": 1230, "y": 460, "target": "s08.corridor", "spawn": "start"}],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s08.inner",
+   "music": "music.ch08"
+  },
+  "s08.corridor": {
+   "name": "Saray Koridorları",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [["ghost", 650, 350], ["ghost", 900, 330], ["ghoul.red", 1000, 460]],
+   "doors": [
+    {"x": 60, "y": 460, "target": "s08.inner", "spawn": "back"},
+    {"x": 1230, "y": 460, "target": "s08.garden", "spawn": "start"}
+   ],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s08.corridor",
+   "music": "music.ch08"
+  },
+  "s08.garden": {
+   "name": "Solgun Bahçe",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [],
+   "doors": [{"x": 60, "y": 460, "target": "s08.corridor", "spawn": "back"}],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s08.garden",
+   "music": "music.ch08"
+  }
+ },
+ "nodes": {
+  "l663": {
+   "speaker": "Nalenia",
+   "speakerId": "nalenia",
+   "emotion": "normal",
+   "portrait": "portrait.nalenia.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Buraya kadar gelmeyi başarmışsın.",
+   "textJa": "",
+   "audio": "vo.l663",
+   "next": "l665"
+  },
+  "l665": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Daelish nerede?",
+   "textJa": "",
+   "audio": "vo.l665",
+   "next": "l667"
+  },
+  "l667": {
+   "speaker": "Nalenia",
+   "speakerId": "nalenia",
+   "emotion": "normal",
+   "portrait": "portrait.nalenia.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Önce beni geçmen gerekiyor.",
+   "textJa": "",
+   "audio": "vo.l667",
+   "next": "l669"
+  },
+  "l669": {
+   "speaker": "",
+   "speakerId": "note",
+   "textTr": "Kılıcını kaldırır.",
+   "textJa": "",
+   "audio": "",
+   "next": "l671"
+  },
+  "l671": {
+   "speaker": "Nalenia",
+   "speakerId": "nalenia",
+   "emotion": "normal",
+   "portrait": "portrait.nalenia.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Ben Nalenia, Daelish'in kılıcı. Ve ben hiçbir zaman yenilgi nedir bilmedim.",
+   "textJa": "",
+   "audio": "vo.l671",
+   "choices": [
+    {
+     "text": "O zaman bugün öğreneceksin.",
+     "tone": "normal",
+     "next": "l673.reply",
+     "textJa": "",
+     "audio": "vo.l671.c1"
+    },
+    {
+     "text": "Sikimde değil, çek kılıcını.",
+     "tone": "aggressive",
+     "next": "l674.reply",
+     "textJa": "",
+     "audio": "vo.l671.c2"
+    },
+    {
+     "text": "Bunu daha önce bir yerden duymuştum.",
+     "tone": "sarcastic",
+     "next": "l675.reply",
+     "textJa": "",
+     "audio": "vo.l671.c3"
+    }
+   ]
+  },
+  "l673.reply": {
+   "speaker": "Nalenia",
+   "speakerId": "nalenia",
+   "emotion": "normal",
+   "portrait": "portrait.nalenia.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Görelim bakalım.",
+   "textJa": "",
+   "audio": "vo.l673.reply"
+  },
+  "l674.reply": {
+   "speaker": "Nalenia",
+   "speakerId": "nalenia",
+   "emotion": "normal",
+   "portrait": "portrait.nalenia.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Sabırsızsın.",
+   "textJa": "",
+   "audio": "vo.l674.reply"
+  },
+  "l675.reply": {
+   "speaker": "Nalenia",
+   "speakerId": "nalenia",
+   "emotion": "normal",
+   "portrait": "portrait.nalenia.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "O hâlde neyle karşılaşacağını biliyorsun.",
+   "textJa": "",
+   "audio": "vo.l675.reply"
+  },
+  "l679": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Artık biliyorsun.",
+   "textJa": "",
+   "audio": "vo.l679",
+   "next": "l681"
+  },
+  "l681": {"speaker": "", "speakerId": "note", "textTr": "Son geçit açılır.", "textJa": "", "audio": ""}
+ },
+ "scenes": {
+  "s08.inner": {
+   "chapter": "08 — Yenilgiyi Bilmeyen",
+   "name": "İç kale",
+   "steps": [
+    {"do": "map", "id": "s08.inner"},
+    {"do": "music", "id": "music.ch08"},
+    {"do": "title", "text": "Yenilgiyi Bilmeyen", "sub": "Arc III", "seconds": 3.5},
+    {"do": "wait", "if": {"at": "s08.garden"}, "label": "Solgun Bahçe’ye ulaş"}
+   ],
+   "next": "s08.nalenia"
+  },
+  "s08.nalenia": {
+   "chapter": "08 — Yenilgiyi Bilmeyen",
+   "name": "Nalenia",
+   "steps": [
+    {"do": "music", "id": "music.boss.nalenia"},
+    {"do": "movie", "id": "cine.boss.nalenia"},
+    {"do": "say", "node": "l663"},
+    {"do": "title", "text": "NALENIA, BLADE OF DAELISH", "sub": "", "seconds": 2},
+    {"do": "spawn", "type": "boss.nalenia", "x": 820, "y": 460, "tag": "nalenia"},
+    {"do": "waitKill", "tag": "nalenia", "label": "Nalenia · savaş"},
+    {"do": "flag", "set": "boss.nalenia.down", "value": true},
+    {"do": "flag", "set": "hidden.soul.nalenia", "value": true},
+    {"do": "music", "id": null},
+    {"do": "say", "node": "l679"}
+   ],
+   "next": "s09.throne"
+  }
+ },
+ "movies": {
+  "cine.boss.nalenia": {
+   "frames": [
+    {
+     "id": "1",
+     "image": "cine.boss.nalenia.sema",
+     "note": "Sema içeri girer, yukarı bakar (alttan çekim)",
+     "seconds": 2.5,
+     "pan": 0,
+     "zoom": 0.12,
+     "textTr": "",
+     "audio": "sfx.cine.boss.nalenia.sema"
+    },
+    {
+     "id": "2",
+     "image": "cine.boss.nalenia.gaze",
+     "note": "Nalenia Sema’ya bakar (karşı açı)",
+     "seconds": 2.5,
+     "pan": 0,
+     "zoom": 0.12,
+     "textTr": "",
+     "audio": "sfx.cine.boss.nalenia.gaze"
+    }
+   ]
+  }
+ }
+}

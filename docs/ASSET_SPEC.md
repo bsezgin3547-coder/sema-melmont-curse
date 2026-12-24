@@ -84,3 +84,18 @@ Sema için yaklaşık 163 cm boyun dünya karşılığı mevcut 60 piksel yükse
 - Anahtarlı klip `rig`, `duration`, `tracks`, `events` taşır ve `frames` istemez. `tracks[kemik]` `[x, y, açı]` kanallarıdır. Kanal sabit sayı veya `[zaman, değer, ...]` listesidir. `null` parçayı gizler. Ara değer doğrusaldır. `clipGround` zeminin altını kırpar, `hide` klip boyunca gizlenen slotlardır, `rootMove` klip süresince taşınan mesafedir.
 - `brain` taşıyan düşman `anims`, `attacks`, `walkSpeed` alanlarıyla yönetilir. İsteğe bağlı alanlar `equipment`, `weapons`, `weaponSlot`, `guard`, `sever`, `burrow`, `split`, `shots`. Seçilmeyen ekipman slotu `off` listesindedir. Hasar saldırı klibinin `hit` olayında uygulanır.
 - Eski rig paketleri `node tools/convert-rig.js <ölçek> <kimlik>=<klasör>/<rig.json> ...` ile dönüştürülür. Üretilen `rig.*.json` elle düzenlenmez. Denge değerleri `enemy-types.json` içindedir.
+
+## Hikâye paketleri (Görev 008)
+
+Örnek ve güncel biçim `game/packs/story.*.json` dosyalarıdır. Yeni bölüm, görev, diyalog veya sinematik JS değişikliği istemez.
+
+- Paket bölümleri: `maps`, `nodes`, `quests`, `movies`, `scenes`, `speakers`, `values`, `types`. `story.start` ilk sahneyi seçer.
+- `scenes[kimlik]`: `chapter`, `name`, `steps`, isteğe bağlı `next`. Kayıt konumu `{scene, step}` çiftidir; yayımlanmış sahnede adım eklemek veya sırasını değiştirmek eski kaydın konumunu kaydırır.
+- Komutlar: `say`, `once`, `movie`, `pause`, `title`, `map`, `spawn`, `waitKill`, `interact`, `wait`, `quest`, `flag`, `give`, `take`, `purse`, `damage`, `heal`, `music`, `goto`, `ending`. Liste ve alanlar `engine/script.js` içindedir. `wait` dışındaki her komut `if` koşulu alabilir.
+- Koşul: bayrak adı, `not`, `all`, `any`, `gold`, `at`, `x`, `quest`. `"$ad"` biçimli sayı `values.ad` değerini okur.
+- `nodes`: `speakerId`, `speaker`, `textTr`, `textJa`, `audio`, `emotion`, `portrait`, `side`, `facing`, `next`, `else`, `if`, `do`, `choices`. Seçenek `text`, `next`, `requires`, `do`, `audio`, `textJa` alabilir.
+- `{name}`, `{nameId}`, `{nameJa}` seçilen ada (Sema/セマ, Sera/セラ) çevrilir.
+- `movies[kimlik].frames[]`: `id`, `image`, `seconds`, `pan`, `zoom`, `note`, `textTr`, `audio`.
+- Kayıt `saveVersion` 2: `name`, `story`, `choices`, `music` ve `player.gold` eklendi. Sürüm 1 kayıtlar bu alanlar varsayılanla doldurularak okunur.
+- Açılış artık başlık ekranıdır. Eski sandbox `?sandbox` adresiyle veya başlıktaki düğmeyle açılır.
+- Asset kimlikleri [asset ihtiyaç listesinde](HIKAYE_ASSET_LISTESI.md) tutulur.

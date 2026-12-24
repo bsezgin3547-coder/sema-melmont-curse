@@ -1,4 +1,5 @@
 import { duration, pose } from "./animation.js";
+import { commands } from "./script.js";
 export function validate(d) {
   function check(ok, label) {
     if (!ok) throw Error("Geçersiz alan · " + label);
@@ -217,31 +218,86 @@ export function validate(d) {
         "rig",
       );
   }
+  const scenes = d.scenes || {},
+    records = { ...d, scenes };
+  // Mirrors engine/condition.js, so a broken tree is refused at import, not during play.
+  function condition(c, where) {
+    if (c === undefined) return;
+    if (typeof c === "string") return check(c, where + ".if");
+    check(c && typeof c === "object" && !Array.isArray(c) && Object.keys(c).length === 1, where + ".if");
+    const [[key, x]] = Object.entries(c);
+    if (key === "not") {
+      check(x !== undefined, where + ".not");
+      condition(x, where);
+    } else if (key === "all" || key === "any") {
+      check(Array.isArray(x) && x.every((a) => a !== undefined), where + "." + key);
+      x.forEach((a) => condition(a, where));
+    } else
+      check(
+        { gold: () => num(x) || (typeof x === "string" && x[0] === "$" && has(d.values || {}, x.slice(1))),
+          at: () => has(d.maps, x), x: () => num(x), quest: () => has(d.quests, x) }[key]?.(),
+        where + "." + key,
+      );
+  }
+  for (let [id, m] of Object.entries(d.maps)) {
+    m.doors.forEach((a) => condition(a.requires, id + ".doors"));
+    (m.props || []).forEach((a) => condition(a.if, id + ".props"));
+  }
+  for (let [id, q] of Object.entries(d.quests))
+    q.stages.forEach((a) => condition(a.requires, id));
+  function command(c, where, instant) {
+    const spec = has(commands, c.do) && commands[c.do];
+    check(spec && (!instant || spec.instant), where + ".command " + c.do);
+    condition(c.if, where);
+    for (let [field, section] of Object.entries(spec.refs || {}))
+      check(
+        [c[field]].flat().every((id) => has(records[section], id)),
+        where + "." + c.do + "." + field,
+      );
+    for (let k of ["gold", "souls", "ratio", "amount", "below"])
+      if (typeof c[k] === "string") check(has(d.values || {}, c[k].slice(1)), where + "." + k);
+    if (c.do === "map") check(has(d.maps[c.id].spawns, c.spawn ?? "start"), where + ".spawn");
+  }
   for (let [id, n] of Object.entries(d.nodes)) {
-    check(
-      Array.isArray(n.choices) &&
-        n.choices.length &&
-        typeof n.textTr === "string",
-      id,
-    );
-    for (let a of n.choices)
+    check(typeof n.textTr === "string", id);
+    condition(n.if, id);
+    check(!n.next || has(d.nodes, n.next), id + ".next");
+    check(!n.else || has(d.nodes, n.else), id + ".else");
+    check(!n.speakerId || has(d.speakers || {}, n.speakerId), id + ".speaker");
+    check(!n.choices || (Array.isArray(n.choices) && n.choices.length), id + ".choices");
+    (n.do || []).forEach((c) => command(c, id, true));
+    for (let a of n.choices || []) {
+      condition(a.requires, id + ".choices");
       check(
         (!a.next || has(d.nodes, a.next)) &&
           (!a.accept || has(d.quests, a.accept)) &&
           (!a.movie || has(d.movies, a.movie)),
         id + ".choices",
       );
+      (a.do || []).forEach((c) => command(c, id, true));
+    }
   }
-  for (let a of Object.values(d.movies))
-    check(positive(a.seconds) && num(a.pan) && num(a.zoom), "movies");
+  for (let [id, scene] of Object.entries(scenes)) {
+    check(Array.isArray(scene.steps) && (!scene.next || has(scenes, scene.next)), id);
+    scene.steps.forEach((c, i) => command(c, id + "[" + i + "]"));
+  }
+  check(!d.story || has(scenes, d.story.start), "story.start");
+  for (let [id, a] of Object.entries(d.movies)) {
+    const list = a.frames ?? [a];
+    check(
+      list.length && list.every((f) => positive(f.seconds) && num(f.pan ?? 0) && num(f.zoom ?? 0)),
+      "movies " + id,
+    );
+  }
   for (let q of Object.values(d.quests)) {
-    check(q.stages.length && num(q.reward), "quest");
+    check(q.stages.length && (num(q.reward) || q.gold !== undefined), "quest");
     for (let a of q.stages)
       check(
         positive(a.amount) &&
-          ({ kill: d.types, discover: d.maps, talk: d.nodes }[a.kind]?.[
-            a.target
-          ] ||
+          (a.kind === "flag" ||
+            { kill: d.types, discover: d.maps, talk: d.nodes }[a.kind]?.[
+              a.target
+            ] ||
             (["enter", "exit"].includes(a.kind) &&
               Object.values(d.maps).some((m) =>
                 m.triggers.some((t) => t.id === a.target),

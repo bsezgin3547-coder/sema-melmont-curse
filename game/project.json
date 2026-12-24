@@ -35,6 +35,31 @@
     "areaDelay": 0.65
   },
   "maps": {
+    "arena": {
+      "name": "Düşman test alanı",
+      "width": 8100,
+      "solid": [[0,460,8100,90]],
+      "slopes": [],
+      "oneWay": [],
+      "spawns": {"start":[140,450]},
+      "entities": [
+        ["ghoul.standard",900,460],
+        ["ghoul.acid",1500,460],
+        ["ghoul.red",2100,460],
+        ["ghoul.grave",2700,460],
+        ["skeleton.test.kisa_kilic",3300,460],
+        ["skeleton.test.uzun_kilic",3900,460],
+        ["skeleton.test.gurz",4500,460],
+        ["skeleton.test.mizrak",5100,460],
+        ["skeleton.test.balta",5700,460],
+        ["skeleton.test.sopa",6300,460],
+        ["skeleton.test.cekic",6900,460],
+        ["skeleton.crossbow",7500,460]
+      ],
+      "doors": [{"x":60,"y":460,"target":"village","spawn":"start"}],
+      "grapples": [],
+      "triggers": []
+    },
     "village": {
       "name": "Kül Köyü",
       "width": 1700,
@@ -58,7 +83,8 @@
       ],
       "doors": [
         { "x": 1610, "y": 460, "target": "cart", "spawn": "start" },
-        { "x": 50, "y": 460, "target": "inn", "spawn": "start" }
+        { "x": 50, "y": 460, "target": "inn", "spawn": "start" },
+        { "x": 450, "y": 460, "target": "arena", "spawn": "start" }
       ],
       "grapples": [
         [425, 245],
@@ -89,7 +115,7 @@
       "spawns": { "start": [140, 450], "back": [1040, 450] },
       "entities": [
         ["wolf", 380, 460],
-        ["ghoul", 750, 460],
+        ["ghoul.standard", 750, 460],
         ["ghost", 1000, 350]
       ],
       "doors": [
@@ -455,7 +481,7 @@
   },
   "items": {
     "blade": {
-      "name": "Veilcleaver",
+      "name": "Muramasa",
       "slot": "sword",
       "stat": "bonus",
       "value": 8

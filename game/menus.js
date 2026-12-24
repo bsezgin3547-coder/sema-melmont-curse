@@ -1,5 +1,6 @@
 import { el, field, select } from "../engine/ui.js";
 import { spin, cost, learn, useItem } from "../engine/rpg.js";
+import { heroNames } from "../engine/condition.js";
 import { dialogue } from "./dialogue.js";
 import { save, decode } from "../engine/save.js";
 import { actions } from "../engine/input.js";
@@ -24,21 +25,63 @@ export function menus(app) {
   }
   input.changed = guide;
   app.close = () => {
+    app.locked = false;
     dialog.close();
     input.clear();
     guide();
   };
   dialog.oncancel = (e) => {
     e.preventDefault();
-    app.close();
+    if (!app.locked) app.close();
   };
   const screen = (title) => {
     const box = app.open(title);
     box.classList.add("ui-menu");
     return box;
   };
+  // The title screen cannot be dismissed, only answered.
+  app.title = () => {
+    let box = screen("Sema Melmont's Curse");
+    box.firstChild.remove();
+    app.locked = true;
+    const status = () => el(box, "p", "Kayıt yok veya bozuk.");
+    button(box, "Yeni oyun", () => {
+      let pick = screen("Adını seç");
+      pick.firstChild.remove();
+      for (let name of heroNames)
+        button(pick, name, () => {
+          app.close();
+          app.newGame(name);
+        });
+      button(pick, "Geri", app.title);
+    });
+    if (localStorage.getItem("ghost"))
+      button(box, "Devam et", () => {
+        if (!restore("ghost") && !restore("ghost.backup")) status();
+      });
+    button(box, "Sandbox", () => {
+      app.reset(app.data);
+      app.close();
+    });
+  };
+  function restore(key) {
+    try {
+      let { s, settings: b } = decode(app.data, localStorage.getItem(key));
+      app.s = s;
+      app.debug = false;
+      app.track = null;
+      mixer.stop();
+      mixer.levels = b.levels;
+      Object.assign(input, { bindings: b.bindings, profile: b.profile, zone: b.zone });
+      app.close();
+      return true;
+    } catch {
+      return false;
+    }
+  }
   app.open = (title) => {
-    dialog.classList.remove("ui-menu");
+    app.locked = false;
+    dialog.classList.remove("ui-menu", "ui-growth");
     input.clear();
     dialog.replaceChildren();
     button(dialog, "Kapat ×", app.close);
@@ -154,24 +197,7 @@ export function menus(app) {
       ["Yedekten yükle", "ghost.backup"],
     ]) {
       const load = button(box, name, () => {
-        try {
-          let { s, settings: b } = decode(
-            app.s.data,
-            localStorage.getItem(key),
-          );
-          app.s = s;
-          app.debug = false;
-          mixer.stop();
-          mixer.levels = b.levels;
-          Object.assign(input, {
-            bindings: b.bindings,
-            profile: b.profile,
-            zone: b.zone,
-          });
-          app.close();
-        } catch {
-          status.textContent = "Kayıt yok veya bozuk. Oyun korundu.";
-        }
+        if (!restore(key)) status.textContent = "Kayıt yok veya bozuk. Oyun korundu.";
       });
       load.classList.add("ui-load");
     }
@@ -216,14 +242,14 @@ export function menus(app) {
     let dir = tap(12) || tap(14) ? -1 : tap(13) || tap(15) ? 1 : 0;
     if (dir) buttons[(i + dir + buttons.length) % buttons.length]?.focus();
     if (tap(0)) buttons[Math.max(0, i)]?.click();
-    if (dialog.open && (tap(1) || tap(9))) app.close();
+    if (dialog.open && !app.locked && (tap(1) || tap(9))) app.close();
   };
   app.dialogue = dialogue(app);
   for (let [id, f] of [
     ["pause", app.pause],
   ])
     document.getElementById(id).onclick = () => {
-      if (!app.s.node && !app.s.movie) f();
+      if (!app.s.node && !app.s.movie && !app.s.title && !app.s.ending) f();
     };
   guide();
 }

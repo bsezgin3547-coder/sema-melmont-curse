@@ -6,6 +6,8 @@ import { entity, play, advance, duration } from "../engine/animation.js";
 import { fire } from "../engine/combat.js";
 import { enter } from "../engine/world.js";
 import { validate } from "../engine/validate.js";
+import { fill } from "../engine/condition.js";
+import { storyEditor } from "./story.js";
 // Keyed tracks are generated data: hidden from the text editor and restored on validation.
 const editable = (section, value) =>
   section === "clips"
@@ -140,6 +142,7 @@ export function install(app) {
     });
     enemySection(box, app, panel);
     el(box, "h3", "Proje verisi");
+    btn("Hikâye editörü", () => storyEditor(app));
     btn("İçerik editörü", edit);
     btn("Oturum ayarlarını taslağa al", () => {
       draft ??= structuredClone(s.data);
@@ -232,9 +235,9 @@ export function install(app) {
       Object.values(app.s.data.nodes)
         .filter((n) => n.textJa)
         .map((n) => ({
-          voiceId: n.speaker,
-          textJa: n.textJa,
-          textTr: n.textTr,
+          voiceId: fill(app.s, n.speaker),
+          textJa: fill(app.s, n.textJa),
+          textTr: fill(app.s, n.textTr),
           generate: true,
           model: "mock",
           settings: {},
@@ -269,6 +272,7 @@ export function install(app) {
   window.addEventListener("keydown", (e) => {
     if (e.code === "F2" && !e.repeat) {
       e.preventDefault();
+      if (app.locked) return; // the title screen only closes through its own buttons
       if (app.dialog.open) app.close();
       else panel();
     }

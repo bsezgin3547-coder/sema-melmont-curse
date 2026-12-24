@@ -23,8 +23,9 @@ def check(browser, url, dev, static=False):
           value() { throw new DOMException('Denied', 'SecurityError') }
         })""")
     p.goto(url)
-    for entry in p.request.get(url + "/manifest.json").json():
-        response = p.request.get(url + "/" + entry["path"])
+    base = url.split("?")[0].rstrip("/")
+    for entry in p.request.get(base + "/manifest.json").json():
+        response = p.request.get(base + "/" + entry["path"])
         assert response.ok and response.body(), entry["path"]
     p.wait_for_selector("#pause")
     key=p.keyboard.press
@@ -120,7 +121,9 @@ def check(browser, url, dev, static=False):
         p.reload()
         p.get_by_text("Proje yüklenemedi",exact=False).wait_for()
         p.unroute("**/game/project.json")
-        p.route("**/manifest.json", lambda route: route.fulfill(json=[]))
+        # No media at all. Content packs stay: project maps use their enemy types.
+        p.route("**/manifest.json", lambda route: route.fulfill(
+            json=[a for a in route.fetch().json() if a["path"].startswith("game/packs/")]))
         p.reload()
         p.wait_for_selector("#pause")
         key("F2")
@@ -135,12 +138,12 @@ def check(browser, url, dev, static=False):
 
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which("chromium"))
-    check(browser,"http://127.0.0.1:4173",True)
+    check(browser,"http://127.0.0.1:4173/?sandbox",True)
     for directory, dev in [("dist", False), ("dist-dev", True)]:
         handler = partial(Quiet, directory=directory)
         with ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             Thread(target=server.serve_forever,daemon=True).start()
             try:
-                check(browser,"http://127.0.0.1:"+str(server.server_port),dev,static=True)
+                check(browser,"http://127.0.0.1:"+str(server.server_port)+"/?sandbox",dev,static=True)
             finally:
                 server.shutdown()
