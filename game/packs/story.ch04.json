@@ -1,0 +1,682 @@
+{
+ "schemaVersion": 1,
+ "id": "story.ch04",
+ "type": "pack",
+ "maps": {
+  "s04.cart": {
+   "name": "At arabası",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [],
+   "doors": [],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s04.cart",
+   "ride": true,
+   "props": []
+  },
+  "s04.town": {
+   "name": "Katedral kasabası",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [["npc.priest", 620, 460]],
+   "doors": [
+    {"x": 60, "y": 460, "target": "s04.inn", "spawn": "start"},
+    {"x": 1230, "y": 460, "target": "s04.graves", "spawn": "start", "requires": "open.ch04"}
+   ],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s04.town",
+   "music": "music.ch04"
+  },
+  "s04.inn": {
+   "name": "Han",
+   "width": 1100,
+   "solid": [[0, 460, 1100, 90]],
+   "slopes": [],
+   "oneWay": [],
+   "spawns": {"start": [140, 450], "back": [930, 450]},
+   "entities": [["npc.inn.cathedral", 420, 460], ["npc.waiter.cathedral", 760, 460]],
+   "doors": [{"x": 60, "y": 460, "target": "s04.town", "spawn": "start"}],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s04.inn"
+  },
+  "s04.graves": {
+   "name": "Katedral mezarlığı",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [["skeleton", 650, 460], ["ghost", 950, 350]],
+   "doors": [
+    {"x": 60, "y": 460, "target": "s04.town", "spawn": "back"},
+    {"x": 1230, "y": 460, "target": "s04.crypt", "spawn": "start"}
+   ],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s04.graves",
+   "music": "music.ch04"
+  },
+  "s04.crypt": {
+   "name": "Yeraltı mezarları",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [["skeleton", 700, 460], ["ghost", 600, 340], ["ghost", 1000, 350]],
+   "doors": [
+    {"x": 60, "y": 460, "target": "s04.graves", "spawn": "back"},
+    {"x": 1230, "y": 460, "target": "s04.nave", "spawn": "start"}
+   ],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s04.crypt",
+   "music": "music.ch04"
+  },
+  "s04.nave": {
+   "name": "Ana ibadet salonu",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [],
+   "doors": [
+    {"x": 60, "y": 460, "target": "s04.crypt", "spawn": "back"},
+    {"x": 1230, "y": 460, "target": "s04.town", "spawn": "back", "requires": "boss.lacrimosa.down"}
+   ],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s04.nave",
+   "music": "music.ch04"
+  }
+ },
+ "types": {
+  "npc.priest": {"role": "npc", "name": "Rahip", "color": "#c9c2a8", "hp": 1, "speed": 0, "dialogue": "l431"}
+ },
+ "nodes": {
+  "l389": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Onee-san, ne zamana kadar hayalet avlayacaksın?",
+   "textJa": "",
+   "audio": "vo.l389",
+   "next": "l391"
+  },
+  "l391": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Bilmiyorum.",
+   "textJa": "",
+   "audio": "vo.l391",
+   "next": "l393"
+  },
+  "l393": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Yaşlanınca da mı?",
+   "textJa": "",
+   "audio": "vo.l393",
+   "next": "l395"
+  },
+  "l395": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Yaş konusunu kapatmıştık.",
+   "textJa": "",
+   "audio": "vo.l395",
+   "next": "l397"
+  },
+  "l397": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Ama bir gün emekli olacaksın, değil mi?",
+   "textJa": "",
+   "audio": "vo.l397",
+   "next": "l399"
+  },
+  "l399": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Belki.",
+   "textJa": "",
+   "audio": "vo.l399",
+   "next": "l401"
+  },
+  "l401": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Sonra ne yapacaksın?",
+   "textJa": "",
+   "audio": "vo.l401",
+   "choices": [
+    {"text": "Küçük bir ev alırım.", "tone": "normal", "next": "l407", "textJa": "", "audio": "vo.l401.c1"},
+    {
+     "text": "Her şeyden uzakta, kafamı dinlerim.",
+     "tone": "aggressive",
+     "next": "l407",
+     "textJa": "",
+     "audio": "vo.l401.c2"
+    },
+    {
+     "text": "Yirmi yedi yaşında emekli olmak için biraz erken.",
+     "tone": "sarcastic",
+     "next": "l407",
+     "textJa": "",
+     "audio": "vo.l401.c3"
+    }
+   ]
+  },
+  "l407": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Ben de seninle kalabilir miyim?",
+   "textJa": "",
+   "audio": "vo.l407",
+   "next": "l409"
+  },
+  "l409": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "O zamana kadar büyümüş olursun.",
+   "textJa": "",
+   "audio": "vo.l409",
+   "next": "l411"
+  },
+  "l411": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Olsun.",
+   "textJa": "",
+   "audio": "vo.l411",
+   "next": "l413"
+  },
+  "l413": {"speaker": "", "speakerId": "note", "textTr": "{name} susar.", "textJa": "", "audio": ""},
+  "l773": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Şu büyük bina ne?",
+   "textJa": "",
+   "audio": "vo.l773",
+   "next": "l775"
+  },
+  "l775": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Katedral.",
+   "textJa": "",
+   "audio": "vo.l775",
+   "next": "l777"
+  },
+  "l777": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "İçinde rahipler mi yaşıyor?",
+   "textJa": "",
+   "audio": "vo.l777",
+   "next": "l779"
+  },
+  "l779": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Genellikle.",
+   "textJa": "",
+   "audio": "vo.l779",
+   "next": "l781"
+  },
+  "l781": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Hayaletler de olabilir mi?",
+   "textJa": "",
+   "audio": "vo.l781",
+   "next": "l783"
+  },
+  "l783": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Umarım.",
+   "textJa": "",
+   "audio": "vo.l783"
+  },
+  "l415": {
+   "speaker": "Rahip",
+   "speakerId": "priest",
+   "emotion": "normal",
+   "portrait": "portrait.priest.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Her gece ağlıyor.",
+   "textJa": "",
+   "audio": "vo.l415",
+   "next": "l417"
+  },
+  "l417": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Kim?",
+   "textJa": "",
+   "audio": "vo.l417",
+   "next": "l419"
+  },
+  "l419": {
+   "speaker": "Rahip",
+   "speakerId": "priest",
+   "emotion": "normal",
+   "portrait": "portrait.priest.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Katedraldeki kadın. İçeri girenlerin hiçbiri geri dönmedi.",
+   "textJa": "",
+   "audio": "vo.l419",
+   "next": "l421"
+  },
+  "l421": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Neden ağlıyormuş?",
+   "textJa": "",
+   "audio": "vo.l421",
+   "next": "l423"
+  },
+  "l423": {
+   "speaker": "Rahip",
+   "speakerId": "priest",
+   "emotion": "normal",
+   "portrait": "portrait.priest.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Bilmiyoruz, evlat.",
+   "textJa": "",
+   "audio": "vo.l423",
+   "next": "l425"
+  },
+  "l425": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "İçeride başka hayaletler var mı?",
+   "textJa": "",
+   "audio": "vo.l425",
+   "next": "l427"
+  },
+  "l427": {
+   "speaker": "Rahip",
+   "speakerId": "priest",
+   "emotion": "normal",
+   "portrait": "portrait.priest.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Çok sayıda.",
+   "textJa": "",
+   "audio": "vo.l427",
+   "next": "l429"
+  },
+  "l429": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Ödülü konuşalım.",
+   "textJa": "",
+   "audio": "vo.l429",
+   "next": "l431"
+  },
+  "l431": {"speaker": "", "speakerId": "note", "textTr": "Kilise altın teklif eder.", "textJa": "", "audio": ""},
+  "l435": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "...",
+   "textJa": "",
+   "audio": "vo.l435",
+   "next": "l437"
+  },
+  "l437": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Neyin yasını tutuyorsun acaba?",
+   "textJa": "",
+   "audio": "vo.l437",
+   "next": "l439"
+  },
+  "l439": {
+   "speaker": "",
+   "speakerId": "note",
+   "textTr": "Lacrimosa konuşmaz, kalkar, kolları açılır.",
+   "textJa": "",
+   "audio": ""
+  },
+  "s04.claim": {"speaker": "", "speakerId": "note", "textTr": "Rahip ödülü verir.", "textJa": "", "audio": ""},
+  "l441": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Onee-san, çok yoruldun mu?",
+   "textJa": "",
+   "audio": "vo.l441",
+   "next": "l443"
+  },
+  "l443": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Biraz.",
+   "textJa": "",
+   "audio": "vo.l443",
+   "next": "l445"
+  },
+  "l445": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Yarın nereye gidiyoruz?",
+   "textJa": "",
+   "audio": "vo.l445",
+   "next": "l447"
+  },
+  "l447": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Henüz bilmiyorum.",
+   "textJa": "",
+   "audio": "vo.l447",
+   "next": "l449"
+  },
+  "l449": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Ben bir yer biliyorum.",
+   "textJa": "",
+   "audio": "vo.l449",
+   "next": "l451"
+  },
+  "l451": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Neresi?",
+   "textJa": "",
+   "audio": "vo.l451",
+   "next": "l453"
+  },
+  "l453": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Buradan çok uzakta olmayan eski bir kale varmış. Köydekiler orada çok güçlü bir iblisin yaşadığını söylüyor.",
+   "textJa": "",
+   "audio": "vo.l453",
+   "next": "l455"
+  },
+  "l455": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Köydekiler mi söyledi?",
+   "textJa": "",
+   "audio": "vo.l455",
+   "next": "l457"
+  },
+  "l457": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Evet.",
+   "textJa": "",
+   "audio": "vo.l457",
+   "next": "l459"
+  },
+  "l459": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Sabah bakarız.",
+   "textJa": "",
+   "audio": "vo.l459",
+   "next": "l461"
+  },
+  "l461": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "İyi geceler, onee-san.",
+   "textJa": "",
+   "audio": "vo.l461",
+   "next": "l463"
+  },
+  "l463": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "İyi geceler, Arnin.",
+   "textJa": "",
+   "audio": "vo.l463"
+  }
+ },
+ "quests": {
+  "q.ch04": {
+   "name": "Son Ağıt",
+   "reward": 0,
+   "gold": "$elegyGold",
+   "stages": [
+    {"kind": "flag", "target": "boss.lacrimosa.down", "amount": 1, "label": "Katedraldeki ağlamayı sustur"},
+    {"kind": "talk", "target": "s04.claim", "amount": 1, "label": "Rahibe dön"}
+   ]
+  }
+ },
+ "scenes": {
+  "s04.road": {
+   "chapter": "04 — Son Ağıt",
+   "name": "Yolculuk",
+   "steps": [
+    {"do": "map", "id": "s04.cart"},
+    {"do": "music", "id": "music.ch04"},
+    {"do": "title", "text": "Son Ağıt", "sub": "Bölüm 4", "seconds": 3.5},
+    {"do": "say", "node": "l389"},
+    {"do": "say", "node": "l773"}
+   ],
+   "next": "s04.town"
+  },
+  "s04.town": {
+   "chapter": "04 — Son Ağıt",
+   "name": "Rahip",
+   "steps": [
+    {"do": "map", "id": "s04.town"},
+    {"do": "interact", "actor": "npc.priest", "label": "Rahiple konuş"},
+    {"do": "say", "node": "l415"},
+    {"do": "quest", "id": "q.ch04"},
+    {"do": "flag", "set": "open.ch04", "value": true}
+   ],
+   "next": "s04.nave"
+  },
+  "s04.nave": {
+   "chapter": "04 — Son Ağıt",
+   "name": "Lacrimosa",
+   "steps": [
+    {"do": "wait", "if": {"at": "s04.nave"}, "label": "Ağlayan kadını bul"},
+    {"do": "music", "id": "music.boss.lacrimosa"},
+    {"do": "movie", "id": "cine.boss.lacrimosa"},
+    {"do": "say", "node": "l435"},
+    {"do": "spawn", "type": "boss.lacrimosa", "x": 820, "y": 460, "tag": "lacrimosa"},
+    {"do": "waitKill", "tag": "lacrimosa", "label": "Lacrimosa · savaş"},
+    {"do": "flag", "set": "boss.lacrimosa.down", "value": true},
+    {"do": "flag", "set": "hidden.soul.lacrimosa", "value": true},
+    {"do": "music", "id": null}
+   ],
+   "next": "s04.night"
+  },
+  "s04.night": {
+   "chapter": "04 — Son Ağıt",
+   "name": "Son gece",
+   "steps": [
+    {"do": "interact", "actor": "npc.priest", "label": "Rahibe dön"},
+    {"do": "say", "node": "s04.claim"},
+    {"do": "flag", "set": "inn.slept", "value": false},
+    {"do": "wait", "if": {"at": "s04.inn"}, "label": "Hana git"},
+    {"do": "say", "node": "l441"},
+    {"do": "title", "text": "", "sub": "", "seconds": 2, "black": true},
+    {"do": "wait", "if": "inn.slept", "label": "Handa bir gece kal"},
+    {"do": "once", "pool": ["l888", "l896", "l904"]}
+   ],
+   "next": "s05.road"
+  }
+ },
+ "movies": {
+  "cine.boss.lacrimosa": {
+   "frames": [
+    {
+     "id": "1",
+     "image": "cine.boss.lacrimosa.sema",
+     "note": "Sema içeri girer, yukarı bakar (alttan çekim)",
+     "seconds": 2.5,
+     "pan": 0,
+     "zoom": 0.12,
+     "textTr": "",
+     "audio": "sfx.cine.boss.lacrimosa.sema"
+    },
+    {
+     "id": "2",
+     "image": "cine.boss.lacrimosa.gaze",
+     "note": "Lacrimosa Sema’ya bakar (karşı açı)",
+     "seconds": 2.5,
+     "pan": 0,
+     "zoom": 0.12,
+     "textTr": "",
+     "audio": "sfx.cine.boss.lacrimosa.gaze"
+    }
+   ]
+  }
+ }
+}

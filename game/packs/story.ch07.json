@@ -1,0 +1,161 @@
+{
+ "schemaVersion": 1,
+ "id": "story.ch07",
+ "type": "pack",
+ "maps": {
+  "s07.forest": {
+   "name": "Ölü Orman",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [["elite.spriggan", 700, 460], ["ghost", 950, 350]],
+   "doors": [{"x": 1230, "y": 460, "target": "s07.cemetery", "spawn": "start"}],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s07.forest",
+   "music": "music.ch07"
+  },
+  "s07.cemetery": {
+   "name": "Eski Mezarlık",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [["skeleton", 650, 460], ["skeleton.crossbow", 950, 460]],
+   "doors": [
+    {"x": 60, "y": 460, "target": "s07.forest", "spawn": "back"},
+    {"x": 1230, "y": 460, "target": "s07.pass", "spawn": "start"}
+   ],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s07.cemetery",
+   "music": "music.ch07"
+  },
+  "s07.pass": {
+   "name": "Kale Geçidi",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [],
+   "doors": [{"x": 60, "y": 460, "target": "s07.cemetery", "spawn": "back"}],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s07.pass",
+   "music": "music.ch07"
+  }
+ },
+ "nodes": {
+  "l643": {
+   "speaker": "",
+   "speakerId": "note",
+   "textTr": "{name} dünyada ruh olarak uyanır. Araba ve Arnin yok.",
+   "textJa": "",
+   "audio": ""
+  },
+  "l647": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Güzel köpek...",
+   "textJa": "",
+   "audio": "vo.l647",
+   "next": "l649"
+  },
+  "l649": {
+   "speaker": "",
+   "speakerId": "note",
+   "textTr": "Kurt kılıcı kaldırır.",
+   "textJa": "",
+   "audio": "",
+   "choices": [
+    {"text": "Yolumdan çekil.", "tone": "normal", "next": "l655", "textJa": "", "audio": "vo.l649.c1"},
+    {"text": "Bırak o kılıcı, lan.", "tone": "aggressive", "next": "l655", "textJa": "", "audio": "vo.l649.c2"},
+    {"text": "Otur. Pati ver.", "tone": "sarcastic", "next": "l655", "textJa": "", "audio": "vo.l649.c3"}
+   ]
+  },
+  "l655": {"speaker": "", "speakerId": "note", "textTr": "Kurt hırlar.", "textJa": "", "audio": "", "next": "l657"},
+  "l657": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Denemeye değerdi.",
+   "textJa": "",
+   "audio": "vo.l657"
+  },
+  "l659": {
+   "speaker": "",
+   "speakerId": "note",
+   "textTr": "Ruhu dağılır. {name} iç kaleye ilerler.",
+   "textJa": "",
+   "audio": ""
+  }
+ },
+ "scenes": {
+  "s07.forest": {
+   "chapter": "07 — Sadakat",
+   "name": "Yalnız yol",
+   "steps": [
+    {"do": "map", "id": "s07.forest"},
+    {"do": "music", "id": "music.ch07"},
+    {"do": "title", "text": "Sadakat", "sub": "Arc III", "seconds": 3.5},
+    {"do": "say", "node": "l643"},
+    {"do": "wait", "if": {"at": "s07.pass"}, "label": "Kale geçidine ulaş"}
+   ],
+   "next": "s07.woof"
+  },
+  "s07.woof": {
+   "chapter": "07 — Sadakat",
+   "name": "Sir Woof",
+   "steps": [
+    {"do": "music", "id": "music.boss.sir_woof"},
+    {"do": "movie", "id": "cine.boss.sir_woof"},
+    {"do": "say", "node": "l647"},
+    {"do": "title", "text": "SIR WOOF, THE LOYAL", "sub": "", "seconds": 2},
+    {"do": "spawn", "type": "boss.sir_woof", "x": 820, "y": 460, "tag": "sir_woof"},
+    {"do": "waitKill", "tag": "sir_woof", "label": "Sir Woof · savaş"},
+    {"do": "flag", "set": "boss.sir_woof.down", "value": true},
+    {"do": "flag", "set": "hidden.soul.sir_woof", "value": true},
+    {"do": "music", "id": null},
+    {"do": "say", "node": "l659"}
+   ],
+   "next": "s08.inner"
+  }
+ },
+ "movies": {
+  "cine.boss.sir_woof": {
+   "frames": [
+    {
+     "id": "1",
+     "image": "cine.boss.sir_woof.sema",
+     "note": "Sema içeri girer, yukarı bakar (alttan çekim)",
+     "seconds": 2.5,
+     "pan": 0,
+     "zoom": 0.12,
+     "textTr": "",
+     "audio": "sfx.cine.boss.sir_woof.sema"
+    },
+    {
+     "id": "2",
+     "image": "cine.boss.sir_woof.gaze",
+     "note": "Sir Woof Sema’ya bakar (karşı açı)",
+     "seconds": 2.5,
+     "pan": 0,
+     "zoom": 0.12,
+     "textTr": "",
+     "audio": "sfx.cine.boss.sir_woof.gaze"
+    }
+   ]
+  }
+ }
+}

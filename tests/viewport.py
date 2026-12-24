@@ -22,7 +22,7 @@ with sync_playwright() as pw:
             return fill.apply(this,args);
           };
         }""")
-        page.goto("http://127.0.0.1:4173")
+        page.goto("http://127.0.0.1:4173/?sandbox")
         for width,height in [(1920,1080),(390,844),(1600,700)]:
             page.set_viewport_size(dict(width=width,height=height))
             page.wait_for_function("""() => {

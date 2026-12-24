@@ -8,7 +8,7 @@ Usage: python3 tests/enemy_browser.py [shots-dir]
 import sys
 from playwright.sync_api import sync_playwright
 
-URL = "http://127.0.0.1:4173"
+URL = "http://127.0.0.1:4173/?sandbox"
 SHOTS = sys.argv[1] if len(sys.argv) > 1 else None
 
 PROBE = """() => {

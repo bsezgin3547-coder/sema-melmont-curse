@@ -1,0 +1,686 @@
+{
+ "schemaVersion": 1,
+ "id": "story.ch03",
+ "type": "pack",
+ "maps": {
+  "s03.cart": {
+   "name": "At arabası",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [],
+   "doors": [],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s03.cart",
+   "ride": true,
+   "props": []
+  },
+  "s03.city": {
+   "name": "Başkent",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [],
+   "doors": [
+    {"x": 60, "y": 460, "target": "s03.inn", "spawn": "start"},
+    {"x": 660, "y": 460, "target": "s03.palace", "spawn": "start"},
+    {"x": 1230, "y": 460, "target": "s03.field", "spawn": "start", "requires": "open.ch03"}
+   ],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s03.city",
+   "music": "music.ch03"
+  },
+  "s03.inn": {
+   "name": "Han",
+   "width": 1100,
+   "solid": [[0, 460, 1100, 90]],
+   "slopes": [],
+   "oneWay": [],
+   "spawns": {"start": [140, 450], "back": [930, 450]},
+   "entities": [["npc.inn.capital", 420, 460], ["npc.waiter.capital", 760, 460]],
+   "doors": [{"x": 60, "y": 460, "target": "s03.city", "spawn": "start"}],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s03.inn"
+  },
+  "s03.palace": {
+   "name": "Saray",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [["npc.queen", 760, 460]],
+   "doors": [{"x": 60, "y": 460, "target": "s03.city", "spawn": "start"}],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s03.palace",
+   "music": "music.ch03"
+  },
+  "s03.field": {
+   "name": "Eski savaş alanı",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [["skeleton", 640, 460], ["skeleton", 950, 460]],
+   "doors": [
+    {"x": 60, "y": 460, "target": "s03.city", "spawn": "back"},
+    {"x": 1230, "y": 460, "target": "s03.walls", "spawn": "start"}
+   ],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s03.field",
+   "music": "music.ch03"
+  },
+  "s03.walls": {
+   "name": "Yıkılmış surlar",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [["skeleton.crossbow", 800, 460], ["ghost", 1000, 350]],
+   "doors": [
+    {"x": 60, "y": 460, "target": "s03.field", "spawn": "back"},
+    {"x": 1230, "y": 460, "target": "s03.arena", "spawn": "start"}
+   ],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s03.walls",
+   "music": "music.ch03"
+  },
+  "s03.arena": {
+   "name": "Generalin meydanı",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [],
+   "doors": [
+    {"x": 60, "y": 460, "target": "s03.walls", "spawn": "back"},
+    {"x": 1230, "y": 460, "target": "s03.palace", "spawn": "start", "requires": "boss.radanan.down"}
+   ],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s03.arena",
+   "music": "music.ch03"
+  },
+  "s03.chamber": {
+   "name": "Saray odası",
+   "width": 900,
+   "solid": [[0, 460, 900, 90]],
+   "slopes": [],
+   "oneWay": [],
+   "spawns": {"start": [140, 450], "back": [730, 450]},
+   "entities": [],
+   "doors": [],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s03.chamber",
+   "music": "music.ch03"
+  }
+ },
+ "types": {
+  "npc.queen": {"role": "npc", "name": "Kraliçe", "color": "#e6c85a", "hp": 1, "speed": 0, "dialogue": "l358"}
+ },
+ "nodes": {
+  "l321": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "{name} onee-san, KOTOR ne demek?",
+   "textJa": "",
+   "audio": "vo.l321.{nameId}",
+   "choices": [
+    {"text": "Bilmiyorum.", "tone": "normal", "next": "l323.reply", "textJa": "", "audio": "vo.l321.c1"},
+    {
+     "text": "Bu çağın sorusu değil.",
+     "tone": "aggressive",
+     "next": "l324.reply",
+     "textJa": "",
+     "audio": "vo.l321.c2"
+    },
+    {
+     "text": "İki dakika sus, Arnin.",
+     "tone": "sarcastic",
+     "next": "l325.reply",
+     "textJa": "",
+     "audio": "vo.l321.c3"
+    },
+    {
+     "text": "Pantolon markası. Yanlış yazmışlar, doğrusu Koton.",
+     "next": "l326.reply",
+     "textJa": "",
+     "audio": "vo.l321.c4"
+    }
+   ]
+  },
+  "l323.reply": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Hımm...",
+   "textJa": "",
+   "audio": "vo.l323.reply",
+   "next": "l328"
+  },
+  "l324.reply": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Hangi çağın sorusu peki?",
+   "textJa": "",
+   "audio": "vo.l324.reply",
+   "next": "l328"
+  },
+  "l325.reply": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Peki, onee-san...",
+   "textJa": "",
+   "audio": "vo.l325.reply",
+   "next": "l328"
+  },
+  "l326.reply": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Haa, anladım!",
+   "textJa": "",
+   "audio": "vo.l326.reply",
+   "next": "l328"
+  },
+  "l328": {
+   "speaker": "",
+   "speakerId": "note",
+   "textTr": "Surlu şehir görünür.",
+   "textJa": "",
+   "audio": "",
+   "next": "l330"
+  },
+  "l330": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Vay be! Burada daha önce bulundun mu?",
+   "textJa": "",
+   "audio": "vo.l330",
+   "next": "l332"
+  },
+  "l332": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Hayır.",
+   "textJa": "",
+   "audio": "vo.l332",
+   "next": "l334"
+  },
+  "l334": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Sence burada bir kral var mıdır?",
+   "textJa": "",
+   "audio": "vo.l334",
+   "next": "l336"
+  },
+  "l336": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Kraliçe var.",
+   "textJa": "",
+   "audio": "vo.l336",
+   "next": "l338"
+  },
+  "l338": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Onu görebilir miyiz?",
+   "textJa": "",
+   "audio": "vo.l338",
+   "next": "l340"
+  },
+  "l340": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Sanmıyorum.",
+   "textJa": "",
+   "audio": "vo.l340"
+  },
+  "l761": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Buradaki evler çok büyük!",
+   "textJa": "",
+   "audio": "vo.l761",
+   "next": "l763"
+  },
+  "l763": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Başkente yaklaşıyoruz.",
+   "textJa": "",
+   "audio": "vo.l763",
+   "next": "l765"
+  },
+  "l765": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Burada zengin olabilir miyiz?",
+   "textJa": "",
+   "audio": "vo.l765",
+   "next": "l767"
+  },
+  "l767": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Ben olabilirim.",
+   "textJa": "",
+   "audio": "vo.l767",
+   "next": "l769"
+  },
+  "l769": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Peki ya ben?",
+   "textJa": "",
+   "audio": "vo.l769",
+   "next": "l771"
+  },
+  "l771": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Sen de zengin birini tanıyor olursun.",
+   "textJa": "",
+   "audio": "vo.l771"
+  },
+  "l344": {
+   "speaker": "Kraliçe",
+   "speakerId": "queen",
+   "emotion": "normal",
+   "portrait": "portrait.queen.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Demek meşhur kızıl saçlı Kenshi sensin.",
+   "textJa": "",
+   "audio": "vo.l344",
+   "choices": [
+    {"text": "Majesteleri.", "tone": "normal", "next": "l350", "textJa": "", "audio": "vo.l344.c1"},
+    {"text": "Beni neden çağırdınız?", "tone": "aggressive", "next": "l350", "textJa": "", "audio": "vo.l344.c2"},
+    {
+     "text": "Şöhretim benden hızlı yolculuk ediyor.",
+     "tone": "sarcastic",
+     "next": "l350",
+     "textJa": "",
+     "audio": "vo.l344.c3"
+    }
+   ]
+  },
+  "l350": {
+   "speaker": "Kraliçe",
+   "speakerId": "queen",
+   "emotion": "normal",
+   "portrait": "portrait.queen.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Yardımına ihtiyacım var. Krallığımın en güçlü generalini öldürmeni istiyorum.",
+   "textJa": "",
+   "audio": "vo.l350",
+   "next": "l352"
+  },
+  "l352": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Bir suikastçı değilim.",
+   "textJa": "",
+   "audio": "vo.l352",
+   "next": "l354"
+  },
+  "l354": {
+   "speaker": "Kraliçe",
+   "speakerId": "queen",
+   "emotion": "normal",
+   "portrait": "portrait.queen.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Kendisi zaten ölü.",
+   "textJa": "",
+   "audio": "vo.l354",
+   "next": "l356"
+  },
+  "l356": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "O zaman doğru kişiyi çağırmışsınız.",
+   "textJa": "",
+   "audio": "vo.l356",
+   "next": "l358"
+  },
+  "l358": {
+   "speaker": "",
+   "speakerId": "note",
+   "textTr": "Kraliçe Radanan’ın eski savaş alanında herkese saldırdığını anlatır; yüksek altın ödülü teklif eder.",
+   "textJa": "",
+   "audio": ""
+  },
+  "l360": {
+   "speaker": "Radanan",
+   "speakerId": "radanan",
+   "emotion": "normal",
+   "portrait": "portrait.radanan.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Hangi ordunun savaşçısısın?",
+   "textJa": "",
+   "audio": "vo.l360",
+   "next": "l362"
+  },
+  "l362": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Hiçbirinin.",
+   "textJa": "",
+   "audio": "vo.l362",
+   "next": "l364"
+  },
+  "l364": {
+   "speaker": "Radanan",
+   "speakerId": "radanan",
+   "emotion": "normal",
+   "portrait": "portrait.radanan.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "O hâlde burada ne arıyorsun?",
+   "textJa": "",
+   "audio": "vo.l364",
+   "next": "l366"
+  },
+  "l366": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Seni öldürmem için para verdiler.",
+   "textJa": "",
+   "audio": "vo.l366",
+   "next": "l368"
+  },
+  "l368": {
+   "speaker": "Radanan",
+   "speakerId": "radanan",
+   "emotion": "normal",
+   "portrait": "portrait.radanan.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Bir generalin karşısına tek başına mı çıktın?",
+   "textJa": "",
+   "audio": "vo.l368",
+   "choices": [
+    {"text": "Bir kişi yeterli.", "tone": "normal", "textJa": "", "audio": "vo.l368.c1"},
+    {"text": "Alt tarafı bir ölüsün.", "tone": "aggressive", "textJa": "", "audio": "vo.l368.c2"},
+    {
+     "text": "İstersen gidip bir ordu getireyim, bekler misin?",
+     "tone": "sarcastic",
+     "textJa": "",
+     "audio": "vo.l368.c3"
+    }
+   ]
+  },
+  "l374": {
+   "speaker": "",
+   "speakerId": "note",
+   "textTr": "Ödül saraydan; kraliçe konaklama teklif eder.",
+   "textJa": "",
+   "audio": ""
+  },
+  "l376": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Onee-san, hayatımda hiç bu kadar büyük bir yatak görmedim!",
+   "textJa": "",
+   "audio": "vo.l376",
+   "next": "l378"
+  },
+  "l378": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Tadını çıkar. Yarın yine arabadasın.",
+   "textJa": "",
+   "audio": "vo.l378",
+   "next": "l380"
+  },
+  "l380": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Burada yaşamamız mümkün değil mi?",
+   "textJa": "",
+   "audio": "vo.l380",
+   "next": "l382"
+  },
+  "l382": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Kraliçeye sor.",
+   "textJa": "",
+   "audio": "vo.l382",
+   "next": "l384"
+  },
+  "l384": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Gerçekten mi?",
+   "textJa": "",
+   "audio": "vo.l384",
+   "next": "l386"
+  },
+  "l386": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Hayır, Arnin.",
+   "textJa": "",
+   "audio": "vo.l386"
+  }
+ },
+ "quests": {
+  "q.ch03": {
+   "name": "Ölü General",
+   "reward": 0,
+   "gold": "$generalGold",
+   "stages": [
+    {"kind": "flag", "target": "boss.radanan.down", "amount": 1, "label": "Radanan’ı durdur"},
+    {"kind": "talk", "target": "l374", "amount": 1, "label": "Saraya dön"}
+   ]
+  }
+ },
+ "scenes": {
+  "s03.road": {
+   "chapter": "03 — Ölü General",
+   "name": "Yolculuk",
+   "steps": [
+    {"do": "map", "id": "s03.cart"},
+    {"do": "music", "id": "music.ch03"},
+    {"do": "title", "text": "Ölü General", "sub": "Bölüm 3", "seconds": 3.5},
+    {"do": "say", "node": "l321"},
+    {"do": "say", "node": "l761"}
+   ],
+   "next": "s03.palace"
+  },
+  "s03.palace": {
+   "chapter": "03 — Ölü General",
+   "name": "Kraliçe",
+   "steps": [
+    {"do": "map", "id": "s03.city"},
+    {"do": "wait", "if": {"at": "s03.palace"}, "label": "Saraya git"},
+    {"do": "interact", "actor": "npc.queen", "label": "Kraliçeyle konuş"},
+    {"do": "say", "node": "l344"},
+    {"do": "quest", "id": "q.ch03"},
+    {"do": "flag", "set": "open.ch03", "value": true}
+   ],
+   "next": "s03.arena"
+  },
+  "s03.arena": {
+   "chapter": "03 — Ölü General",
+   "name": "Radanan",
+   "steps": [
+    {"do": "wait", "if": {"at": "s03.arena"}, "label": "Generalin meydanına ulaş"},
+    {"do": "music", "id": "music.boss.radanan"},
+    {"do": "movie", "id": "cine.boss.radanan"},
+    {"do": "say", "node": "l360"},
+    {"do": "spawn", "type": "boss.radanan", "x": 820, "y": 460, "tag": "radanan"},
+    {"do": "waitKill", "tag": "radanan", "label": "Radanan · savaş"},
+    {"do": "flag", "set": "boss.radanan.down", "value": true},
+    {"do": "flag", "set": "hidden.soul.radanan", "value": true},
+    {"do": "music", "id": null}
+   ],
+   "next": "s03.night"
+  },
+  "s03.night": {
+   "chapter": "03 — Ölü General",
+   "name": "Ödül ve sarayda gece",
+   "steps": [
+    {"do": "interact", "actor": "npc.queen", "label": "Kraliçeye dön"},
+    {"do": "say", "node": "l374"},
+    {"do": "map", "id": "s03.chamber"},
+    {"do": "say", "node": "l376"},
+    {"do": "heal"},
+    {"do": "title", "text": "", "sub": "", "seconds": 2, "black": true}
+   ],
+   "next": "s04.road"
+  }
+ },
+ "movies": {
+  "cine.boss.radanan": {
+   "frames": [
+    {
+     "id": "1",
+     "image": "cine.boss.radanan.sema",
+     "note": "Sema içeri girer, yukarı bakar (alttan çekim)",
+     "seconds": 2.5,
+     "pan": 0,
+     "zoom": 0.12,
+     "textTr": "",
+     "audio": "sfx.cine.boss.radanan.sema"
+    },
+    {
+     "id": "2",
+     "image": "cine.boss.radanan.gaze",
+     "note": "Radanan Sema’ya bakar (karşı açı)",
+     "seconds": 2.5,
+     "pan": 0,
+     "zoom": 0.12,
+     "textTr": "",
+     "audio": "sfx.cine.boss.radanan.gaze"
+    }
+   ]
+  }
+ }
+}

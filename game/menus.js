@@ -1,6 +1,7 @@
 import { el, field, select } from "../engine/ui.js";
 import { spin, cost, learn, useItem } from "../engine/rpg.js";
-import { choices, choose } from "../engine/story.js";
+import { choices, choose, proceed } from "../engine/story.js";
+import { fill, heroNames } from "../engine/condition.js";
 import { save, decode } from "../engine/save.js";
 import { actions } from "../engine/input.js";
 const labels =
@@ -31,15 +32,57 @@ export function menus(app) {
   }
   input.changed = guide;
   app.close = () => {
+    app.locked = false;
     dialog.close();
     input.clear();
     guide();
   };
   dialog.oncancel = (e) => {
     e.preventDefault();
-    app.close();
+    if (!app.locked) app.close();
   };
+  // The title screen cannot be dismissed, only answered.
+  app.title = () => {
+    let box = app.open("Sema Melmont's Curse");
+    box.firstChild.remove();
+    app.locked = true;
+    const status = () => el(box, "p", "Kayıt yok veya bozuk.");
+    button(box, "Yeni oyun", () => {
+      let pick = app.open("Adını seç");
+      pick.firstChild.remove();
+      for (let name of heroNames)
+        button(pick, name, () => {
+          app.close();
+          app.newGame(name);
+        });
+      button(pick, "Geri", app.title);
+    });
+    if (localStorage.getItem("ghost"))
+      button(box, "Devam et", () => {
+        if (!restore("ghost") && !restore("ghost.backup")) status();
+      });
+    button(box, "Sandbox", () => {
+      app.reset(app.data);
+      app.close();
+    });
+  };
+  function restore(key) {
+    try {
+      let { s, settings: b } = decode(app.data, localStorage.getItem(key));
+      app.s = s;
+      app.debug = false;
+      app.track = null;
+      mixer.stop();
+      mixer.levels = b.levels;
+      Object.assign(input, { bindings: b.bindings, profile: b.profile, zone: b.zone });
+      app.close();
+      return true;
+    } catch {
+      return false;
+    }
+  }
   app.open = (title) => {
+    app.locked = false;
     input.clear();
     dialog.replaceChildren();
     button(dialog, "Kapat ×", app.close);
@@ -148,24 +191,7 @@ export function menus(app) {
       ["Yedekten yükle", "ghost.backup"],
     ])
       button(box, name, () => {
-        try {
-          let { s, settings: b } = decode(
-            app.s.data,
-            localStorage.getItem(key),
-          );
-          app.s = s;
-          app.debug = false;
-          mixer.stop();
-          mixer.levels = b.levels;
-          Object.assign(input, {
-            bindings: b.bindings,
-            profile: b.profile,
-            zone: b.zone,
-          });
-          app.close();
-        } catch {
-          status.textContent = "Kayıt yok veya bozuk. Oyun korundu.";
-        }
+        if (!restore(key)) status.textContent = "Kayıt yok veya bozuk. Oyun korundu.";
       });
     el(box, "h3", "Kontrol profili");
     let names = ["Klavye + fare", "Sol el", "Gamepad · Xbox / PS"];
@@ -209,8 +235,24 @@ export function menus(app) {
     let dir = tap(12) || tap(14) ? -1 : tap(13) || tap(15) ? 1 : 0;
     if (dir) buttons[(i + dir + buttons.length) % buttons.length]?.focus();
     if (tap(0)) buttons[Math.max(0, i)]?.click();
-    if (dialog.open && (tap(1) || tap(9))) app.close();
+    if (dialog.open && !app.locked && (tap(1) || tap(9))) app.close();
   };
+  function portrait(s, n) {
+    const flip = n.facing === "left" ? "scaleX(-1)" : "";
+    let im = app.media[n.portrait];
+    if (im) {
+      let img = el(talk, "img");
+      img.src = im.src;
+      img.style.float = n.side;
+      img.style.transform = flip;
+    } else {
+      let box = el(talk, "div");
+      box.className = "portrait";
+      box.style.float = n.side;
+      el(box, "span", n.facing === "left" ? "◀" : "▶");
+      el(box, "small", fill(s, n.portrait));
+    }
+  }
   app.dialogue = () => {
     let s = app.s,
       n = s.data.nodes[s.node];
@@ -220,7 +262,8 @@ export function menus(app) {
     talk.replaceChildren();
     talk.hidden = !n;
     if (!n) return;
-    mixer.play(n.audio, "dialogue");
+    mixer.play(fill(s, n.audio), "dialogue");
+    if (n.portrait) portrait(s, n);
     for (let side of ["left", "right"]) {
       let im = app.media[n[side]?.[n.emotion] || n[side]?.normal];
       if (im) {
@@ -229,26 +272,39 @@ export function menus(app) {
         img.style.float = side;
       }
     }
-    el(talk, "b", n.speaker);
-    el(talk, "p", n.textTr);
-    for (let a of choices(s))
-      button(talk, a.text, () => {
-        choose(s, a);
-        input.clear();
-        app.dialogue();
-      });
+    if (n.speaker) el(talk, "b", fill(s, n.speaker));
+    if (n.textTr) el(talk, "p", fill(s, n.textTr)).className = n.speaker ? "" : "stage";
+    const answered = (fn) => () => {
+      fn();
+      input.clear();
+      last = null; // rebuild even when the same node, or none, follows
+      app.dialogue();
+    };
+    const pick = (a) => () => {
+      answered(() => choose(s, a))();
+      // After the redraw, so the next line's stop() does not cut the answer off.
+      mixer.play(fill(s, a.audio), "dialogue");
+    };
+    for (let a of choices(s)) button(talk, fill(s, a.text), pick(a));
     if (!talk.querySelector("button"))
-      button(talk, "Kapat", () => {
-        s.node = null;
-        app.dialogue();
-      });
+      button(talk, n.next ? "Devam ▸" : "Kapat", answered(() => proceed(s)));
     talk.querySelector("button").focus();
   };
+  // The interact key advances a line that has a single way forward.
+  window.addEventListener("keydown", (e) => {
+    if (e.repeat || dialog.open || !app.s.node) return;
+    if (e.code !== input.bindings[input.profile].use) return;
+    let buttons = talk.querySelectorAll("button");
+    if (buttons.length === 1) {
+      e.preventDefault();
+      buttons[0].click();
+    }
+  });
   for (let [id, f] of [
     ["pause", app.pause],
   ])
     document.getElementById(id).onclick = () => {
-      if (!app.s.node && !app.s.movie) f();
+      if (!app.s.node && !app.s.movie && !app.s.title && !app.s.ending) f();
     };
   guide();
 }
