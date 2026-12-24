@@ -4,6 +4,8 @@
   "scripts": {
     "test": "node --test --test-reporter=spec",
     "dev": "node tools/server.js",
-    "build": "node tools/build.js"
+    "build": "node tools/build.js",
+    "build:dev": "node tools/build.js --dev",
+    "build:cloudflare": "node tools/build.js --dev --cloudflare"
   }
 }

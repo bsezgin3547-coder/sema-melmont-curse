@@ -1,27 +1,23 @@
-# Görev 009 — Rigli düşmanlar ve düşman test haritası
+# Görev 009 — Statik geliştirme paketinde F2 ve PR 8 denetimi
 
-24 Aralık 2026. PR #7 sonrası `main` üzerinden.
+2026-12-24 · PR 4 mevcut dalı üzerinden güncellendi. 008 numarası açık hikâye dalının raporuna aittir.
 
-## Yapılanlar
+## Uygulama ve kararlar
 
-- Savaş alanındaki eski `ghoul` kutusu `ghoul.standard` ile değiştirildi (`game/project.json`). Eski `ghoul` tipi duruyor; bir savaş testi kullanıyor.
-- "Düşman test alanı" (`arena`) eklendi. Köyde x=450'deki kapıdan giriliyor. 600 birim arayla: dört ghoul, yedi iskelet silahı ve arbaletli iskelet.
-- Yedi silah çeşidi `game/packs/enemy-test.json` içinde sabit ekipmanla tanımlandı (dört kalkan türü ve kalkansız). Değerler `skeleton` tipinin kopyası; ana tipte yapılan denge değişikliği bunlara kendiliğinden geçmez.
-- Motor, hikâye, F2, build ve Sema dosyaları değişmedi.
-- Testler oyunun yüklediği birleşik veriyi kullanıyor (`tests/data.js`). `browser.py`'daki "dosyasız açılış" adımı artık paketleri koruyup yalnız medyayı çıkarıyor.
+- Güncel ana dalın paket yükleme, Sema ve düşman sistemleri geliştirme dalına alındı. `main.js` geliştirme panelini yükler ve gamepad erişimi engellenirse klavyeyle devam eder.
+- `tools/build.js` geliştirme paketinde editör modüllerini dizinden toplar. Yeni editör eklenince paketleyicide ikinci bir dosya listesi güncellemek gerekmez. Production paketinden editör dizini çıkarılır.
+- `package.json` ve `README.md` mevcut Worker’ın kullandığı dist dizinine geliştirme paketi hazırlamak için `npm run build:cloudflare` komutunu tanımlar. Nihai sürüm için `npm run build`, ayrı yerel çıktı için `npm run build:dev` kullanılır.
+- `tests/browser.py` içinde statik paket ve izin kısıtlaması kontrolleri ile ana dalın karakter doğrulamaları birlikte çalışır. `tests/sema_browser.py` ölçüm sırasında oyun döngüsüne 60 Hz kare zamanları verir. Kare sayısı, sıra ve çizim kontrolleri korunur.
 
-## Testler
+## Testler ve hatalar
 
-- `npm test`: 46/46 geçti (yeni yedi iskelet tipi dahil).
-- `npm run build`: başarılı.
-- `tests/browser.py`, `tests/viewport.py`: Chromium'da geçti.
-- `tests/enemy_browser.py`: geçti. On iki istasyonun hepsinde hareket, saldırı, Sema'ya hasar, ölüm ve rig parçası çizimi görüldü; hiçbiri kutu olarak çizilmedi. Mezar ghoul bölünüyor, iki yarısı ölüyor. Savaş alanında ghoul rig olarak çizildi.
-- Oyun döngüsü, yapay zekâ, çizim ve kılıç girişi gerçek. Test Sema'yı istasyonlara ışınlıyor ve canını yüksek tutuyor.
-- Kırmızı ghoul'un ısırma saldırısı tarayıcı koşusunda görülmedi; motor simülasyonunda tetiklendi.
-- Ekran görüntüleri seçili anlardır; her animasyonun her karesi gözle incelenmedi. İnsan eliyle oynanış yapılmadı.
+- `npm test` ile 39 test geçti. Production ve geliştirme paketleri oluşturuldu.
+- `npm run build:cloudflare` çıktısı statik HTTP üzerinden Chromium’da açıldı. F2 ile panel, düşman oluşturma aracı ve içerik editörünün metin alanı açıldı.
+- GitHub Actions 51472739265 koşusunda manifest isteği yeniden denemeyle başarılı oldu. Testi durduran hata Sema’nın bir saniyelik hareketinde beklenen sayıda animasyon karesinin ölçülememesiydi. Ölçüm için zaman kaynağı sabitlendi.
+- Düzeltmeden sonraki [verify koşusu](https://github.com/bsezgin3547-coder/sema-melmont-curse/actions/runs/51473041805) başarılı. Birim testleri, iki paket ve üç tarayıcı senaryosu çalıştı.
+- İzleyen koşuda Playwright beklemesinin duraklatılan kare zamanlayıcısını kullanması kilitlenmeye yol açtı. Hazır olma kontrolü bağımsız bir zamanlayıcıyla sorgulanacak şekilde düzeltildi.
+- PR 8 ayrı çalışma ağacında denetlendi. [Hikâye, kayıt ve motor bulguları](../incelemeler/pr_008.md).
 
-## Açık konular
+## Açık kalanlar
 
-- `wolf`, `boss`, NPC'ler ve hayalet hâlâ eski görselleriyle (istek dışı).
-- `project.json` artık içerik paketleri olmadan açılmıyor.
-- PR #8 ile `RAPOR.md`, `project.json` ve `tests/browser.py` üzerinde küçük çakışma çıkabilir. PR #8 birleşirse test haritasına `?sandbox` adresinden girilir.
+Cloudflare hesabındaki build ayarı ve canlı URL bu ortamda doğrulanamadı. Aynı Worker üzerinde geliştirme sürümü yayımlanırken build komutu olarak `npm run build:cloudflare` seçilmeli. Worker adı veya rota değişikliği yapılmadı.

@@ -19,4 +19,6 @@ Ghost Engine ile hazırlanan altı sahneli sandbox tarayıcıda oynanabiliyor. O
 - Animasyon harmanlama, genel davranış grafiği ve eski kayıt dönüşümleri eksik.
 - Nihai hikâye, görseller, dua tasarımları ve canlı ses üretimi bekliyor.
 
-[Son ayrıntılı rapor — Görev 009](raporlar/rapor_009.md)
+- Statik geliştirme paketinde F2 Chromium ile doğrulandı. Cloudflare canlı yayın doğrulaması açık.
+
+[Son ayrıntılı rapor — Görev 010](raporlar/rapor_010.md)

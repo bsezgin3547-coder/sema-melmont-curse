@@ -2,6 +2,8 @@ import fs from "node:fs";
 import { dirname } from "node:path";
 import { manifest } from "./manifest.js";
 import { validate } from "../engine/validate.js";
+import { mockVoice } from "./voice.js";
+const development = process.argv.includes("--dev");
 import { merge } from "../engine/packs.js";
 const files = manifest();
 const json = (path) => JSON.parse(fs.readFileSync(path));
@@ -11,13 +13,13 @@ validate(
     files.filter((f) => f.path.startsWith("game/packs/")).map((f) => json(f.path)),
   ),
 );
-const scripts = ["game", "engine"].flatMap((dir) =>
+const scripts = ["game", "engine", ...(development ? ["editor"] : [])].flatMap((dir) =>
   fs
     .readdirSync(dir, { recursive: true })
     .filter((n) => n.endsWith(".js"))
     .map((n) => dir + "/" + n),
 );
-const dest = "dist";
+const dest = development && !process.argv.includes("--cloudflare") ? "dist-dev" : "dist";
 if (fs.existsSync(dest)) {
   if (
     !fs.existsSync(dest + "/manifest.json") ||
@@ -36,12 +38,20 @@ for (let path of [
   fs.copyFileSync(path, dest + "/" + path);
 }
 const src = fs.readFileSync("main.js", "utf8");
-const code = src.replace(
-  /await import\(["']\.\/editor\/panel.js["']\)\.then\([^;]+;/,
-  "",
-);
-if (src === code || code.includes("editor/"))
-  throw Error("Geliştirme girişi kaldı");
+let code = src;
+if (development) {
+  // Reuse the local mock's WAV bytes without shipping its Node backend.
+  const tone = await mockVoice();
+  fs.writeFileSync(dest + "/editor/mock.wav", Buffer.from(tone.split(",")[1], "base64"));
+  fs.copyFileSync("tools/static-voice.js", dest + "/editor/voice.js");
+} else {
+  code = src.replace(
+    /await import\(["']\.\/editor\/panel.js["']\)\.then\([^;]+;/,
+    "",
+  );
+  if (src === code || code.includes("editor/"))
+    throw Error("Geliştirme girişi kaldı");
+}
 fs.writeFileSync(dest + "/main.js", code);
 fs.writeFileSync(dest + "/manifest.json", JSON.stringify(files));
-console.log("dist · " + files.length + " manifest entries");
+console.log(dest + " · " + files.length + " manifest entries");

@@ -1,3 +1,4 @@
+import { previewVoices } from "./voice.js";
 import { preview } from "./preview.js";
 import { enemySection } from "./enemies.js";
 import { el, select, field } from "../engine/ui.js";
@@ -245,14 +246,10 @@ export function install(app) {
     for (let force of [false, true])
       el(box, "button", force ? "Yeniden üret" : "Eksikleri üret", async () => {
         try {
-          let r = await fetch("/voice", {
-            method: "POST",
-            body: JSON.stringify(
-              JSON.parse(a.value).map((row) => ({ ...row, force })),
-            ),
-          });
+          const rows = JSON.parse(a.value).map(row => ({ ...row, force }));
+          const results = await previewVoices(rows);
           log.replaceChildren();
-          for (let row of await r.json()) {
+          for (const row of results) {
             el(
               log,
               "p",
