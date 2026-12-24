@@ -1,4 +1,4 @@
-# Rapor 012 — UI Aşama 2: menü, eşya yuvaları, boss barı, bildirimler
+# Rapor 018 — UI Aşama 2: menü, eşya yuvaları, boss barı, bildirimler
 
 24 Aralık 2026.
 
@@ -13,9 +13,9 @@
 ## Kararlar ve sınırlamalar
 - Bildirim ve tuş çerçevesi için ayrı görsel olmadığından isim plakası ve eşya yuvası kullanıldı.
 - Boss barı sandbox boss'unda "Boss" yazar (adı yok). Ayrı bir savaş durumu olmadığı için savaş, boss'un fark mesafesiyle belirlenir.
-- PR #8 `menus.js`, `draw.js` ve `style.css` ile çakışır. #8'in başlık ekranı `screen()` ile temalanabilir.
+- PR #8 birleştikten sonra güncel main alındı; başlık ekranı temalandı ve çakışmalar çözüldü.
 - Fiziksel gamepad sınanmadı.
 
 ## Testler
-- `npm test`: 46/46. `tests/browser.py`, `tests/viewport.py`: geçti.
+- `npm test`: main ile birleştirmeden sonra tamamı geçti. `tests/browser.py`, `tests/viewport.py`: geçti.
 - Ekran görüntüsü: çanta, duraklatma (390×844), boss savaşı, görev bildirimi, etkileşim, F2.

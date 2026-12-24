@@ -198,3 +198,12 @@ dialog.ui-menu::backdrop { background: #07051273; }
 .ui-menu .ui-potion::before { background-image: url(/assets/ui/ui-potion.png); }
 .ui-menu .ui-purify::before { background-image: url(/assets/ui/ui-purify.png); }
 .ui-menu .ui-gear { padding-left: 0.8em; }
+
+#talk .portrait { width: 92px; height: 92px; margin: 0 16px 0 0; border: 1px dashed #95634e; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+#talk .portrait[style*="right"] { margin: 0 0 0 16px; }
+#talk .portrait small { font-size: 9px; text-transform: none; letter-spacing: 0; word-break: break-all; text-align: center; }
+#talk img[style*="right"] { margin: 0 0 0 20px; }
+#talk .stage { font-style: italic; color: #cdbbb0; }
+#talk button { clear: both; }
+
+dialog:has(.story-mark) * { text-transform: none; }

@@ -1,3 +1,5 @@
+import { current } from "../engine/script.js";
+import { fill } from "../engine/condition.js";
 import { drawBar, ease } from "./bar.js";
 
 // Which inventory entries each quick slot counts. "oil" has no item yet and shows zero.
@@ -86,7 +88,7 @@ export function hud(app, dt) {
     right -= 32;
   };
   money("ui-soul", p.souls, "#7fd4ff");
-  if (p.gold !== undefined) money("ui-coin", p.gold, "#d9ad4e");
+  if (s.story) money("ui-coin", p.gold, "#d9ad4e");
   text(c, map.name, width - 18, 72, 20, "right", "#ffebc9");
   let y = 94;
   for (const [id, q] of Object.entries(s.quests)) {
@@ -95,6 +97,8 @@ export function hud(app, dt) {
     text(c, quest.name + " · " + (q.paid ? "Tamamlandı" : quest.stages[q.stage].label), width - 18, y, 13, "right");
     y += 19;
   }
+  const goal = current(s)?.label;
+  if (goal) text(c, "▸ " + fill(s, goal), width - 18, y, 13, "right");
 
   // Quick slots, bottom left. They only report stock; items are still used from the bag.
   slots.forEach((slot, i) => {

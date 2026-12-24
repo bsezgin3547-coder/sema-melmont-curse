@@ -1,0 +1,1082 @@
+{
+ "schemaVersion": 1,
+ "id": "story.ch00",
+ "type": "pack",
+ "maps": {
+  "s00.cave1": {
+   "name": "Mağara ağzı",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [],
+   "doors": [{"x": 1230, "y": 460, "target": "s00.cave2", "spawn": "start"}],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s00.cave1",
+   "music": "music.ch00",
+   "hint": "Sol/Sağ yürü · Zıpla · Dash · Kılıç"
+  },
+  "s00.cave2": {
+   "name": "Mağara · İç geçit",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [["ghoul.standard", 650, 460], ["ghost", 950, 360]],
+   "doors": [
+    {"x": 60, "y": 460, "target": "s00.cave1", "spawn": "back"},
+    {"x": 1230, "y": 460, "target": "s00.cave3", "spawn": "start"}
+   ],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s00.cave2",
+   "music": "music.ch00",
+   "hint": "Ruhlar: önce maske, sonra dua"
+  },
+  "s00.cave3": {
+   "name": "Mağara · Derinlik",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [],
+   "doors": [{"x": 60, "y": 460, "target": "s00.cave2", "spawn": "back"}],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s00.cave3",
+   "music": "music.ch00"
+  },
+  "s00.road": {
+   "name": "At arabası",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [],
+   "doors": [],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s00.road",
+   "ride": true,
+   "props": [
+    {
+     "x": 330,
+     "y": 460,
+     "w": 34,
+     "h": 24,
+     "color": "#7a5a48",
+     "image": "prop.blanket_child",
+     "if": {"not": "roadside.met"}
+    }
+   ]
+  },
+  "s00.village": {
+   "name": "Köy meydanı",
+   "width": 1300,
+   "solid": [[0, 460, 1300, 90]],
+   "slopes": [],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "entities": [["npc.muhtar.ch00", 620, 460]],
+   "doors": [
+    {"x": 60, "y": 460, "target": "s00.inn", "spawn": "start"},
+    {"x": 1230, "y": 460, "target": "s00.cave1", "spawn": "start"}
+   ],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s00.village",
+   "music": "music.ch00"
+  },
+  "s00.inn": {
+   "name": "Han",
+   "width": 1100,
+   "solid": [[0, 460, 1100, 90]],
+   "slopes": [],
+   "oneWay": [],
+   "spawns": {"start": [140, 450], "back": [930, 450]},
+   "entities": [["npc.inn.prologue", 420, 460], ["npc.waiter.prologue", 760, 460]],
+   "doors": [{"x": 60, "y": 460, "target": "s00.village", "spawn": "start"}],
+   "grapples": [],
+   "triggers": [],
+   "ambient": "ambient.s00.inn"
+  }
+ },
+ "types": {
+  "npc.muhtar.ch00": {"role": "npc", "name": "Muhtar", "color": "#e2ab68", "hp": 1, "speed": 0, "dialogue": "s00.muhtar.idle"}
+ },
+ "nodes": {
+  "s00.muhtar.idle": {
+   "speaker": "Muhtar",
+   "speakerId": "muhtar",
+   "emotion": "normal",
+   "portrait": "portrait.muhtar.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Köylülere sorarım. Şimdilik burada kalabilir.",
+   "textJa": "",
+   "audio": "vo.s00.muhtar.idle"
+  },
+  "l119": {
+   "speaker": "",
+   "speakerId": "note",
+   "textTr": "{name} mağara görevini muhtara teslim eder ve ödülünü alır.",
+   "textJa": "",
+   "audio": ""
+  },
+  "l012": {
+   "speaker": "",
+   "speakerId": "note",
+   "textTr": "Battaniyeye sarılı çocuk görünür. Araba yavaşlar.",
+   "textJa": "",
+   "audio": "",
+   "choices": [
+    {"text": "Çocuğa yaklaş ve konuş", "next": "l021", "textJa": "", "audio": "vo.l012.c1"},
+    {"text": "Yoluna devam et", "next": "l015", "textJa": "", "audio": "vo.l012.c2"}
+   ]
+  },
+  "l019": {"speaker": "", "speakerId": "note", "textTr": "{name} durur.", "textJa": "", "audio": "", "next": "l021"},
+  "l015": {
+   "speaker": "Çocuk",
+   "speakerId": "child",
+   "textTr": "Bekle! Lütfen bekle!",
+   "textJa": "",
+   "audio": "vo.l015",
+   "next": "l016"
+  },
+  "l016": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "weary",
+   "portrait": "portrait.sema.weary",
+   "side": "right",
+   "facing": "left",
+   "textTr": "...",
+   "textJa": "",
+   "audio": "vo.l016",
+   "next": "l017"
+  },
+  "l017": {
+   "speaker": "Çocuk",
+   "speakerId": "child",
+   "textTr": "Beni burada bırakma!",
+   "textJa": "",
+   "audio": "vo.l017",
+   "next": "l018"
+  },
+  "l018": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Ah, lanet olsun...",
+   "textJa": "",
+   "audio": "vo.l018",
+   "next": "l019"
+  },
+  "l021": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Hey, çocuk. İyi misin?",
+   "textJa": "",
+   "audio": "vo.l021",
+   "next": "l023"
+  },
+  "l023": {"speaker": "Çocuk", "speakerId": "child", "textTr": "...", "textJa": "", "audio": "vo.l023", "next": "l025"},
+  "l025": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Burada ne yapıyorsun?",
+   "textJa": "",
+   "audio": "vo.l025",
+   "next": "l027"
+  },
+  "l027": {
+   "speaker": "Çocuk",
+   "speakerId": "child",
+   "textTr": "Arabamıza saldırdılar... Şurada...",
+   "textJa": "",
+   "audio": "vo.l027"
+  },
+  "l031": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Ailen nerede?",
+   "textJa": "",
+   "audio": "vo.l031",
+   "next": "l033"
+  },
+  "l033": {
+   "speaker": "Çocuk",
+   "speakerId": "child",
+   "textTr": "Benim ailem yok.",
+   "textJa": "",
+   "audio": "vo.l033",
+   "next": "l035"
+  },
+  "l035": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Peki arabadakiler kimdi?",
+   "textJa": "",
+   "audio": "vo.l035",
+   "next": "l037"
+  },
+  "l037": {
+   "speaker": "Çocuk",
+   "speakerId": "child",
+   "textTr": "Beni yanlarına almışlardı. Başka bir köye gidiyorduk. Uyandığımda kimse yoktu.",
+   "textJa": "",
+   "audio": "vo.l037",
+   "next": "l039"
+  },
+  "l039": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Ne zamandır buradasın?",
+   "textJa": "",
+   "audio": "vo.l039",
+   "next": "l041"
+  },
+  "l041": {
+   "speaker": "Çocuk",
+   "speakerId": "child",
+   "textTr": "Bilmiyorum... Geri gelirler diye bekliyordum.",
+   "textJa": "",
+   "audio": "vo.l041",
+   "next": "l043"
+  },
+  "l043": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Hadi, arabaya bin. Seni köye götüreceğim.",
+   "textJa": "",
+   "audio": "vo.l043",
+   "next": "l045"
+  },
+  "l045": {
+   "speaker": "Çocuk",
+   "speakerId": "child",
+   "textTr": "Ama ya geri gelirlerse?",
+   "textJa": "",
+   "audio": "vo.l045",
+   "next": "l047"
+  },
+  "l047": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Burada kalırsan ghoullara yem olacaksın.",
+   "textJa": "",
+   "audio": "vo.l047",
+   "next": "l049"
+  },
+  "l049": {
+   "speaker": "Çocuk",
+   "speakerId": "child",
+   "textTr": "Ghoul mu?!",
+   "textJa": "",
+   "audio": "vo.l049",
+   "next": "l051"
+  },
+  "l051": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Hadi, bin.",
+   "textJa": "",
+   "audio": "vo.l051"
+  },
+  "l055": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Benim adım Arnin. Senin adın ne?",
+   "textJa": "",
+   "audio": "vo.l055",
+   "next": "l057"
+  },
+  "l057": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "{name}.",
+   "textJa": "",
+   "audio": "vo.l057.{nameId}",
+   "next": "l059"
+  },
+  "l059": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "{name} onee-san, o kılıç senin mi?",
+   "textJa": "",
+   "audio": "vo.l059.{nameId}",
+   "next": "l061"
+  },
+  "l061": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Evet.",
+   "textJa": "",
+   "audio": "vo.l061",
+   "next": "l063"
+  },
+  "l063": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Çok ağır görünüyor.",
+   "textJa": "",
+   "audio": "vo.l063",
+   "next": "l065"
+  },
+  "l065": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Alışınca değil.",
+   "textJa": "",
+   "audio": "vo.l065",
+   "next": "l067"
+  },
+  "l067": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Sen gerçekten bir hayalet avcısı mısın?",
+   "textJa": "",
+   "audio": "vo.l067",
+   "next": "l069"
+  },
+  "l069": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Evet.",
+   "textJa": "",
+   "audio": "vo.l069",
+   "next": "l071"
+  },
+  "l071": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Kaç tane hayalet öldürdün?",
+   "textJa": "",
+   "audio": "vo.l071",
+   "next": "l073"
+  },
+  "l073": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Saymadım.",
+   "textJa": "",
+   "audio": "vo.l073",
+   "next": "l075"
+  },
+  "l075": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Peki kaç yaşındasın?",
+   "textJa": "ねえ、何歳なの？",
+   "audio": "vo.l075",
+   "next": "l077"
+  },
+  "l077": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Yirmi yedi.",
+   "textJa": "27歳よ。",
+   "audio": "vo.l077",
+   "next": "l079"
+  },
+  "l079": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "surprised",
+   "portrait": "portrait.arnin.surprised",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Gerçekten mi?",
+   "textJa": "ほんとに？",
+   "audio": "vo.l079",
+   "next": "l081"
+  },
+  "l081": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "angry",
+   "portrait": "portrait.sema.angry",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Ne demek gerçekten mi?",
+   "textJa": "ほんとにって、どういう意味よ？",
+   "audio": "vo.l081",
+   "next": "l083"
+  },
+  "l083": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Hiç...",
+   "textJa": "ううん、なんでもない……",
+   "audio": "vo.l083"
+  },
+  "l087": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Peki hayalet avcıları çok para kazanıyor mu?",
+   "textJa": "",
+   "audio": "vo.l087",
+   "next": "l089"
+  },
+  "l089": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Sen hiç susmuyor musun?",
+   "textJa": "",
+   "audio": "vo.l089",
+   "next": "l091"
+  },
+  "l091": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Beni büyütenler de hep öyle söylerdi!",
+   "textJa": "",
+   "audio": "vo.l091",
+   "next": "l093"
+  },
+  "l093": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "...",
+   "textJa": "",
+   "audio": "vo.l093",
+   "next": "l095"
+  },
+  "l095": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Peki senin ailene ne oldu, onee-san?",
+   "textJa": "",
+   "audio": "vo.l095",
+   "next": "l097"
+  },
+  "l097": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "sad",
+   "portrait": "portrait.sema.sad",
+   "side": "right",
+   "facing": "left",
+   "textTr": "...",
+   "textJa": "",
+   "audio": "vo.l097"
+  },
+  "l109": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Onee-san? {name} onee-san!",
+   "textJa": "",
+   "audio": "vo.l109.{nameId}",
+   "next": "l111"
+  },
+  "l111": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Ha?",
+   "textJa": "",
+   "audio": "vo.l111",
+   "next": "l113"
+  },
+  "l113": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Bir şey mi oldu?",
+   "textJa": "",
+   "audio": "vo.l113",
+   "next": "l115"
+  },
+  "l115": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Yok, bir şey yok.",
+   "textJa": "",
+   "audio": "vo.l115",
+   "next": "l117"
+  },
+  "l117": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Köye varmak üzereyiz.",
+   "textJa": "",
+   "audio": "vo.l117"
+  },
+  "l121": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Yol kenarında bu çocuğu buldum. Arabalarına saldırmışlar.",
+   "textJa": "",
+   "audio": "vo.l121",
+   "next": "l123"
+  },
+  "l123": {
+   "speaker": "Muhtar",
+   "speakerId": "muhtar",
+   "emotion": "normal",
+   "portrait": "portrait.muhtar.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Ailesinden haber var mı?",
+   "textJa": "",
+   "audio": "vo.l123",
+   "next": "l125"
+  },
+  "l125": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Ailesi yokmuş. Belki köydekiler arabadaki insanları biliyordur.",
+   "textJa": "",
+   "audio": "vo.l125",
+   "next": "l127"
+  },
+  "l127": {
+   "speaker": "Muhtar",
+   "speakerId": "muhtar",
+   "emotion": "normal",
+   "portrait": "portrait.muhtar.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Köylülere sorarım. Şimdilik burada kalabilir.",
+   "textJa": "",
+   "audio": "vo.l127",
+   "next": "l129"
+  },
+  "l129": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Güzel. Ben de yoluma devam edeyim.",
+   "textJa": "",
+   "audio": "vo.l129",
+   "next": "l131"
+  },
+  "l131": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Ne?!",
+   "textJa": "",
+   "audio": "vo.l131",
+   "next": "l133"
+  },
+  "l133": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Ne oldu?",
+   "textJa": "",
+   "audio": "vo.l133",
+   "next": "l135"
+  },
+  "l135": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Ben seninle gelmek istiyorum!",
+   "textJa": "",
+   "audio": "vo.l135",
+   "next": "l137"
+  },
+  "l137": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Ben gezmeye gitmiyorum, Arnin.",
+   "textJa": "",
+   "audio": "vo.l137",
+   "next": "l139"
+  },
+  "l139": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Sana yardım edebilirim!",
+   "textJa": "",
+   "audio": "vo.l139",
+   "next": "l141"
+  },
+  "l141": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Nasıl? Hayaletlere soru sorarak mı?",
+   "textJa": "",
+   "audio": "vo.l141",
+   "next": "l143"
+  },
+  "l143": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Yemek yapabilirim. Atlarla ilgilenebilirim.",
+   "textJa": "",
+   "audio": "vo.l143",
+   "next": "l145"
+  },
+  "l145": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Tehlikeli yerlere gidiyorum.",
+   "textJa": "",
+   "audio": "vo.l145",
+   "next": "l147"
+  },
+  "l147": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Ama burada kimseyi tanımıyorum...",
+   "textJa": "",
+   "audio": "vo.l147",
+   "next": "l149"
+  },
+  "l149": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Beni de daha birkaç saat önce tanıdın.",
+   "textJa": "",
+   "audio": "vo.l149",
+   "next": "l151"
+  },
+  "l151": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Lütfen, onee-san...",
+   "textJa": "",
+   "audio": "vo.l151",
+   "choices": [
+    {
+     "text": "Peki. Ama başıma iş açmayacaksın.",
+     "tone": "normal",
+     "next": "l154.reply",
+     "textJa": "",
+     "audio": "vo.l151.c1"
+    },
+    {
+     "text": "Tamam lan, tamam! Kes artık ağlamayı.",
+     "tone": "aggressive",
+     "next": "l155.reply",
+     "textJa": "",
+     "audio": "vo.l151.c2"
+    },
+    {
+     "text": "İyi. En azından atların bokunu temizleyecek biri olur.",
+     "tone": "sarcastic",
+     "next": "l156.reply",
+     "textJa": "",
+     "audio": "vo.l151.c3"
+    }
+   ]
+  },
+  "l154.reply": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Söz veriyorum!",
+   "textJa": "",
+   "audio": "vo.l154.reply"
+  },
+  "l155.reply": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Teşekkür ederim, onee-san!",
+   "textJa": "",
+   "audio": "vo.l155.reply"
+  },
+  "l156.reply": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Onu da yapabilirim!",
+   "textJa": "",
+   "audio": "vo.l156.reply"
+  },
+  "l158": {
+   "speaker": "",
+   "speakerId": "note",
+   "textTr": "Muhtar haber alırsa ileteceğini söyler.",
+   "textJa": "",
+   "audio": ""
+  }
+ },
+ "quests": {
+  "q.ch00": {
+   "name": "Mağara görevi",
+   "reward": 0,
+   "gold": "$prologueGold",
+   "stages": [
+    {"kind": "flag", "target": "boss.spriggan.down", "amount": 1, "label": "Mağarayı temizle"},
+    {"kind": "talk", "target": "l119", "amount": 1, "label": "Muhtara dön"}
+   ]
+  }
+ },
+ "movies": {
+  "cine.boss.spriggan": {
+   "frames": [
+    {
+     "id": "1",
+     "image": "cine.boss.spriggan.sema",
+     "note": "Sema içeri girer, yukarı bakar (alttan çekim)",
+     "seconds": 2.5,
+     "pan": 0,
+     "zoom": 0.12,
+     "textTr": "",
+     "audio": "sfx.cine.boss.spriggan.sema"
+    },
+    {
+     "id": "2",
+     "image": "cine.boss.spriggan.gaze",
+     "note": "Spriggan Sema’ya bakar (karşı açı)",
+     "seconds": 2.5,
+     "pan": 0,
+     "zoom": 0.12,
+     "textTr": "",
+     "audio": "sfx.cine.boss.spriggan.gaze"
+    }
+   ]
+  },
+  "cine.prologue.wreck": {
+   "frames": [
+    {
+     "id": "1",
+     "image": "cine.prologue.wreck",
+     "note": "Hasarlı araba",
+     "seconds": 3,
+     "pan": 60,
+     "zoom": 0.05,
+     "textTr": "",
+     "audio": "sfx.cine.prologue.wreck"
+    }
+   ]
+  },
+  "cine.dojo": {
+   "frames": [
+    {
+     "id": "1",
+     "image": "cine.dojo.01",
+     "note": "Dağlar arasında dojo",
+     "seconds": 5,
+     "pan": 0,
+     "zoom": 0.2,
+     "textTr": "",
+     "audio": "sfx.cine.dojo.01"
+    },
+    {
+     "id": "2",
+     "image": "cine.dojo.02",
+     "note": "Çocuk Sema ahşap kılıçla eğitimde, usta arkasında",
+     "seconds": 5,
+     "pan": 120,
+     "zoom": 0,
+     "textTr": "",
+     "audio": "sfx.cine.dojo.02"
+    },
+    {
+     "id": "3",
+     "image": "cine.dojo.03",
+     "note": "Kapıda karanlık iblis silueti",
+     "seconds": 4,
+     "pan": 0,
+     "zoom": 0.1,
+     "textTr": "",
+     "audio": "sfx.cine.dojo.03"
+    },
+    {
+     "id": "4",
+     "image": "cine.dojo.04",
+     "note": "Yanan dojo, savaşan Kenshiler",
+     "seconds": 5,
+     "pan": 80,
+     "zoom": 0.05,
+     "textTr": "",
+     "audio": "sfx.cine.dojo.04"
+    },
+    {
+     "id": "5",
+     "image": "cine.dojo.05",
+     "note": "Usta iblisi mühürler; ışık ve uğultu",
+     "seconds": 5,
+     "pan": 0,
+     "zoom": 0.15,
+     "textTr": "",
+     "audio": "sfx.cine.dojo.05"
+    },
+    {
+     "id": "6",
+     "image": "cine.dojo.06",
+     "note": "Yasak Muramasa karanlık odada",
+     "seconds": 4,
+     "pan": 0,
+     "zoom": 0.25,
+     "textTr": "",
+     "audio": "sfx.cine.dojo.06"
+    },
+    {
+     "id": "7",
+     "image": "cine.dojo.07",
+     "note": "Çocuk Sema’nın eli kılıca uzanır",
+     "seconds": 4,
+     "pan": 0,
+     "zoom": 0.15,
+     "textTr": "",
+     "audio": "sfx.cine.dojo.07"
+    },
+    {
+     "id": "8",
+     "image": "cine.dojo.08",
+     "note": "Sema büyük kılıçla yanan dojodan kaçar",
+     "seconds": 5,
+     "pan": 0,
+     "zoom": -0.2,
+     "textTr": "",
+     "audio": "sfx.cine.dojo.08"
+    }
+   ]
+  }
+ },
+ "scenes": {
+  "s00.cave": {
+   "chapter": "00 — Yol Arkadaşı",
+   "name": "Oynanabilir mağara",
+   "steps": [
+    {"do": "purse", "gold": 0, "souls": "$startSouls"},
+    {"do": "map", "id": "s00.cave1"},
+    {"do": "music", "id": "music.ch00"},
+    {"do": "title", "text": "Yol Arkadaşı", "sub": "Prolog", "seconds": 3.5},
+    {"do": "quest", "id": "q.ch00"},
+    {"do": "wait", "if": {"at": "s00.cave3"}, "label": "Mağaranın derinliğine ilerle"},
+    {"do": "music", "id": "music.boss.spriggan"},
+    {"do": "movie", "id": "cine.boss.spriggan"},
+    {"do": "spawn", "type": "boss.spriggan", "x": 820, "y": 460, "tag": "spriggan"},
+    {"do": "waitKill", "tag": "spriggan", "label": "Spriggan · savaş"},
+    {"do": "flag", "set": "boss.spriggan.down", "value": true},
+    {"do": "flag", "set": "hidden.soul.spriggan", "value": true},
+    {"do": "music", "id": null}
+   ],
+   "next": "s00.roadside"
+  },
+  "s00.roadside": {
+   "chapter": "00 — Yol Arkadaşı",
+   "name": "Yol kenarı ve sorular",
+   "steps": [
+    {"do": "map", "id": "s00.road"},
+    {"do": "say", "node": "l012"},
+    {"do": "flag", "set": "roadside.met", "value": true},
+    {"do": "movie", "id": "cine.prologue.wreck"},
+    {"do": "say", "node": "l031"},
+    {"do": "flag", "set": "arnin.with", "value": true},
+    {"do": "say", "node": "l055"},
+    {"do": "pause", "seconds": 3},
+    {"do": "say", "node": "l087"},
+    {"do": "music", "id": "music.dojo"},
+    {"do": "movie", "id": "cine.dojo"},
+    {"do": "music", "id": "music.ch00"},
+    {"do": "say", "node": "l109"}
+   ],
+   "next": "s00.village"
+  },
+  "s00.village": {
+   "chapter": "00 — Yol Arkadaşı",
+   "name": "Köy, ödül, yol arkadaşı",
+   "steps": [
+    {"do": "map", "id": "s00.village"},
+    {"do": "interact", "actor": "npc.muhtar.ch00", "label": "Muhtarla konuş"},
+    {"do": "say", "node": "l119"},
+    {"do": "say", "node": "l121"},
+    {"do": "say", "node": "l158"},
+    {"do": "flag", "set": "inn.slept", "value": false},
+    {"do": "wait", "if": "inn.slept", "label": "Handa bir gece kal"},
+    {"do": "once", "pool": ["l888", "l896", "l904"]}
+   ],
+   "next": "s01.road"
+  }
+ }
+}

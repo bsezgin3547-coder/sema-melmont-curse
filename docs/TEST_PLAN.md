@@ -44,3 +44,11 @@ Eski rig için kabul testi gerçek kaynak ve beklenen poz örnekleri geldikten s
 
 Bunlar yukarıdaki senaryoların alt kümeleridir. Özellikle gamepad donanımı, bütün görsel varyantlar, karışık ses çıkışı ve uzun süreli kare zamanı elle veya ek otomasyonla ölçülmelidir.
 | enemies.test.js | A01, B01, D01, E01 için rig dönüşümü, anahtarlı poz, olay zamanı, ekipman, uzuv, bölünme ve gömülme |
+
+## Hikâye kabul senaryoları (Görev 008)
+
+| Test | Senaryo |
+| --- | --- |
+| story_flow.test.js | Üç tam yol, her beklemede kayıt/yükleme, tek seferlik sinematik, boss ölümü, oda ücreti, ad değişkeni, sürüm 1 kayıt, Arnin gizliliği |
+| story_browser.py | Gerçek arayüzle iki isim ve iki son, kaydet ve devam et; savaş ve uzun yürüyüşler çoğunlukla F2 araçlarıyla geçilir |
+| editor_browser.py | F2 hikâye editörünün sekmeleri, taslak doğrulama, JSON indirme/yükleme, geçici test araçları |

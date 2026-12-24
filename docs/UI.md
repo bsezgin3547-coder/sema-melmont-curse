@@ -9,7 +9,7 @@ Kaynak sayfalar `reference/ui/`, oyun çıktıları `assets/ui/ui-*.png`. `pytho
 - Yeşil bar mevcut manayı gösterir (ayrı bir stamina mekaniği yoktur).
 - Adrenalin mekaniği yoktur; `p.adrenaline` tanımlanana kadar dört gösterge boş kalır.
 - Yağ eşyası yoktur; yuva 0 gösterir. Yuvalar yalnızca stok gösterir, kullanım çantadandır.
-- Altın, `p.gold` tanımlıysa (PR #8) görünür.
+- Altın hikâye modunda görünür; hikâye hedefi görevlerin altında yazılır.
 
 ## Menü, boss barı ve bildirimler
 - Oyun ekranları `ui-menu` sınıfını alır; F2 geliştirici pencereleri sade kalır.

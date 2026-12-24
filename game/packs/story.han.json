@@ -1,0 +1,1073 @@
+{
+ "schemaVersion": 1,
+ "id": "story.han",
+ "type": "pack",
+ "nodes": {
+  "inn.paid": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Odanız üst katta. İyi geceler.",
+   "textJa": "",
+   "audio": "vo.inn.paid",
+   "choices": [
+    {
+     "text": "Sabaha kadar dinlen",
+     "do": [
+      {"do": "flag", "set": "inn.slept", "value": true},
+      {"do": "flag", "set": "inn.room", "value": false},
+      {"do": "heal"}
+     ],
+     "next": "inn.morning"
+    },
+    {"text": "Daha sonra"}
+   ]
+  },
+  "inn.morning": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Sabah oldu. Umarım iyi dinlenmişsinizdir.",
+   "textJa": "",
+   "audio": "vo.inn.morning"
+  },
+  "inn.already": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Zaten bir odanız var.",
+   "textJa": "",
+   "audio": "vo.inn.already",
+   "choices": [{"text": "Odama git", "next": "inn.paid"}]
+  },
+  "l819": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Üzgünüm, hanımefendi. Paranızı tamamlamanız gerekiyor.",
+   "textJa": "",
+   "audio": "vo.l819",
+   "next": "l821"
+  },
+  "l821": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Arabada uyuyabiliriz.",
+   "textJa": "",
+   "audio": "vo.l821",
+   "next": "l823"
+  },
+  "l823": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Gerekirse.",
+   "textJa": "",
+   "audio": "vo.l823",
+   "choices": [{"text": "Arabada uyu", "do": [{"do": "flag", "set": "inn.slept", "value": true}]}, {"text": "Vazgeç"}]
+  },
+  "l805": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Bir gecelik oda istiyorum.",
+   "textJa": "",
+   "audio": "vo.l805",
+   "next": "l807",
+   "if": {"all": [{"not": "inn.room"}, {"not": "seen.inn.scene"}, "arnin.with"]},
+   "else": "inn.offer",
+   "do": [{"do": "flag", "set": "seen.inn.scene", "value": true}]
+  },
+  "l807": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Tek kişilik mi?",
+   "textJa": "",
+   "audio": "vo.l807",
+   "next": "l809"
+  },
+  "l809": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "İki kişilik.",
+   "textJa": "",
+   "audio": "vo.l809",
+   "next": "l811"
+  },
+  "l811": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Onee-san, pencere kenarında yatabilir miyim?",
+   "textJa": "",
+   "audio": "vo.l811",
+   "next": "l813"
+  },
+  "l813": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Fark etmez.",
+   "textJa": "",
+   "audio": "vo.l813",
+   "next": "l815"
+  },
+  "l815": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "On beş altın. Odanız üst katta.",
+   "textJa": "",
+   "audio": "vo.l815",
+   "choices": [
+    {
+     "text": "Odayı kirala",
+     "requires": {"gold": "$room"},
+     "do": [{"do": "take", "gold": "$room"}, {"do": "flag", "set": "inn.room", "value": true}],
+     "next": "inn.paid"
+    },
+    {"text": "Odayı kirala", "requires": {"not": {"gold": "$room"}}, "next": "l819"},
+    {"text": "Vazgeç"}
+   ]
+  },
+  "inn.offer": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Bir gecelik oda 15 altın. Çocuk için ekstra ücret istemem.",
+   "textJa": "",
+   "audio": "vo.inn.offer",
+   "if": {"not": "inn.room"},
+   "else": "inn.already",
+   "choices": [
+    {
+     "text": "Odayı kirala",
+     "requires": {"gold": "$room"},
+     "do": [{"do": "take", "gold": "$room"}, {"do": "flag", "set": "inn.room", "value": true}],
+     "next": "inn.paid"
+    },
+    {"text": "Odayı kirala", "requires": {"not": {"gold": "$room"}}, "next": "l819"},
+    {"text": "Vazgeç"}
+   ]
+  },
+  "l825": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Köydeki hayaletleri temizleyen sizmişsiniz.",
+   "textJa": "",
+   "audio": "vo.l825",
+   "next": "l827",
+   "if": {"quest": "q.ch02"},
+   "else": "l805"
+  },
+  "l827": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Öyle.",
+   "textJa": "",
+   "audio": "vo.l827",
+   "next": "l829"
+  },
+  "l829": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Bu gecelik oda bizden olsun.",
+   "textJa": "",
+   "audio": "vo.l829",
+   "choices": [
+    {
+     "text": "Sabaha kadar dinlen",
+     "do": [
+      {"do": "flag", "set": "inn.slept", "value": true},
+      {"do": "flag", "set": "inn.room", "value": false},
+      {"do": "heal"}
+     ],
+     "next": "inn.morning"
+    },
+    {"text": "Daha sonra"}
+   ]
+  },
+  "l833": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Ne var?",
+   "textJa": "",
+   "audio": "vo.l833",
+   "next": "l835"
+  },
+  "l835": {
+   "speaker": "Garson",
+   "speakerId": "waiter",
+   "emotion": "normal",
+   "portrait": "portrait.waiter.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Sıcak çorba, ekmek ve et yahnisi.",
+   "textJa": "",
+   "audio": "vo.l835",
+   "next": "l837"
+  },
+  "l837": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Hepsinden alabilir miyiz?",
+   "textJa": "",
+   "audio": "vo.l837",
+   "next": "l839"
+  },
+  "l839": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Hayır.",
+   "textJa": "",
+   "audio": "vo.l839"
+  },
+  "inn.travellers": {
+   "speaker": "",
+   "speakerId": "note",
+   "textTr": "Arnin’in tarif ettiği kişileri görmemiş.",
+   "textJa": "",
+   "audio": ""
+  },
+  "inn.default": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Buralarda geceleri dışarı çıkmamanızı tavsiye ederim. Son zamanlarda tuhaf şeyler oluyor.",
+   "textJa": "",
+   "audio": "vo.inn.default"
+  },
+  "l851": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Neden bu kadar boş burası?",
+   "textJa": "",
+   "audio": "vo.l851",
+   "next": "l853"
+  },
+  "l853": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Eskiden yer bulamazdınız. Şimdi insanlar evlerinden çıkmaya korkuyor.",
+   "textJa": "",
+   "audio": "vo.l853",
+   "next": "l855"
+  },
+  "l855": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Hekim yüzünden mi?",
+   "textJa": "",
+   "audio": "vo.l855",
+   "next": "l857"
+  },
+  "l857": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Öldüğünden beri hiçbir şey eskisi gibi değil.",
+   "textJa": "",
+   "audio": "vo.l857"
+  },
+  "l859": {
+   "speaker": "Garson",
+   "speakerId": "waiter",
+   "emotion": "normal",
+   "portrait": "portrait.waiter.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Çocuğunuzu bataklıktan uzak tutun.",
+   "textJa": "",
+   "audio": "vo.l859",
+   "next": "l861"
+  },
+  "l861": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Benim çocuğum değil.",
+   "textJa": "",
+   "audio": "vo.l861",
+   "next": "l863"
+  },
+  "l863": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Ablam!",
+   "textJa": "",
+   "audio": "vo.l863",
+   "next": "l865"
+  },
+  "l865": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "O da değil.",
+   "textJa": "",
+   "audio": "vo.l865"
+  },
+  "l867": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "İlk kez mi başkente geliyorsunuz?",
+   "textJa": "",
+   "audio": "vo.l867",
+   "next": "l869"
+  },
+  "l869": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Evet.",
+   "textJa": "",
+   "audio": "vo.l869",
+   "next": "l871"
+  },
+  "l871": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Cüzdanınıza dikkat edin. Burada hayaletlerden daha tehlikeli şeyler var.",
+   "textJa": "",
+   "audio": "vo.l871",
+   "next": "l873"
+  },
+  "l873": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Vergi memurları mı?",
+   "textJa": "",
+   "audio": "vo.l873",
+   "next": "l875"
+  },
+  "l875": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Onlar da dahil.",
+   "textJa": "",
+   "audio": "vo.l875"
+  },
+  "l877": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Katedraldeki kadını duydun mu?",
+   "textJa": "",
+   "audio": "vo.l877",
+   "next": "l879"
+  },
+  "l879": {
+   "speaker": "Garson",
+   "speakerId": "waiter",
+   "emotion": "normal",
+   "portrait": "portrait.waiter.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Her gece duyuyoruz.",
+   "textJa": "",
+   "audio": "vo.l879",
+   "next": "l881"
+  },
+  "l881": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Hiç susmuyor mu?",
+   "textJa": "",
+   "audio": "vo.l881",
+   "next": "l883"
+  },
+  "l883": {
+   "speaker": "Garson",
+   "speakerId": "waiter",
+   "emotion": "normal",
+   "portrait": "portrait.waiter.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Bazen. Ama sonra yeniden başlıyor.",
+   "textJa": "",
+   "audio": "vo.l883",
+   "next": "l885"
+  },
+  "l885": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Anladım.",
+   "textJa": "",
+   "audio": "vo.l885"
+  },
+  "l888": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Onee-san, tatlı alabilir miyiz?",
+   "textJa": "",
+   "audio": "vo.l888",
+   "next": "l890"
+  },
+  "l890": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Önce yemeğini bitir.",
+   "textJa": "",
+   "audio": "vo.l890",
+   "next": "l892"
+  },
+  "l892": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Bitirdim.",
+   "textJa": "",
+   "audio": "vo.l892",
+   "next": "l894"
+  },
+  "l894": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "O benim tabağımdı.",
+   "textJa": "",
+   "audio": "vo.l894"
+  },
+  "l896": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Onee-san, horluyor musun?",
+   "textJa": "",
+   "audio": "vo.l896",
+   "next": "l898"
+  },
+  "l898": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Hayır.",
+   "textJa": "",
+   "audio": "vo.l898",
+   "next": "l900"
+  },
+  "l900": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Dün gece horluyordun.",
+   "textJa": "",
+   "audio": "vo.l900",
+   "next": "l902"
+  },
+  "l902": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Dün gece uyumuyordun demek.",
+   "textJa": "",
+   "audio": "vo.l902"
+  },
+  "l904": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Çok paramız var mı?",
+   "textJa": "",
+   "audio": "vo.l904",
+   "next": "l906"
+  },
+  "l906": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Param var.",
+   "textJa": "",
+   "audio": "vo.l906",
+   "next": "l908"
+  },
+  "l908": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Ama beraber çalışıyoruz.",
+   "textJa": "",
+   "audio": "vo.l908",
+   "next": "l910"
+  },
+  "l910": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "Sen ne iş yapıyorsun?",
+   "textJa": "",
+   "audio": "vo.l910",
+   "next": "l912"
+  },
+  "l912": {
+   "speaker": "Arnin",
+   "speakerId": "arnin",
+   "emotion": "normal",
+   "portrait": "portrait.arnin.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Moral veriyorum!",
+   "textJa": "",
+   "audio": "vo.l912",
+   "next": "l914"
+  },
+  "l914": {
+   "speaker": "{name}",
+   "speakerId": "sema",
+   "emotion": "normal",
+   "portrait": "portrait.sema.normal",
+   "side": "right",
+   "facing": "left",
+   "textTr": "O zaman maaşından kesmem gerekecek.",
+   "textJa": "",
+   "audio": "vo.l914"
+  },
+  "inn.prologue.info": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Yakındaki mağaralarda yaratıklar var.",
+   "textJa": "",
+   "audio": "vo.inn.prologue.info",
+   "next": "inn.default"
+  },
+  "inn.prologue.heard": {
+   "speaker": "",
+   "speakerId": "note",
+   "textTr": "Arnin’in tarif ettiği kişileri görmemiş.",
+   "textJa": "",
+   "audio": ""
+  },
+  "inn.prologue.menu": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Hoş geldiniz, yolcu. Nasıl yardımcı olabilirim?",
+   "textJa": "",
+   "audio": "vo.inn.prologue.menu",
+   "choices": [
+    {"text": "Oda kiralamak istiyorum.", "next": "l805"},
+    {"text": "Bölge hakkında ne biliyorsun?", "next": "inn.prologue.info"},
+    {"text": "Buralarda iş var mı?", "next": "inn.prologue.work"},
+    {"text": "Görüşürüz.", "next": "inn.prologue.bye"}
+   ]
+  },
+  "inn.prologue.work": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Köyün muhtarıyla konuşun. Sizin gibi birini arıyordu.",
+   "textJa": "",
+   "audio": "vo.inn.prologue.work"
+  },
+  "inn.prologue.bye": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Yolunuz açık olsun.",
+   "textJa": "",
+   "audio": "vo.inn.prologue.bye"
+  },
+  "inn.prologue.waiter": {
+   "speaker": "Garson",
+   "speakerId": "waiter",
+   "emotion": "normal",
+   "portrait": "portrait.waiter.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Hoş geldiniz. Yiyecek bir şeyler ister misiniz?",
+   "textJa": "",
+   "audio": "vo.inn.prologue.waiter",
+   "choices": [
+    {"text": "Yiyecek bir şeyler istiyorum", "next": "l833"},
+    {"text": "Buralarda neler oluyor?", "next": "inn.prologue.news"},
+    {"text": "Başka yolcular gördün mü?", "next": "inn.prologue.heard"},
+    {"text": "Şimdilik bir şey istemiyorum"}
+   ]
+  },
+  "inn.prologue.news": {
+   "speaker": "Garson",
+   "speakerId": "waiter",
+   "emotion": "normal",
+   "portrait": "portrait.waiter.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Yakındaki mağaralarda yaratıklar var.",
+   "textJa": "",
+   "audio": "vo.inn.prologue.news"
+  },
+  "inn.plague.info": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Salgından beri müşteri sayısı azalmış.",
+   "textJa": "",
+   "audio": "vo.inn.plague.info",
+   "next": "l851"
+  },
+  "inn.plague.heard": {
+   "speaker": "Garson",
+   "speakerId": "waiter",
+   "emotion": "normal",
+   "portrait": "portrait.waiter.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Geceleri eski tedavi merkezinden sesler geliyor.",
+   "textJa": "",
+   "audio": "vo.inn.plague.heard"
+  },
+  "inn.plague.menu": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Hoş geldiniz, yolcu. Nasıl yardımcı olabilirim?",
+   "textJa": "",
+   "audio": "vo.inn.plague.menu",
+   "choices": [
+    {"text": "Oda kiralamak istiyorum.", "next": "l805"},
+    {"text": "Bölge hakkında ne biliyorsun?", "next": "inn.plague.info"},
+    {"text": "Buralarda iş var mı?", "next": "inn.plague.work"},
+    {"text": "Görüşürüz.", "next": "inn.plague.bye"}
+   ]
+  },
+  "inn.plague.work": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Köyün muhtarıyla konuşun. Sizin gibi birini arıyordu.",
+   "textJa": "",
+   "audio": "vo.inn.plague.work"
+  },
+  "inn.plague.bye": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Yolunuz açık olsun.",
+   "textJa": "",
+   "audio": "vo.inn.plague.bye"
+  },
+  "inn.plague.waiter": {
+   "speaker": "Garson",
+   "speakerId": "waiter",
+   "emotion": "normal",
+   "portrait": "portrait.waiter.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Hoş geldiniz. Yiyecek bir şeyler ister misiniz?",
+   "textJa": "",
+   "audio": "vo.inn.plague.waiter",
+   "choices": [
+    {"text": "Yiyecek bir şeyler istiyorum", "next": "l833"},
+    {"text": "Buralarda neler oluyor?", "next": "inn.plague.heard"},
+    {"text": "Şimdilik bir şey istemiyorum"}
+   ]
+  },
+  "inn.swamp.info": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Bataklıkta çok sayıda insan kaybolmuş.",
+   "textJa": "",
+   "audio": "vo.inn.swamp.info"
+  },
+  "inn.swamp.heard": {
+   "speaker": "Garson",
+   "speakerId": "waiter",
+   "emotion": "normal",
+   "portrait": "portrait.waiter.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "İnsanlar ölmüş yakınlarının seslerini duyuyor.",
+   "textJa": "",
+   "audio": "vo.inn.swamp.heard",
+   "next": "l859"
+  },
+  "inn.swamp.menu": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Hoş geldiniz, yolcu. Nasıl yardımcı olabilirim?",
+   "textJa": "",
+   "audio": "vo.inn.swamp.menu",
+   "choices": [
+    {"text": "Oda kiralamak istiyorum.", "next": "l825"},
+    {"text": "Bölge hakkında ne biliyorsun?", "next": "inn.swamp.info"},
+    {"text": "Görüşürüz.", "next": "inn.swamp.bye"}
+   ]
+  },
+  "inn.swamp.bye": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Yolunuz açık olsun.",
+   "textJa": "",
+   "audio": "vo.inn.swamp.bye"
+  },
+  "inn.swamp.waiter": {
+   "speaker": "Garson",
+   "speakerId": "waiter",
+   "emotion": "normal",
+   "portrait": "portrait.waiter.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Hoş geldiniz. Yiyecek bir şeyler ister misiniz?",
+   "textJa": "",
+   "audio": "vo.inn.swamp.waiter",
+   "choices": [
+    {"text": "Yiyecek bir şeyler istiyorum", "next": "l833"},
+    {"text": "Buralarda neler oluyor?", "next": "inn.swamp.heard"},
+    {"text": "Şimdilik bir şey istemiyorum"}
+   ]
+  },
+  "inn.capital.info": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Kraliçe bir hayalet avcısı arıyor.",
+   "textJa": "",
+   "audio": "vo.inn.capital.info",
+   "next": "l867"
+  },
+  "inn.capital.heard": {
+   "speaker": "Garson",
+   "speakerId": "waiter",
+   "emotion": "normal",
+   "portrait": "portrait.waiter.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Eski general hakkında söylentiler var.",
+   "textJa": "",
+   "audio": "vo.inn.capital.heard"
+  },
+  "inn.capital.menu": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Hoş geldiniz, yolcu. Nasıl yardımcı olabilirim?",
+   "textJa": "",
+   "audio": "vo.inn.capital.menu",
+   "choices": [
+    {"text": "Oda kiralamak istiyorum.", "next": "l805"},
+    {"text": "Bölge hakkında ne biliyorsun?", "next": "inn.capital.info"},
+    {"text": "Buralarda iş var mı?", "next": "inn.capital.work"},
+    {"text": "Görüşürüz.", "next": "inn.capital.bye"}
+   ]
+  },
+  "inn.capital.work": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Kraliçe bir hayalet avcısı arıyor.",
+   "textJa": "",
+   "audio": "vo.inn.capital.work"
+  },
+  "inn.capital.bye": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Yolunuz açık olsun.",
+   "textJa": "",
+   "audio": "vo.inn.capital.bye"
+  },
+  "inn.capital.waiter": {
+   "speaker": "Garson",
+   "speakerId": "waiter",
+   "emotion": "normal",
+   "portrait": "portrait.waiter.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Hoş geldiniz. Yiyecek bir şeyler ister misiniz?",
+   "textJa": "",
+   "audio": "vo.inn.capital.waiter",
+   "choices": [
+    {"text": "Yiyecek bir şeyler istiyorum", "next": "l833"},
+    {"text": "Buralarda neler oluyor?", "next": "inn.capital.heard"},
+    {"text": "Şimdilik bir şey istemiyorum"}
+   ]
+  },
+  "inn.cathedral.info": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Katedral yıllardır kapalı.",
+   "textJa": "",
+   "audio": "vo.inn.cathedral.info"
+  },
+  "inn.cathedral.heard": {
+   "speaker": "Garson",
+   "speakerId": "waiter",
+   "emotion": "normal",
+   "portrait": "portrait.waiter.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Geceleri ağlayan bir kadın duyuluyor.",
+   "textJa": "",
+   "audio": "vo.inn.cathedral.heard",
+   "next": "l877"
+  },
+  "inn.cathedral.menu": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Hoş geldiniz, yolcu. Nasıl yardımcı olabilirim?",
+   "textJa": "",
+   "audio": "vo.inn.cathedral.menu",
+   "choices": [
+    {"text": "Oda kiralamak istiyorum.", "next": "l805"},
+    {"text": "Bölge hakkında ne biliyorsun?", "next": "inn.cathedral.info"},
+    {"text": "Görüşürüz.", "next": "inn.cathedral.bye"}
+   ]
+  },
+  "inn.cathedral.bye": {
+   "speaker": "Hancı",
+   "speakerId": "innkeeper",
+   "emotion": "normal",
+   "portrait": "portrait.innkeeper.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Yolunuz açık olsun.",
+   "textJa": "",
+   "audio": "vo.inn.cathedral.bye"
+  },
+  "inn.cathedral.waiter": {
+   "speaker": "Garson",
+   "speakerId": "waiter",
+   "emotion": "normal",
+   "portrait": "portrait.waiter.normal",
+   "side": "left",
+   "facing": "right",
+   "textTr": "Hoş geldiniz. Yiyecek bir şeyler ister misiniz?",
+   "textJa": "",
+   "audio": "vo.inn.cathedral.waiter",
+   "choices": [
+    {"text": "Yiyecek bir şeyler istiyorum", "next": "l833"},
+    {"text": "Buralarda neler oluyor?", "next": "inn.cathedral.heard"},
+    {"text": "Şimdilik bir şey istemiyorum"}
+   ]
+  }
+ },
+ "types": {
+  "npc.inn.prologue": {"role": "npc", "name": "Hancı", "color": "#e2ab68", "hp": 1, "speed": 0, "dialogue": "inn.prologue.menu"},
+  "npc.waiter.prologue": {"role": "npc", "name": "Garson", "color": "#c98f7a", "hp": 1, "speed": 0, "dialogue": "inn.prologue.waiter"},
+  "npc.inn.plague": {"role": "npc", "name": "Hancı", "color": "#e2ab68", "hp": 1, "speed": 0, "dialogue": "inn.plague.menu"},
+  "npc.waiter.plague": {"role": "npc", "name": "Garson", "color": "#c98f7a", "hp": 1, "speed": 0, "dialogue": "inn.plague.waiter"},
+  "npc.inn.swamp": {"role": "npc", "name": "Hancı", "color": "#e2ab68", "hp": 1, "speed": 0, "dialogue": "inn.swamp.menu"},
+  "npc.waiter.swamp": {"role": "npc", "name": "Garson", "color": "#c98f7a", "hp": 1, "speed": 0, "dialogue": "inn.swamp.waiter"},
+  "npc.inn.capital": {"role": "npc", "name": "Hancı", "color": "#e2ab68", "hp": 1, "speed": 0, "dialogue": "inn.capital.menu"},
+  "npc.waiter.capital": {"role": "npc", "name": "Garson", "color": "#c98f7a", "hp": 1, "speed": 0, "dialogue": "inn.capital.waiter"},
+  "npc.inn.cathedral": {"role": "npc", "name": "Hancı", "color": "#e2ab68", "hp": 1, "speed": 0, "dialogue": "inn.cathedral.menu"},
+  "npc.waiter.cathedral": {"role": "npc", "name": "Garson", "color": "#c98f7a", "hp": 1, "speed": 0, "dialogue": "inn.cathedral.waiter"}
+ }
+}
