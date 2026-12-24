@@ -1,6 +1,7 @@
 import { el, field, select } from "../engine/ui.js";
-import { spin, cost, learn, useItem } from "../engine/rpg.js";
+import { useItem } from "../engine/rpg.js";
 import { heroNames } from "../engine/condition.js";
+import { growth } from "./growth.js";
 import { dialogue } from "./dialogue.js";
 import { save, decode } from "../engine/save.js";
 import { actions } from "../engine/input.js";
@@ -117,8 +118,12 @@ export function menus(app) {
   app.inventory = () => {
     let { s } = app,
       { rpg: r, data: d } = s,
-      w = r.wheel,
       box = screen("Çanta · " + s.p.souls + " ruh");
+    box.classList.add("ui-growth");
+    growth(box, app, (focus) => {
+      app.inventory();
+      dialog.querySelector('[data-key="' + focus + '"]')?.focus();
+    });
     let act = (name, f, off) => {
       const b = button(box, name, () => {
         f();
@@ -137,29 +142,6 @@ export function menus(app) {
       );
       b.classList.add("ui-item", a.heal ? "ui-potion" : a.minutes ? "ui-purify" : "ui-gear");
     }
-    el(box, "h3", "Perk ağacı");
-    for (let [k, a] of Object.entries(d.perks))
-      act(
-        (r.perks.includes(k) ? "✓ " : "") +
-          a.name +
-          " · " +
-          a.price +
-          (a.requires ? " ← " + d.perks[a.requires].name : ""),
-        () => learn(s, k),
-        !r.perks.includes(k) && (s.p.souls < a.price || (a.requires && !r.perks.includes(a.requires))),
-      );
-    el(
-      box,
-      "h3",
-      "Ruh çarkı · " + w.xp + " XP · " + Math.ceil(w.seconds) + " sn koruma",
-    );
-    for (let a of w.positive)
-      act(
-        (a.lock ? "🔒 " : "◇ ") + a.stat + " +" + a.value,
-        () => (a.lock = !a.lock),
-      );
-    el(box, "p", w.negative.map((a) => a.stat + " " + a.value).join(" / "));
-    act("Çevir · " + cost(s), () => spin(s), s.p.souls < cost(s));
   };
   async function fullscreen() {
     try {

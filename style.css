@@ -280,3 +280,59 @@ dialog.ui-menu::backdrop { background: #07051273; }
 .talk-panel .stage { font-style: italic; color: #cdbbb0; }
 
 dialog:has(.story-mark) * { text-transform: none; }
+
+/* Character growth: perk tree on the left, the half wheel on the right. */
+dialog.ui-menu.ui-growth { width: min(64em, 98vw); max-height: 96vh; }
+.growth { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1em; }
+.perk-tree { position: relative; }
+.perk { position: absolute; width: 8.5em; margin-left: -4.25em; display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.15; }
+.ui-menu .perk button {
+  width: 4.6em;
+  height: 4.6em;
+  min-height: 0;
+  margin: 0 0 0.15em;
+  padding: 0;
+  border: 0;
+  border-image: none;
+  background: url(/assets/ui/ui-node-open.png) center / contain no-repeat;
+  font: 1em Georgia, serif;
+  z-index: 1;
+}
+.ui-menu .perk button span { font-size: 1.6em; }
+.ui-menu .perk button img { width: 55%; }
+.ui-menu .perk.locked button { background-image: url(/assets/ui/ui-node-locked.png); color: #77727a; }
+.ui-menu .perk.learned button { background-image: url(/assets/ui/ui-node-learned.png); color: #ffd98a; }
+.ui-menu .perk.short button { color: #9a8f98; }
+.ui-menu .perk button:hover,
+.ui-menu .perk button:focus-visible {
+  border-image: none;
+  background: url(/assets/ui/ui-node-selected.png) center / 114% no-repeat;
+}
+.ui-menu .perk button:focus-visible::after { display: none; }
+.perk small { margin: 0; font-size: 0.7em; min-height: 1em; }
+.perk em { font-size: 0.8em; color: #bfa98f; font-style: normal; }
+.link { position: absolute; }
+.link.v { width: 0.5em; margin-left: -0.25em; background: url(/assets/ui/ui-link-off-v.png) center / 100% 100% no-repeat; }
+.link.h { height: 0.5em; background: url(/assets/ui/ui-link-off.png) center / 100% 100% no-repeat; }
+.link.v.on { width: 0.9em; margin-left: -0.45em; background-image: url(/assets/ui/ui-link-on-v.png); }
+.link.h.on { height: 0.9em; margin-top: -0.2em; background-image: url(/assets/ui/ui-link-on.png); }
+.perk-detail { min-height: 2.8em; margin-top: 0.6em; color: #e8d3b4; }
+.growth-wheel { display: grid; grid-template-columns: 10.5em minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: center; }
+.growth-wheel h3 { grid-column: 1 / -1; text-align: right; }
+.growth-wheel canvas { grid-area: 2 / 2; }
+dialog.ui-menu .growth-wheel canvas { justify-self: end; width: auto; height: auto; max-width: 100%; max-height: min(30em, 58vh); margin: 0 -8px 0 0; }
+.wheel-side { grid-area: 2 / 1; display: flex; flex-direction: column; align-items: stretch; }
+.ui-growth h2 { font-size: 1.5em; padding-bottom: 36px; }
+.ui-growth h3 { margin: 0.5em 0; }
+dialog.ui-menu .growth-wheel canvas { justify-self: end; width: auto; height: auto; max-width: 100%; max-height: min(30em, 58vh); margin: 0 -8px 0 0; }
+.wheel-slots { display: flex; flex-direction: column; }
+.wheel-slots .bad { color: #ffc2ba; }
+.ui-menu button[aria-disabled="true"] { cursor: default; }
+.ui-menu .wheel-spin[aria-disabled="true"] { border-image: url(/assets/ui/ui-button-disabled.png) 22 fill / 10px stretch; color: #8f8790; }
+.growth-wheel small { display: block; text-transform: none; letter-spacing: 0; text-align: center; }
+@media (max-width: 760px) { .growth { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .growth-wheel { grid-template-columns: 1fr; }
+  .growth-wheel canvas { grid-area: 2 / 1; }
+  .wheel-side { grid-area: 3 / 1; }
+}
