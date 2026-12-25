@@ -17,6 +17,7 @@ with sync_playwright() as pw:
     page.wait_for_selector("#pause")
     page.keyboard.press("F2")
     page.get_by_role("button", name="Lacrimosa savaş testi", exact=True).click()
+    page.get_by_label("Başlangıçta boss AI açık").uncheck()
     page.get_by_role("button", name="Karşılaşmayı başlat").click()
     page.wait_for_function("testApp.s.encounter && !testApp.loading.active")
     x = page.evaluate("testApp.s.p.x")
@@ -25,8 +26,9 @@ with sync_playwright() as pw:
     page.keyboard.up("KeyD")
     page.keyboard.press("F2")
     page.get_by_role("button", name="Lacrimosa savaş testi", exact=True).click()
-    page.get_by_role("button", name="Boss AI açık").click()
+    assert page.get_by_role("button", name="Boss AI kapalı").is_visible()
     page.get_by_role("button", name="Yakalama kolu", exact=True).click()
+    assert not page.locator("dialog").is_visible(), page.locator("dialog").inner_text()
     page.wait_for_function("testApp.s.encounter.captor", timeout=9000)
     # Direct the gameplay inputs at the field after leaving the developer dialog.
     page.get_by_label("Oyun alanı").click(position={"x": 300, "y": 250})

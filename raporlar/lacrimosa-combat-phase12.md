@@ -4,7 +4,7 @@
 
 ## Oynanış ve test paneli
 
-Sandbox'ta F2 → **Lacrimosa savaş testi** → **Karşılaşmayı başlat**. Lacrimosa düz zeminli test avlusunda sabit durur. Oyuncu mevcut kılıç, kırbaç, mermi, hareket ve kaçınma kontrollerini kullanır. F2’den karşılaşma sıfırlanabilir, faz ve can değiştirilebilir, çağrılar tetiklenebilir, AI ve hitbox/anchor çizimi açılabilir. Elle çağrıda da faz ve aktif el sınırı geçerlidir. Kontrollü deneme için AI kapatılabilir.
+Sandbox'ta F2 → **Lacrimosa savaş testi** → **Karşılaşmayı başlat**. Lacrimosa düz zeminli test avlusunda sabit durur. Oyuncu mevcut kılıç, kırbaç, mermi, hareket ve kaçınma kontrollerini kullanır. F2’den karşılaşma sıfırlanabilir, faz ve can değiştirilebilir, çağrılar tetiklenebilir, AI ve hitbox/anchor çizimi açılabilir. Elle çağrıda da faz ve aktif el sınırı geçerlidir. Kontrollü deneme için AI başlatmadan önce de kapatılabilir. İlk CI koşularında otomatik saldırı ile elle çağrı çakışınca panel açık kalmıştı. Chromium senaryosu artık karşılaşmaya AI kapalı girer ve çağrının kabul edilip panelin kapandığını doğrular.
 
 Ana gövdenin çağrı animasyonundaki command marker'ı elleri çıkarır. Normal el uyarının ardından sırayla vurur veya savurur. Darbe yalnız impact anında değerlendirilir. Kafesin iki tarafının ayrı canı vardır. İkisi de kapandığında gövde korunur. Bir taraf kırılırsa koruma aynı anda kalkar. Kapalı kalma süresi dolunca kafes açılır ve çekilir.
 

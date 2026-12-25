@@ -4,13 +4,16 @@ import { startEncounter } from "../game/lacrimosa-combat.js";
 export function combatPanel(app) {
   const box = app.open("Lacrimosa · Savaş testi"),
     fight = app.s.encounter;
+  const startAI = el(el(box, "label", "Başlangıçta boss AI açık "), "input");
+  startAI.type = "checkbox";
+  startAI.checked = fight?.ai ?? true;
   el(
     box,
     "button",
     fight ? "Karşılaşmayı sıfırla" : "Karşılaşmayı başlat",
     () => {
       if (app.s.story) app.reset(app.data);
-      startEncounter(app.s);
+      startEncounter(app.s).ai = startAI.checked;
       app.close();
     },
   );
