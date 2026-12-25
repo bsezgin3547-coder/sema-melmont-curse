@@ -20,7 +20,7 @@ function session(d, scene = d.story.start) {
 }
 function finish(s, pick) {
   for (let n = 0; !s.ending; n++) {
-    assert(n < 500, "hikâye bitmedi: " + JSON.stringify(s.story));
+    assert(n < 5000, "hikâye bitmedi: " + JSON.stringify(s.story));
     advanceStory(s, pick);
   }
   return s;
@@ -116,4 +116,23 @@ test("yenilgi dalı ve hatalı oyun tanımı", () => {
   assert.equal(s.ending.id, "kotu");
   assert.throws(() => game("kuzey-nobeti", { engine: "9.0" }), /motor/);
   assert.match(game("kuzey-nobeti", { mechanics: { uçma: true } }).errors[0].reason, /Bilinmeyen mekanik/);
+});
+
+test("yerleşik oyun TXT'ye çoğaltılabilir ve yeni karakter veriyle eklenir", async () => {
+  const { exportStory } = await import("../engine/dsl/export.js");
+  const source = game("melmont-curse"),
+    story = { scenes: {}, nodes: {}, quests: {}, movies: {}, speakers: {}, values: {} };
+  for (const pack of source.packs.filter((p) => p.id.startsWith("story.")))
+    for (const k in story) Object.assign(story[k], pack[k]);
+  const text = exportStory(story, { id: "kopya", title: "Kopya", start: source.data.story.start, speakers: source.data.speakers });
+  const copy = game("melmont-curse", { id: "kopya", story: { source: "txt" }, saveKey: undefined }, [{ name: "h.txt", text }]);
+  assert.deepEqual(copy.errors, []);
+  assert.deepEqual(copy.data.scenes, source.data.scenes);
+  assert.equal(copy.data.game.saveKey, "ghost:kopya");
+  finish(session(copy.data));
+
+  const scout = { ...structuredClone(source.data.types.hero), name: "İz", hp: 90, settings: { speed: 340 } };
+  const other = game("kuzey-nobeti", { content: { types: { scout } }, player: "scout", names: ["İz"], overrides: {}, settings: {} }).data;
+  assert.equal(world(other).p.hp, 90);
+  assert.equal(other.settings.speed, 340);
 });

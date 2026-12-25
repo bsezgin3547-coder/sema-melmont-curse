@@ -59,7 +59,7 @@ if (development) {
   fs.copyFileSync("tools/static-voice.js", dest + "/editor/voice.js");
 } else {
   code = src.replace(
-    /await import\(["']\.\/editor\/panel.js["']\)\.then\([^;]+;/,
+    /await import\(["']\.\/editor\/[\w-]+\.js["']\)\.then\([^;]+;/g,
     "",
   );
   if (src === code || code.includes("editor/"))

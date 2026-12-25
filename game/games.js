@@ -1,6 +1,6 @@
 // Finds the games (built in or made in the browser) and composes the one to run.
 import { compose } from "../engine/game.js";
-import { loadGames } from "../engine/store.js";
+import { merge } from "../engine/packs.js";
 
 const json = async (path) => {
   const r = await fetch("/" + path);
@@ -13,12 +13,11 @@ export async function library(list) {
   return { project: await json("game/project.json"), packs, meta: await json("game/library.json") };
 }
 
-export async function builtinGames(list) {
+export async function builtinGames() {
   const index = await json("game/games/index.json");
   const games = [];
   for (const id of index.games) {
     const dir = "game/games/" + id + "/";
-    if (!list.some((a) => a.path === dir + "game.json")) continue; // not part of this build
     const manifest = await json(dir + "game.json");
     const files = await Promise.all(
       (manifest.story.files ?? []).map(async (name) => ({ name, text: await (await fetch("/" + dir + name)).text() })),
@@ -28,16 +27,20 @@ export async function builtinGames(list) {
   return { games, fallback: index.default };
 }
 
-// manage = the developer build, where browser-made games are playable too.
-export async function openGame(list, id, manage) {
+// extra = browser-made games, offered by the developer build only.
+export async function openGame(list, id, extra = []) {
   const lib = await library(list),
-    { games, fallback } = await builtinGames(list);
-  if (manage) games.push(...(await loadGames().catch(() => [])));
+    { games, fallback } = await builtinGames();
+  games.push(...extra.filter((e) => !games.some((g) => g.id === e.id)));
   const wanted = games.find((g) => g.id === (id ?? fallback)),
     record = wanted ?? games.find((g) => g.id === fallback) ?? games[0];
   const audio = list.filter((a) => a.type === "music").map((a) => a.id);
   const build = (game) => compose({ ...lib, meta: { ...lib.meta, music: audio }, manifest: game.manifest, files: game.files });
-  const result = build(record);
-  if (!result.data) throw Error(record.id + " · " + result.errors.map((e) => e.reason).join(" · "));
-  return { lib, games, record, result, build, missing: id && !wanted ? id : null };
+  let current = record,
+    result = build(current);
+  // A broken browser game never blocks the default one.
+  if (!result.data && !current.builtin) result = build((current = games.find((g) => g.id === fallback) ?? games[0]));
+  if (!result.data) throw Error(current.id + " · " + result.errors.map((e) => e.reason).join(" · "));
+  lib.data = merge(lib.project, lib.packs);
+  return { lib, games, record: current, result, build };
 }

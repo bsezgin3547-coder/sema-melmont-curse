@@ -75,7 +75,7 @@ export async function soundtrack(app, list, own) {
       }
       // Story and map music ids still play when an audio asset carries that name.
       if (!tracks.length && !app.inMenu) {
-        const old = list.find((a) => a.type === "audio" && a.id === (s.music ?? s.map.music));
+        const old = list.find((a) => (a.type === "audio" || a.type === "music") && a.id === (s.music ?? s.map.music));
         if (old) tracks = [old.path];
       }
       const { main, music: group } = app.mixer.levels;

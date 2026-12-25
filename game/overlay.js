@@ -1,4 +1,5 @@
 // Boss bar, passing notices, the interaction prompt and buff/debuff marks.
+import { has } from "../engine/features.js";
 import { drawBar, ease, slice3 } from "./bar.js";
 import { keyName } from "./keys.js";
 import { text, icon, clock } from "./hud.js";
@@ -94,7 +95,7 @@ export function overlay(app, dt, label, hint) {
   c.save();
   c.scale(scale, scale);
 
-  effects(s.rpg.wheel).forEach((a, i) => {
+  (has(s.data, "wheel") ? effects(s.rpg.wheel) : []).forEach((a, i) => {
     const x = 122 + i * 74;
     c.globalAlpha = a.paused ? 0.4 : 1;
     icon(c, media, a.good ? "ui-up" : "ui-down", x, 123, 13, a.good ? "#4f9a6a" : "#b54a42");

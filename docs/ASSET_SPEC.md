@@ -119,3 +119,20 @@ Sema için yaklaşık 163 cm boyun dünya karşılığı mevcut 60 piksel yükse
 `tools/convert-rig.js <ölçek> <rigKimliği>=<klasör>/rig.json` komutu, rig ile aynı dizindeki `animations/*.json` dosyalarını okuyup PNG parçalarını manifest kimliklerine bağlar. `pivotTracks` yerel tuval koordinatlarında çalışır. Easing her anahtarın çıkışına uygulanır. Kemik dönüşümü üst kemiğin matrisini, mutlak pivotu ve flip eksenini içerir. `worldAnchor(rig, pose, name, placement)` sonucu verilen yerleştirme matrisinin koordinat sistemindedir. Oyun dünyası koordinatları için kamera uygulanmadan önceki matrisi kullanın.
 
 `marker` eventleri kaynak adını ve saniye cinsinden zamanını taşır. Klip sonuna denk gelen marker da iletilir. `hideBones` doğrudan belirtilen kemiğin parçalarını gizler, çocuklarının pozunu korur. `groundClip` ve `clipMinX` tuval uzayında kırpılır. `front` ile öne taşınan parçalar ayrıca klibin `groundY` sınırına tabidir.
+
+## Oyun manifesti (`game/games/<id>/game.json`)
+
+| Alan | Açıklama |
+| --- | --- |
+| `schemaVersion: 1`, `type: "game"` | zorunlu |
+| `id`, `title`, `description`, `version`, `cover` | kimlik ve tanıtım; `cover` görsel kimliği ya da `data:image/` |
+| `engine` | gereken en düşük motor sürümü (şimdi 1.1) |
+| `story` | `{ "source": "packs" }` ya da `{ "source": "txt", "files": [...], "start"? }` |
+| `player`, `names`, `startMap`, `startGold`, `inventory` | başlangıç |
+| `mechanics` | `{ "mask": false }`; yazılmayan açık. Liste: `engine/features.js` |
+| `settings`, `overrides`, `content` | hareket ayarları; kütüphane kaydını bu oyun için değiştirme; oyuna özel yeni kayıtlar |
+| `ui`, `music`, `loading`, `saveKey` | bitiş başlığı/sandbox; `music.json` ve `loading.json` üzerine yazma; kayıt alanı |
+
+Oynanabilir tip `hud: { portrait, mask, crop, maskCrop }` ve `settings` alabilir. Yeni komutlar: `encounter`, `item`, `var`; `waitKill.lose`; koşul `{ "var": ["ad", ">=", 2] }`; seçim `goto`.
+
+Kabul: Melmont birleşik verisi eskisiyle aynıdır; iki oyunun kaydı ayrıdır; hatalı TXT çalışan oyunu değiştirmez (`tests/game.test.js`, `tests/manager_browser.py`).

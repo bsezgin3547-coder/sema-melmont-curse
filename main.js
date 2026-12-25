@@ -23,8 +23,11 @@ async function boot() {
   let list = await (await fetch("/manifest.json")).json();
   // "?oyun=<id>" picks a game; changing games is a page load, so nothing carries over.
   const query = new URLSearchParams(location.search);
-  const manage = false;
-  const game = await openGame(list, query.get("oyun"), manage);
+  // Developer build only; the production build removes this line.
+  let manager;
+  await import("./editor/manager.js").then((m) => (manager = m));
+  const game = await openGame(list, query.get("oyun"), await manager?.stored());
+  const assets = list;
   // The story games only load the art they can reach; the original keeps everything for F2.
   if (game.record.manifest.story.source === "txt") {
     const needed = new Set(
@@ -43,6 +46,7 @@ async function boot() {
     c: canvas.getContext("2d"),
     media: await loadMedia(list),
     game,
+    assets,
     equip: (s) => (s.startEncounter = (state, map) => startEncounter(state, map, { testing: false })),
   };
   app.reset = (data) => {
@@ -62,6 +66,7 @@ async function boot() {
   const video = menuVideo(app, list);
   await import("./editor/panel.js").then((m) => m.install(app));
   menus(app);
+  manager?.install(app);
   input.attach(canvas);
   app.newGame = (name) => {
     app.reset(app.data);
@@ -167,6 +172,7 @@ async function boot() {
   requestAnimationFrame(frame);
   // "?sandbox" keeps the original test maps one address away from the story.
   if (app.data.story && !query.has("sandbox")) app.title();
+  if (query.has("sahne") && app.testScene && app.data.scenes[query.get("sahne")]) app.testScene(query.get("sahne"));
 }
 boot().catch(
   (e) =>

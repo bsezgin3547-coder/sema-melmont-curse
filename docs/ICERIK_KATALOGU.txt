@@ -1,0 +1,257 @@
+İÇERİK KATALOĞU — Ghost Engine
+Bu dosya motor kayıtlarından otomatik üretilir.
+
+== OYNANABİLİR KARAKTERLER (@oyuncu) ==
+character.sema (hero) — Sema · oynanabilir kenshi (kılıç, kırbaç, maske, dua) [can 150] <tamam>
+
+== BOSSLAR (@boss) ==
+boss.lacrimosa — Üç kollu savaş: kalkan, yakalama, öfke fazı. @boss ile çağrılınca kendi arenasında başlar. [arena lacrimosa.test, can 420] <tamam>
+boss — boss [can 420, hasar 10] <geçici: yer tutucu kutu görseli, temel davranış>
+boss.spriggan — Spriggan [can 220, hasar 8] <geçici: yer tutucu kutu görseli, temel davranış>
+boss.plague_doctor — The Plague Doctor [can 340, hasar 10] <geçici: yer tutucu kutu görseli, temel davranış>
+boss.witch_young — Genç Cadı [can 140, hasar 8] <geçici: yer tutucu kutu görseli, temel davranış>
+boss.witch_middle — Orta Yaşlı Cadı [can 140, hasar 8] <geçici: yer tutucu kutu görseli, temel davranış>
+boss.witch_old — Yaşlı Cadı [can 140, hasar 8] <geçici: yer tutucu kutu görseli, temel davranış>
+boss.radanan — Radanan [can 480, hasar 14] <geçici: yer tutucu kutu görseli, temel davranış>
+boss.snough — Cellat Snough [can 480, hasar 15] <geçici: yer tutucu kutu görseli, temel davranış>
+boss.sir_woof — Sir Woof [can 420, hasar 11] <geçici: yer tutucu kutu görseli, temel davranış>
+boss.nalenia — Nalenia [can 440, hasar 11] <geçici: yer tutucu kutu görseli, temel davranış>
+boss.daelish_first — Petyr Daelish [can 600, hasar 16] <geçici: yer tutucu kutu görseli, temel davranış>
+boss.daelish_final — Petyr Daelish [can 520, hasar 13] <geçici: yer tutucu kutu görseli, temel davranış>
+
+== DÜŞMANLAR (@dusman) ==
+wolf — Basit yakın dövüş düşmanı [can 65, hasar 10] <geçici: yer tutucu kutu görseli, temel davranış>
+ghost — Ruh: önce maske, sonra dua ile bağlanır [can 65, hasar 10] <geçici: yer tutucu kutu görseli, temel davranış>
+ghoul — ghoul [can 65, hasar 10] <geçici: yer tutucu kutu görseli, temel davranış>
+skeleton.test.kisa_kilic — Kısa kılıç [can 80, hasar 12] <tamam>
+skeleton.test.uzun_kilic — Uzun kılıç [can 80, hasar 12] <tamam>
+skeleton.test.gurz — Gürz [can 80, hasar 12] <tamam>
+skeleton.test.mizrak — Mızrak [can 80, hasar 12] <tamam>
+skeleton.test.balta — Balta · kalkansız [can 80, hasar 12] <tamam>
+skeleton.test.sopa — Sopa [can 80, hasar 12] <tamam>
+skeleton.test.cekic — Çekiç [can 80, hasar 12] <tamam>
+ghoul.standard — Ghoul [can 90, hasar 10] <tamam>
+ghoul.acid — Asit Ghoul [can 110, hasar 9] <tamam>
+ghoul.red — Kırmızı Ghoul [can 120, hasar 12] <tamam>
+ghoul.grave — Mezar Ghoul [can 90, hasar 10] <tamam>
+ghoul.grave-front — Mezar Yarısı (ön) [can 35, hasar 6] <tamam>
+ghoul.grave-back — Mezar Yarısı (arka) [can 35, hasar 6] <tamam>
+skeleton — İskelet [can 80, hasar 12] <tamam>
+skeleton.crossbow — Arbaletli İskelet [can 60, hasar 10] <tamam>
+elite.spriggan — Elite Spriggan [can 150, hasar 10] <geçici: yer tutucu kutu görseli, temel davranış>
+
+== NPC'LER (@npc, @bekle-konus) ==
+chief — Muhtar [can 1] <geçici: yer tutucu kutu görseli, temel davranış>
+smith — Demirci [can 1] <geçici: yer tutucu kutu görseli, temel davranış>
+host — Hancı [can 1] <geçici: yer tutucu kutu görseli, temel davranış>
+npc.muhtar.ch00 — Muhtar [can 1] <geçici: yer tutucu kutu görseli, temel davranış>
+npc.muhtar.ch01 — Muhtar [can 1] <geçici: yer tutucu kutu görseli, temel davranış>
+npc.woman.ch02 — Kadın [can 1] <geçici: yer tutucu kutu görseli, temel davranış>
+npc.queen — Kraliçe [can 1] <geçici: yer tutucu kutu görseli, temel davranış>
+npc.priest — Rahip [can 1] <geçici: yer tutucu kutu görseli, temel davranış>
+npc.arnin — Arnin [can 1] <geçici: yer tutucu kutu görseli, temel davranış>
+npc.usta — Usta [can 1] <geçici: yer tutucu kutu görseli, temel davranış>
+npc.inn.prologue — Hancı [can 1] <geçici: yer tutucu kutu görseli, temel davranış>
+npc.waiter.prologue — Garson [can 1] <geçici: yer tutucu kutu görseli, temel davranış>
+npc.inn.plague — Hancı [can 1] <geçici: yer tutucu kutu görseli, temel davranış>
+npc.waiter.plague — Garson [can 1] <geçici: yer tutucu kutu görseli, temel davranış>
+npc.inn.swamp — Hancı [can 1] <geçici: yer tutucu kutu görseli, temel davranış>
+npc.waiter.swamp — Garson [can 1] <geçici: yer tutucu kutu görseli, temel davranış>
+npc.inn.capital — Hancı [can 1] <geçici: yer tutucu kutu görseli, temel davranış>
+npc.waiter.capital — Garson [can 1] <geçici: yer tutucu kutu görseli, temel davranış>
+npc.inn.cathedral — Hancı [can 1] <geçici: yer tutucu kutu görseli, temel davranış>
+npc.waiter.cathedral — Garson [can 1] <geçici: yer tutucu kutu görseli, temel davranış>
+
+== HARİTALAR (@harita) ==
+arena — Düşman test alanı; noktalar: start; kapılar: village; içindekiler: ghoul.standard, ghoul.acid, ghoul.red, ghoul.grave, skeleton.test.kisa_kilic, skeleton.test.uzun_kilic, skeleton.test.gurz, skeleton.test.mizrak, skeleton.test.balta, skeleton.test.sopa, skeleton.test.cekic, skeleton.crossbow
+village — Kül Köyü; noktalar: start, back; kapılar: cart, inn, arena; içindekiler: chief, smith, host
+cart — At arabası; noktalar: start, back; yolculuk sahnesi (oyuncu yürüyemez)
+field — Savaş alanı; noktalar: start, back; kapılar: village, side, boss; içindekiler: wolf, ghoul.standard, ghost
+side — Yan oda; noktalar: start, back; kapılar: field; içindekiler: ghost
+boss — Kale · Boss; noktalar: start, back; kapılar: field; içindekiler: boss
+inn — Han; noktalar: start, back; kapılar: village; içindekiler: host
+lacrimosa.test — Lacrimosa arenası; noktalar: start; kapılar: village
+s00.cave1 — Mağara ağzı; noktalar: start, back; kapılar: s00.cave2
+s00.cave2 — Mağara · İç geçit; noktalar: start, back; kapılar: s00.cave1, s00.cave3; içindekiler: ghoul.standard, ghost
+s00.cave3 — Mağara · Derinlik; noktalar: start, back; kapılar: s00.cave2
+s00.road — At arabası; noktalar: start, back; yolculuk sahnesi (oyuncu yürüyemez)
+s00.village — Köy meydanı; noktalar: start, back; kapılar: s00.inn, s00.cave1; içindekiler: npc.muhtar.ch00
+s00.inn — Han; noktalar: start, back; kapılar: s00.village; içindekiler: npc.inn.prologue, npc.waiter.prologue
+s01.cart — At arabası; noktalar: start, back; yolculuk sahnesi (oyuncu yürüyemez)
+s01.village — Veba Köyü; noktalar: start, back; kapılar: s01.inn, s01.quarter (koşullu: "open.ch01"); içindekiler: npc.muhtar.ch01
+s01.inn — Han; noktalar: start, back; kapılar: s01.village; içindekiler: npc.inn.plague, npc.waiter.plague
+s01.quarter — Terk edilmiş mahalle; noktalar: start, back; kapılar: s01.village, s01.graves; içindekiler: ghoul.standard, ghoul.standard
+s01.graves — Mezarlık; noktalar: start, back; kapılar: s01.quarter, s01.clinic; içindekiler: skeleton, ghost
+s01.clinic — Eski tedavi merkezi; noktalar: start, back; kapılar: s01.graves, s01.village (koşullu: "boss.plague_doctor.down")
+s02.cart — At arabası; noktalar: start, back; yolculuk sahnesi (oyuncu yürüyemez)
+s02.village — Bataklık köyü; noktalar: start, back; kapılar: s02.inn, s02.marsh (koşullu: "open.ch02"); içindekiler: npc.woman.ch02
+s02.inn — Han; noktalar: start, back; kapılar: s02.village; içindekiler: npc.inn.swamp, npc.waiter.swamp
+s02.marsh — Bataklık · Ahşap geçitler; noktalar: start, back; kapılar: s02.village, s02.forest; içindekiler: ghoul.standard, ghoul.acid
+s02.forest — Ölü orman; noktalar: start, back; kapılar: s02.marsh, s02.temple; içindekiler: elite.spriggan, ghost
+s02.temple — Cadı tapınağı; noktalar: start, back; kapılar: s02.forest, s02.village (koşullu: "boss.witches.down")
+s03.cart — At arabası; noktalar: start, back; yolculuk sahnesi (oyuncu yürüyemez)
+s03.city — Başkent; noktalar: start, back; kapılar: s03.inn, s03.palace, s03.field (koşullu: "open.ch03")
+s03.inn — Han; noktalar: start, back; kapılar: s03.city; içindekiler: npc.inn.capital, npc.waiter.capital
+s03.palace — Saray; noktalar: start, back; kapılar: s03.city; içindekiler: npc.queen
+s03.field — Eski savaş alanı; noktalar: start, back; kapılar: s03.city, s03.walls; içindekiler: skeleton, skeleton
+s03.walls — Yıkılmış surlar; noktalar: start, back; kapılar: s03.field, s03.arena; içindekiler: skeleton.crossbow, ghost
+s03.arena — Generalin meydanı; noktalar: start, back; kapılar: s03.walls, s03.palace (koşullu: "boss.radanan.down")
+s03.chamber — Saray odası; noktalar: start, back
+s04.cart — At arabası; noktalar: start, back; yolculuk sahnesi (oyuncu yürüyemez)
+s04.town — Katedral kasabası; noktalar: start, back; kapılar: s04.inn, s04.graves (koşullu: "open.ch04"); içindekiler: npc.priest
+s04.inn — Han; noktalar: start, back; kapılar: s04.town; içindekiler: npc.inn.cathedral, npc.waiter.cathedral
+s04.graves — Katedral mezarlığı; noktalar: start, back; kapılar: s04.town, s04.crypt; içindekiler: skeleton, ghost
+s04.crypt — Yeraltı mezarları; noktalar: start, back; kapılar: s04.graves, s04.nave; içindekiler: skeleton, ghost, ghost
+s04.nave — Ana ibadet salonu; noktalar: start, back; kapılar: s04.crypt, s04.town (koşullu: "boss.lacrimosa.down")
+s05.cart — At arabası; noktalar: start, back; yolculuk sahnesi (oyuncu yürüyemez)
+s05.gate — Kale girişi; noktalar: start, back; kapılar: s05.halls; içindekiler: skeleton, skeleton
+s05.halls — Kale koridorları; noktalar: start, back; kapılar: s05.gate, s05.throne; içindekiler: elite.spriggan, ghost
+s05.throne — Taht salonu; noktalar: start, back
+s06.wake — Ruhlar diyarı; noktalar: start, back
+s06.forgotten — Unutulmuş Ruhlar; noktalar: start, back; kapılar: s06.passage; içindekiler: npc.usta, ghost, ghost
+s06.passage — Ölülerin Geçidi; noktalar: start, back; kapılar: s06.forgotten, s06.gate; içindekiler: npc.usta, ghost, skeleton
+s06.gate — Son Kapı; noktalar: start, back; kapılar: s06.passage
+s07.forest — Ölü Orman; noktalar: start, back; kapılar: s07.cemetery; içindekiler: elite.spriggan, ghost
+s07.cemetery — Eski Mezarlık; noktalar: start, back; kapılar: s07.forest, s07.pass; içindekiler: skeleton, skeleton.crossbow
+s07.pass — Kale Geçidi; noktalar: start, back; kapılar: s07.cemetery
+s08.inner — İç Kale; noktalar: start, back; kapılar: s08.corridor; içindekiler: skeleton, skeleton
+s08.corridor — Saray Koridorları; noktalar: start, back; kapılar: s08.inner, s08.garden; içindekiler: ghost, ghost, ghoul.red
+s08.garden — Solgun Bahçe; noktalar: start, back; kapılar: s08.corridor
+s09.throne — Taht salonu; noktalar: start, back
+
+== EŞYALAR (@esya) ==
+blade — Muramasa (kuşanılır: sword)
+charm — Kolye (kuşanılır: neck)
+ear — Küpe (kuşanılır: ear)
+potion — İksir
+water5 — Soul Water 5
+water10 — Soul Water 10
+water20 — Soul Water 20
+
+== YETENEKLER (perk ağacı) ==
+air — Kenshi · Çifte zıplama
+wind — Kenshi · Rüzgâr (gerekli: air)
+dash — Hunter · Hava dash
+whip — Hunter · Kırbaç (gerekli: dash)
+pray — Spiritual · Dua
+
+== MEKANİKLER ==
+sword — Kılıç savaşı <tamam>
+whip — Kırbaç ve tutunma <tamam>
+ranged — Menzilli saldırı (rüzgâr) (gerekli: mana) <tamam>
+mana — Mana / enerji barı <tamam>
+mask — Maske <tamam>
+prayer — Dua (gerekli: mana) <tamam>
+dash — Dash <tamam>
+doubleJump — Çift zıplama (perk ile) (gerekli: perks) <tamam>
+inventory — Çanta ve ekipman <tamam>
+potions — İksirler (gerekli: inventory) <tamam>
+souls — Ruh puanı <tamam>
+gold — Altın <tamam>
+wheel — Ruh çarkı (gerekli: souls) <tamam>
+perks — Perk ağacı (gerekli: souls) <tamam>
+quests — Görevler <tamam>
+adrenaline — Adrenalin <henüz uygulanmadı>
+
+== MÜZİKLER (@muzik) ==
+music/boss/before_the_blades_meet.mp3
+music/boss/beneath_the_heavy_helm.mp3
+music/boss/blood_on_the_ramparts.mp3
+music/boss/cold_iron_at_midnight.mp3
+music/boss/cold_iron_vows.mp3
+music/boss/steel_beneath_the_morning.mp3
+music/boss/where_iron_meets_grief.mp3
+music/cinematic/breath_against_the_stone.mp3
+music/cinematic/senadeath.mp3
+music/dungeon/cold_steel_pale_moon.mp3
+music/dungeon/march_of_the_forsaken.mp3
+music/dungeon/steel_against_the_night.mp3
+music/dungeon/steel_against_the_pale.mp3
+music/dungeon/the_wolfs_last_vow.mp3
+music/idle/beneath_a_hollowed_spire.mp3
+music/idle/idle_village1.mp3
+music/idle/idle_village2.mp3
+music/menu/menu.mp3
+
+== HAZIR KONUŞMACILAR ==
+anlatici — anlatıcı
+sema — {name} (portre: portrait.sema)
+arnin — Arnin (portre: portrait.arnin)
+child — Çocuk (portre: portrait.child)
+muhtar — Muhtar (portre: portrait.muhtar)
+hekim — Hekim (portre: portrait.hekim)
+woman — Kadın (portre: portrait.woman)
+witch_young — Genç (portre: portrait.witch_young)
+witch_middle — Orta yaşlı (portre: portrait.witch_middle)
+witch_old — Yaşlı (portre: portrait.witch_old)
+queen — Kraliçe (portre: portrait.queen)
+radanan — Radanan (portre: portrait.radanan)
+priest — Rahip (portre: portrait.priest)
+daelish — Daelish (portre: portrait.daelish)
+usta — Usta (portre: portrait.usta)
+snough — Snough (portre: portrait.snough)
+nalenia — Nalenia (portre: portrait.nalenia)
+innkeeper — Hancı (portre: portrait.innkeeper)
+waiter — Garson (portre: portrait.waiter)
+
+== PORTRE GÖRSELLERİ ==
+(yok)
+
+== HAZIR SİNEMATİKLER (@sinematik) ==
+road
+cine.boss.spriggan
+cine.prologue.wreck
+cine.dojo
+cine.boss.plague_doctor
+cine.ch02.trap
+cine.boss.witches
+cine.boss.radanan
+cine.boss.lacrimosa
+cine.turn.01
+cine.turn.02
+cine.turn.03
+cine.turn.full
+cine.ch05.fall
+cine.ch05.death
+cine.boss.snough
+cine.boss.sir_woof
+cine.boss.nalenia
+cine.ch09.revert
+cine.ending.blow
+cine.ending.good
+cine.ending.bad
+
+== HİKÂYE KOMUTLARI ==
+@konus
+@sirayla
+@sinematik
+@baslik-ekrani
+@bekle-sure
+@harita
+@dusman
+@bekle-oldur
+@bekle-konus
+@bekle
+@gorev-baslat
+@bayrak
+@odul
+@al
+@kese
+@hasar
+@iyilestir
+@muzik
+@git
+@son
+@esya
+@sayi
+@boss-savasi
+@bayrak-sil
+@boss
+@npc
+@yol
+@gorev
+@gorev-tanim
+@sinematik-tanim
+@konusmaci
+@deger
+

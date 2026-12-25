@@ -8,7 +8,6 @@ import { compile, issue } from "./dsl/compile.js";
 export const ENGINE_VERSION = "1.1";
 export const gameId = /^[a-z][a-z0-9-]{1,40}$/;
 const overridable = ["types", "maps", "items", "perks", "shots", "speakers", "values", "settings"];
-const storyOnly = ["scenes", "nodes", "quests"];
 const newer = (a, b) => {
   const [x, y] = [a, b].map((v) => String(v).split(".").map(Number));
   return x[0] > y[0] || (x[0] === y[0] && (x[1] || 0) > (y[1] || 0));
@@ -103,9 +102,7 @@ export function compose({ project, packs, meta = {}, manifest, files = [] }) {
       for (const id of Object.keys(result.pack[section])) {
         const holder = packs.find((p) => p[section] && Object.hasOwn(p[section], id));
         const inProject = Object.hasOwn(project[section] ?? {}, id);
-        // A story may redefine a speaker or value for itself; nodes and quests must be new.
-        if ((holder || inProject) && storyOnly.includes(section))
-          fail("Kimlik kütüphanede de var: " + id, files[0]?.name);
+        // The story may replace a shared line, speaker or value for this game only.
         if (holder) delete holder[section][id];
         if (inProject) delete project[section][id];
       }
