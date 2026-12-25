@@ -71,7 +71,7 @@ def play(p, final_choice, name):
         now = next((l for l in info.split("\n") if l.startswith("Şu an:")), "")
         if turn % 40 == 0:
             print(name, turn, now, flush=True)
-        if "waitKill" in now:
+        if "waitKill" in now or "encounter" in now:
             if not fought:
                 fought = True
                 p.wait_for_timeout(3000)

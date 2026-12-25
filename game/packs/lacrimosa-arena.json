@@ -8,8 +8,12 @@
       "doors": [{"x":50,"y":460,"target":"village","spawn":"start"}],
       "encounter": {
         "controller": "lacrimosa", "boss": "boss.lacrimosa",
-        "rigs": ["boss.lacrimosa", "lacrimosa.attack_hand", "lacrimosa.shield_hand", "lacrimosa.grab_arm"],
+        "rigs": ["boss.lacrimosa", "lacrimosa.attack_hand", "lacrimosa.shield_hand", "lacrimosa.grab_arm", "lacrimosa.avatar"],
         "bossHP": 420, "handHP": 48, "shieldHP": 60, "armHP": 85,
+        "phase3Ratio": 0.25, "finish": "avatars",
+        "avatarCount": 1, "avatarHP": 95, "avatarDamage": 18,
+        "avatarWalk": 65, "avatarCharge": 300, "chargeSeconds": 1.05,
+        "fallenSeconds": 2.4, "avatarCooldown": 1.2, "fallenDamageScale": 1.5,
         "phaseRatio": 0.55, "cooldown": 2.4, "rageTempo": 0.65,
         "maxHands": 2, "warning": 0.7, "shieldSeconds": 3, "holdSeconds": 0.65,
         "damage": 14, "crushDamage": 32, "contactRadius": 36, "nearDistance": 155

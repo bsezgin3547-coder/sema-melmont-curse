@@ -6,7 +6,7 @@ import { validate } from "../engine/validate.js";
 import { commands, current } from "../engine/script.js";
 import { show, processEvents } from "../engine/story.js";
 import { fill, heroNames } from "../engine/condition.js";
-import { skipTo, goToGoal, defeat } from "./driver.js";
+import { skipTo, goToGoal, satisfy } from "./driver.js";
 import { exportStory } from "../engine/dsl/export.js";
 import { saveGame } from "../engine/store.js";
 import { download } from "./manager.js";
@@ -365,9 +365,9 @@ export function storyEditor(app) {
         app.close();
       });
       btn(tools, "Boss'u yen", () => {
-        if (c?.do !== "waitKill") throw Error("Şu anda bir karşılaşma beklenmiyor.");
+        if (!["waitKill","encounter"].includes(c?.do)) throw Error("Şu anda bir karşılaşma beklenmiyor.");
         s.testing = true;
-        defeat(s, c.tag, c.until ? 0.4 : 0);
+        satisfy(s);
         app.close();
       });
     }

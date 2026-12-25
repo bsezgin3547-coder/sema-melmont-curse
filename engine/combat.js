@@ -17,7 +17,7 @@ export function hurt(s, t, n, dir) {
     (t === s.p && s.god)
   )
     return;
-  t.hp = Math.max(0, t.hp - n);
+  t.hp = Math.max(t.minHP ?? 0, t.hp - n * (t.damageScale ?? 1));
   t.immune = s.cfg.immunity;
   t.push = dir * s.cfg.knockback;
   s.camera.shake = 5;
