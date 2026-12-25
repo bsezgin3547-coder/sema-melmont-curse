@@ -42,3 +42,10 @@
 - Boss denetleyicileri `engine/encounters.js` kayıt tablosunda; `engine/` oyun koduna bağlanmaz, kayıt `game/bosses/index.js` içindedir.
 - Oyuna özel dosyalar `engine/url.js` adres tablosuyla yüklenir; tarayıcı oyunlarında blob adresi kullanılır. Yeni bağımlılık yok.
 - `npm run add-game` paketi doğrulamadan depoya hiçbir şey yazmaz.
+
+## Three.js ile 3D karakterler (rig3d)
+
+- İhtiyaç: GLB iskelet animasyonunu canlı göstermek. Three.js r188 (MIT) `engine/vendor/three/` içinde sabit sürümle durur; npm bağımlılığı ve build adımı eklenmedi.
+- Adaptör sınırı: yalnız `engine/rig3d-view.js` Three.js içe aktarır ve ilk 3D karakterde dinamik yüklenir. `engine/rig3d.js` saat, event, harman ve anchor durumunu düz veri olarak tutar.
+- Ortak tek WebGL tuvaline her karakter ayrı çizilir ve 2D sahneye kendi sırasında kopyalanır. Çizim sırası korunur; fizik, kamera ve savaş motorda kalır.
+- Kayıt biçimi değişmedi.

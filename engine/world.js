@@ -4,6 +4,7 @@ import { control, projectiles, tick } from "./combat.js";
 import { think } from "./ai.js";
 import { test } from "./condition.js";
 import { summon } from "./script.js";
+import { advance3d, anchor3d } from "./rig3d.js";
 export function world(data) {
   let s = {
     data,
@@ -97,6 +98,19 @@ export function step(s, i, dt) {
       t.age += dt;
       t.vx = t.speed * Math.cos(t.age);
       move(t, map, dt, s.cfg.gravity);
+      if (t.rig3d) {
+        if (t.vx) t.face = Math.sign(t.vx);
+        advance3d(s.data, t, dt, (e) =>
+          s.events.push({
+            kind: "animation",
+            target: e.id,
+            actor: t.type,
+            clip: e.clip,
+            anchor: e.anchor,
+            at: e.anchor ? anchor3d(s.data, t, e.anchor) : null,
+          }),
+        );
+      }
     } else think(s, t, dt);
   }
   if (s.spawned) s.actors.push(...s.spawned.splice(0));

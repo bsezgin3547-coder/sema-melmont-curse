@@ -1,6 +1,7 @@
 // Content packs add records next to the project file. Project records override pack records.
 export const sections = [
   "rigs",
+  "rig3d",
   "clips",
   "types",
   "shots",

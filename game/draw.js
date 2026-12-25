@@ -1,6 +1,7 @@
 import { terrain } from "../engine/render.js";
 import { skyline } from "./skyline.js";
 import { visual } from "../engine/animation.js";
+import { draw3d, anchor3d } from "../engine/rig3d.js";
 import { rect } from "../engine/core.js";
 import { nearby } from "../engine/world.js";
 import { drawMovie } from "../engine/story.js";
@@ -9,6 +10,20 @@ import { overlay, isBoss } from "./overlay.js";
 import { current } from "../engine/script.js";
 import { fill, test } from "../engine/condition.js";
 let last = 0;
+function anchors(c, data, t) {
+  c.save();
+  c.font = "7px system-ui";
+  c.textAlign = "left";
+  for (const name of Object.keys(data.rig3d[t.rig3d].anchors)) {
+    const at = anchor3d(data, t, name);
+    if (!at) continue;
+    c.fillStyle = "#ff5a5a";
+    c.fillRect(at[0] - 1.5, at[1] - 1.5, 3, 3);
+    c.fillStyle = "#fff1d8";
+    c.fillText(name, at[0] + 3, at[1] + 2);
+  }
+  c.restore();
+}
 export function draw(app) {
   const now = performance.now(),
     dt = Math.min(0.1, (now - last) / 1000);
@@ -97,7 +112,11 @@ export function draw(app) {
     c.translate(t.x - (t.moved || 0), t.y);
     c.scale(t.face * (t.size ?? 1), t.size ?? 1);
     if (t.immune) c.globalAlpha = 0.6;
-    const drawn = t.encounterPart ? s.encounter.draw(c, t, media) : visual(c, t, s.data, media, app.mode, app.runFps);
+    const drawn = t.encounterPart
+      ? s.encounter.draw(c, t, media)
+      : t.rig3d
+        ? app.mode !== "box" && draw3d(c, t, s.data)
+        : visual(c, t, s.data, media, app.mode, app.runFps);
     if (!drawn) {
       c.fillStyle = "#171427";
       c.fillRect(-t.w / 2 - 2, -t.h - 2, t.w + 4, t.h + 2);
@@ -112,6 +131,7 @@ export function draw(app) {
       }
     }
     c.restore();
+    if (t.rig3d && app.anchors) anchors(c, s.data, t);
     if (t.brain && (!t.hp || t.untargetable > 0)) continue;
     // A boss has its name and health on the fixed bar at the top instead.
     if (!isBoss(t)) {

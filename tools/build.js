@@ -44,6 +44,10 @@ if (fs.existsSync(dest)) {
     throw Error("Çıktı dizinini kontrol edin");
   fs.rmSync(dest, { recursive: true });
 }
+// Cloudflare refuses single files above 25 MiB.
+for (const f of files)
+  if (f.type === "model" && fs.statSync(f.path).size > 25 * 1024 * 1024)
+    throw Error("25 MiB sınırı aşıldı · " + f.path);
 for (let path of [
   "index.html",
   "style.css",
