@@ -1,3 +1,4 @@
+import { easing } from "./pivot-rig.js";
 import { duration, pose } from "./animation.js";
 import { commands } from "./script.js";
 export function validate(d) {
@@ -122,6 +123,19 @@ export function validate(d) {
     );
   check(d.clips.idle && d.clips.attack, "clips");
   for (let [id, c] of Object.entries(d.clips)) {
+    if (c.pivotTracks) {
+      const rig = d.rigs[c.rig];
+      check(rig?.previewRig && positive(c.duration), id + ".rig");
+      for (const [bone, channels] of Object.entries(c.pivotTracks)) {
+        check(rig.bones.some(b => b.id === bone), id + ".bone");
+        for (const [channel, keys] of Object.entries(channels)) {
+          check(["x","y","rotation","flip","front","opacity"].includes(channel) &&
+            Array.isArray(keys) && keys.length && keys.every((key, i) =>
+              num(key.t) && key.t >= 0 && key.t <= c.duration && (!i || key.t >= keys[i-1].t) &&
+              num(key.v) && Object.hasOwn(easing, key.ease)), id + ".keys");
+        }
+      }
+    }
     if (c.tracks) {
       const rig = d.rigs?.[c.rig];
       check(rig && positive(c.duration) && c.duration < 60, id + ".rig");
@@ -141,7 +155,7 @@ export function validate(d) {
       positive(c.fps) &&
         c.fps <= 240 &&
         positive(c.scale) &&
-        (c.tracks || c.frames?.length) &&
+        (c.pivotTracks || c.tracks || c.frames?.length) &&
         (c.speed === undefined || (positive(c.speed) && c.speed <= 10)),
       id,
     );
@@ -153,7 +167,7 @@ export function validate(d) {
       for (let t of Object.values(f.anchors || {}))
         check(tuple(t, 2), "anchor");
     }
-    check(Array.isArray(c.events) && (c.tracks || Array.isArray(c.frames)), id);
+    check(Array.isArray(c.events) && (c.pivotTracks || c.tracks || Array.isArray(c.frames)), id);
     let ids = new Set(),
       last = 0;
     for (let e of c.events) {
@@ -170,13 +184,14 @@ export function validate(d) {
             "showPart",
             "sound",
             "effect",
+            "marker",
           ].includes(e.kind) &&
           (!["impulse", "cameraShake", "invulnerability"].includes(e.kind) ||
             num(e.value)) &&
           !ids.has(e.id) &&
           num(e.time) &&
           e.time >= last &&
-          e.time < duration(c) &&
+          (e.time < duration(c) || (e.kind === "marker" && e.time === duration(c))) &&
           (!["hit", "projectile", "spawn"].includes(e.kind) ||
             (e.kind === "hit"
               ? tuple(e.rect, 4)

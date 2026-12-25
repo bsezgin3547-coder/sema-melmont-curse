@@ -1,3 +1,4 @@
+import { rigGallery } from "./lacrimosa.js";
 // F2 section for rigged actors: equipment, clip preview, severing.
 import { el, select } from "../engine/ui.js";
 import { entity, play } from "../engine/animation.js";
@@ -8,6 +9,8 @@ export function enemySection(box, app, redraw) {
     types = Object.keys(s.data.types).filter((id) => s.data.types[id].brain);
   if (!types.length) return;
   el(box, "h3", "Rig düşmanları");
+  if (Object.values(s.data.rigs).some(rig => rig.previewRig))
+    el(box, "button", "Lacrimosa rig önizlemesi", () => rigGallery(app));
   const choice = (app.enemy ??= { type: types[0], parts: {}, clip: "" });
   if (!types.includes(choice.type)) choice.type = types[0];
   select(box, types, choice.type, (v) => {

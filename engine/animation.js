@@ -1,3 +1,4 @@
+import { drawPivot } from "./pivot-rig.js";
 import { body } from "./core.js";
 export function entity(data, type, x, y) {
   let t = data.types[type];
@@ -122,7 +123,7 @@ function tinted(mask, color) {
 }
 export function visual(c, p, data, media, mode, runFps) {
   // Locomotion artwork is sampled independently of the combat event timeline.
-  if (mode === "auto") mode = p.idleClip ? "sprite" : p.brain ? "rig" : "box";
+  if (mode === "auto") mode = p.idleClip ? "sprite" : (p.brain || p.clip?.pivotTracks) ? "rig" : "box";
   if (mode === "box") return false;
   const locomotion = mode === "sprite" && p.runClip;
   const running = locomotion && p.runTime > 0;
@@ -130,6 +131,11 @@ export function visual(c, p, data, media, mode, runFps) {
     ? data.clips[running ? p.runClip : p.idleClip]
     : p.clip || data.clips[p.idleClip] || data.clips.idle;
   if (!clip) return false;
+  if (clip.pivotTracks) {
+    const rig = data.rigs[clip.rig];
+    const base = c.getTransform().scale(clip.scale).translate(-rig.canvas[0] / 2, -rig.groundY);
+    return drawPivot(c, rig, clip, p.time ?? p.age, media, base);
+  }
   if (clip.tracks) return mode !== "box" && drawTracks(c, p, data, media, clip);
   const time = locomotion ? p.runTime || 0 : p.clip ? p.time : p.age;
   const index = Math.floor(time * (running ? runFps ?? clip.fps : clip.fps));
