@@ -86,6 +86,7 @@ export function draw(app) {
     c.fill();
   }
   for (let t of map.travel || map.ride ? [] : [...s.actors, p]) {
+    if (t.encounterPart && !s.encounter?.visible(t)) continue;
     if (
       t.x < camera.x - 100 * (t.size ?? 1) ||
       t.x > camera.x + camera.width / camera.zoom + 100 * (t.size ?? 1) ||
@@ -96,7 +97,8 @@ export function draw(app) {
     c.translate(t.x - (t.moved || 0), t.y);
     c.scale(t.face * (t.size ?? 1), t.size ?? 1);
     if (t.immune) c.globalAlpha = 0.6;
-    if (!visual(c, t, s.data, media, app.mode, app.runFps)) {
+    const drawn = t.encounterPart ? s.encounter.draw(c, t, media) : visual(c, t, s.data, media, app.mode, app.runFps);
+    if (!drawn) {
       c.fillStyle = "#171427";
       c.fillRect(-t.w / 2 - 2, -t.h - 2, t.w + 4, t.h + 2);
       c.fillStyle = t.bound ? "#90efff" : t.color;
@@ -129,6 +131,7 @@ export function draw(app) {
       c.strokeRect(...rect(t));
     }
   }
+  s.encounter?.drawOverlay(c);
   if (p.hit) {
     let [x, y, w, h] = p.hit;
     c.fillStyle = "#ffd99752";

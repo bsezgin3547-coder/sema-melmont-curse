@@ -67,7 +67,7 @@ export function worldAnchor(rig, pose, name, placement) {
   return placement.multiply(pose[bone].matrix).transformPoint({ x, y });
 }
 
-export function drawPivot(ctx, rig, clip, time, media, placement, afterPart) {
+export function drawPivot(ctx, rig, clip, time, media, placement, afterPart, onlyPart) {
   const pose = pivotPose(rig, clip, time);
   ctx.save();
   ctx.setTransform(placement);
@@ -86,7 +86,7 @@ export function drawPivot(ctx, rig, clip, time, media, placement, afterPart) {
   for (const front of [false, true])
     for (const part of rig.parts) {
       const bone = pose[part.bone];
-      if (Boolean(bone.front) !== front) continue;
+      if (Boolean(bone.front) !== front || (onlyPart && part.id !== onlyPart)) continue;
       if (
         media[part.image] &&
         bone.opacity > 0.01 &&

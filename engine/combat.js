@@ -1,7 +1,7 @@
 import { inside, rect, move, overlap } from "./core.js";
 import { play, advance, duration } from "./animation.js";
 export function hurt(s, t, n, dir) {
-  if (t.untargetable > 0) return;
+  if (t.untargetable > 0 || t.damageBlocked?.()) return;
   // A raised guard stops frontal damage; thorned guards answer a close attacker.
   if (t.guard > 0 && dir === -t.face) {
     if (t.thorns && Math.abs(s.p.x - t.x) < t.thorns.radius)
