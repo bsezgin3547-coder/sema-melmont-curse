@@ -8,13 +8,12 @@ import { initRpg } from "../engine/rpg.js";
 import { runStory, start } from "../engine/script.js";
 import { save, decode } from "../engine/save.js";
 import { advanceStory } from "../editor/driver.js";
-import { startEncounter } from "../game/lacrimosa-combat.js";
+import "../game/bosses/index.js";
 
 function session(d, scene = d.story.start) {
   const s = world(d);
   initStory(s);
   initRpg(s);
-  s.startEncounter = (state, map) => startEncounter(state, map, { testing: false });
   start(s, scene);
   return s;
 }
@@ -125,7 +124,7 @@ test("yerleşik oyun TXT'ye çoğaltılabilir ve yeni karakter veriyle eklenir",
   for (const pack of source.packs.filter((p) => p.id.startsWith("story.")))
     for (const k in story) Object.assign(story[k], pack[k]);
   const text = exportStory(story, { id: "kopya", title: "Kopya", start: source.data.story.start, speakers: source.data.speakers });
-  const copy = game("melmont-curse", { id: "kopya", story: { source: "txt" }, saveKey: undefined }, [{ name: "h.txt", text }]);
+  const copy = game("melmont-curse", { id: "kopya", story: { source: "txt" }, saveKey: undefined, libraryStory: "keep" }, [{ name: "h.txt", text }]);
   assert.deepEqual(copy.errors, []);
   assert.deepEqual(copy.data.scenes, source.data.scenes);
   assert.equal(copy.data.game.saveKey, "ghost:kopya");

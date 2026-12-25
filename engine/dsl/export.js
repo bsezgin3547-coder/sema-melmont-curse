@@ -17,6 +17,10 @@ export function exportStory(story, { id, title, start, player, speakers = story.
     "@baslangic " + start,
   ];
   for (const [key, v] of Object.entries(story.values || {})) out.push("@deger " + key + " " + v);
+  const world = story.world ?? {};
+  for (const id of world.empty ?? []) out.push("@harita-bos " + id);
+  for (const d of world.doors ?? []) out.push("@kapi " + d.map + " " + d.target + " | kosul: " + formatCondition(d.requires));
+  for (const [npc, node] of Object.entries(world.npcs ?? {})) out.push("@npc-diyalog " + npc + " " + node);
   for (const [key, s] of Object.entries(story.speakers || {})) {
     const { name, side: at, facing, portrait, ...rest } = s;
     out.push(

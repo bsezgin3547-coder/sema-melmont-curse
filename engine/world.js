@@ -76,6 +76,8 @@ export function step(s, i, dt) {
   if (!s.encounter?.captor && i.tap("use")) {
     let t = nearby(s);
     if (t?.target) {
+      // A story boss fight cannot be left through the arena door.
+      if (s.encounter && s.fight?.encounter === s.encounter) return;
       if (!test(s, t.requires)) return;
       enter(s, t.target, t.spawn);
       return;

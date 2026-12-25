@@ -77,6 +77,17 @@ Ayrı diyalog blokları: `:: blok_kimligi` satırı ve altında replikler. Sahne
 
 Her komut satırına `| kosul: ...` eklenebilir; koşul tutmazsa komut atlanır.
 
+## Ortak haritalar ve NPC'ler
+Yeni oyunlarda ortak haritaların kapıları açıktır ve NPC'ler nötr tek satır söyler. Gerekirse başlık satırlarının yanına yaz:
+```
+@npc-diyalog npc.muhtar.ch00 muhtar_selam     (bu NPC konuşunca bu blok açılır)
+@kapi s00.village s00.cave1 | kosul: kapi_acik   (kapı bayrak olana kadar kilitli)
+@harita-bos s00.cave2                          (haritadaki hazır düşman/NPC'leri kaldırır)
+
+:: muhtar_selam
+muhtar: Hoş geldin.
+```
+
 ## Komutlar
 | Komut | İşlev |
 | --- | --- |

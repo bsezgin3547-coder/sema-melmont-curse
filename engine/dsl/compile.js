@@ -39,6 +39,7 @@ const prefixes = /^(character|enemy|boss|npc|map|item|ability|movie|sinematik)\.
 export function compile(files, library, meta = {}) {
   const pack = { schemaVersion: 1, type: "pack", id: "story.txt", story: { start: null } };
   for (const k of ["scenes", "nodes", "quests", "movies", "speakers", "values"]) pack[k] = {};
+  pack.world = { npcs: {}, doors: [], empty: [] };
   const head = {},
     issues = [],
     refs = [],
@@ -214,6 +215,31 @@ export function compile(files, library, meta = {}) {
       return;
     }
     const { head: id, attrs } = fields(rest);
+    if (name === "npc-diyalog") {
+      known(attrs, []);
+      const [npc, node] = id.split(/\s+/);
+      if (!node) throw Error("Yazım: @npc-diyalog npc_id dugum_id");
+      ref("type", npc, (v) => {
+        if (library.types[v].role !== "npc") return issues.push(issue("error", null, 0, "@" + name, v + " bir NPC değil."));
+        pack.world.npcs[v] = node;
+      });
+      return void ref("node", node, (v) => {
+        for (const k of Object.keys(pack.world.npcs)) if (pack.world.npcs[k] === node) pack.world.npcs[k] = v;
+      });
+    }
+    if (name === "harita-bos") {
+      known(attrs, []);
+      return void ref("map", id, (v) => pack.world.empty.push(v));
+    }
+    if (name === "kapi") {
+      known(attrs, ["kosul"]);
+      const [map, target] = id.split(/\s+/);
+      if (!target || !attrs.kosul) throw Error("Yazım: @kapi harita hedef_harita | kosul: bayrak");
+      const door = { map, target, requires: condition(attrs.kosul) };
+      ref("map", map, (v) => (door.map = v));
+      ref("map", target, (v) => (door.target = v));
+      return void pack.world.doors.push(door);
+    }
     if (name === "konusmaci") {
       known(attrs, ["ad", "yan", "bakis", "portre"]);
       const s = { name: unescape(attrs.ad ?? id), side: sides[attrs.yan] ?? attrs.yan ?? "left" };

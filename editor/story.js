@@ -441,6 +441,7 @@ export function storyEditor(app) {
   const source = () => {
     const story = { scenes: {}, nodes: {}, quests: {}, movies: {}, speakers: {}, values: {} };
     for (const pack of draft) for (const k in story) Object.assign(story[k], pack[k]);
+    if (txt) story.world = draft[0]?.world;
     const full = validate(build(draft)),
       id = full.game.id;
     return exportStory(story, { id, title: full.game.title, start: full.story.start, speakers: full.speakers });

@@ -1,10 +1,7 @@
 {
   "schemaVersion": 1,
   "aliases": { "sema": "hero" },
-  "encounters": { "boss.lacrimosa": "lacrimosa.test" },
-  "encounterRigs": {
-    "lacrimosa.test": ["boss.lacrimosa", "lacrimosa.attack_hand", "lacrimosa.shield_hand", "lacrimosa.grab_arm"]
-  },
+  "npcLine": "Şimdilik söyleyecek bir şeyi yok.",
   "status": { "lacrimosa.test": "tamam", "boss.lacrimosa": "tamam" },
   "descriptions": {
     "hero": "Sema · oynanabilir kenshi (kılıç, kırbaç, maske, dua)",

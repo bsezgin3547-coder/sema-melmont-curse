@@ -104,7 +104,6 @@ export function menus(app) {
   }
   function apply({ s, settings: b }) {
     app.s = s;
-    app.equip(s);
     app.debug = false;
     mixer.stop();
     mixer.levels = b.levels;

@@ -139,6 +139,7 @@ export function install(app) {
         for (const k in story) Object.assign(story[k], pack[k]);
       files = [{ name: "hikaye.txt", text: exportStory(story, { id, title: manifest.title, start: result.data.story.start, speakers: result.data.speakers }) }];
       manifest.story = { source: "txt" };
+      manifest.libraryStory = "keep";
     } else
       files = files.map((f) => ({ ...f, text: f.text.replace(/^@hikaye .*$/m, "@hikaye " + id) }));
     return { id, manifest, files };

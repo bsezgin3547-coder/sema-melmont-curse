@@ -5,6 +5,7 @@ import { show, progress } from "./story.js";
 import { enter } from "./world.js";
 import { entity } from "./animation.js";
 import { derive } from "./rpg.js";
+import { startEncounter } from "./encounters.js";
 
 const busy = (s) => s.node || s.movie || s.title || s.ending || !s.story;
 
@@ -105,8 +106,7 @@ export const commands = {
         return;
       }
       if (!fight || s.encounter !== fight) {
-        if (!s.startEncounter) throw Error("Bu boss savaşı bu motorda yok: " + c.map);
-        s.fight = { step: c, encounter: s.startEncounter(s, c.map) };
+        s.fight = { step: c, encounter: startEncounter(s, c.map, { testing: false }) };
       }
       return "wait";
     },

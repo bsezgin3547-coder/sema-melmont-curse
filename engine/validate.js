@@ -71,6 +71,7 @@ export function validate(d) {
           has(d.maps[a.target].spawns, a.spawn),
         id + ".doors",
       );
+    if (m.encounter) check(typeof m.encounter.controller === "string", id + ".encounter");
     if (m.travel)
       check(
         has(d.maps, m.travel.target) && positive(m.travel.seconds),

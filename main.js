@@ -15,7 +15,7 @@ import { loadingScreen } from "./game/loading.js";
 import { menuVideo } from "./game/menuvideo.js";
 import { openGame } from "./game/games.js";
 import { reachableImages } from "./engine/game.js";
-import { startEncounter } from "./game/lacrimosa-combat.js";
+import "./game/bosses/index.js";
 async function boot() {
   let canvas = document.querySelector("canvas"),
     input = new Input(),
@@ -47,13 +47,11 @@ async function boot() {
     media: await loadMedia(list),
     game,
     assets,
-    equip: (s) => (s.startEncounter = (state, map) => startEncounter(state, map, { testing: false })),
   };
   app.reset = (data) => {
     let s = world(validate(data));
     initStory(s);
     initRpg(s);
-    app.equip(s);
     app.s = s;
     app.data = data;
     mixer.stop();

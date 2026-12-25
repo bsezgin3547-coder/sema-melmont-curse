@@ -4,6 +4,7 @@ import { merge, sections } from "./packs.js";
 import { validate } from "./validate.js";
 import { resolveMechanics } from "./features.js";
 import { compile, issue } from "./dsl/compile.js";
+import { encounterInfo } from "./encounters.js";
 
 export const ENGINE_VERSION = "1.1";
 export const gameId = /^[a-z][a-z0-9-]{1,40}$/;
@@ -64,6 +65,45 @@ function stripStory(project, packs) {
   }
 }
 
+// A new game gets the library without the original story: its NPCs, maps and quests are
+// neutral. ("libraryStory": "keep" is for copies of the original game.)
+function isolate(project, packs, meta) {
+  const all = merge(project, packs);
+  for (const holder of [project, ...packs]) {
+    delete holder.story;
+    delete holder.scenes;
+    holder.quests = {};
+    holder.nodes = {};
+    for (const map of Object.values(holder.maps ?? {})) {
+      delete map.hint;
+      for (const door of map.doors) delete door.requires;
+      if (map.props) map.props = map.props.filter((prop) => prop.if === undefined);
+    }
+  }
+  for (const [id, type] of Object.entries(all.types)) {
+    if (type.role !== "npc") continue;
+    const node = "kutuphane." + id;
+    project.nodes[node] = {
+      speaker: type.name ?? id,
+      emotion: "normal",
+      textTr: meta.npcLine ?? "…",
+      textJa: "",
+      audio: "",
+    };
+    find(project, packs, "types", id).dialogue = node;
+  }
+}
+// The story's own changes to shared maps and NPCs ("@kapi", "@harita-bos", "@npc-diyalog").
+function arrange(project, packs, world, fail) {
+  for (const [id, node] of Object.entries(world.npcs ?? {})) find(project, packs, "types", id).dialogue = node;
+  for (const id of world.empty ?? []) find(project, packs, "maps", id).entities = [];
+  for (const { map, target, requires } of world.doors ?? []) {
+    const doors = find(project, packs, "maps", map).doors.filter((d) => d.target === target);
+    if (!doors.length) fail("@kapi: " + map + " haritasında " + target + " kapısı yok.");
+    for (const door of doors) door.requires = requires;
+  }
+}
+
 const find = (project, packs, section, id) =>
   project[section]?.[id] ?? packs.find((p) => p[section] && Object.hasOwn(p[section], id))?.[section][id];
 
@@ -77,7 +117,8 @@ export function compose({ project, packs, meta = {}, manifest, files = [] }) {
     fail = (reason, file = manifest.id + "/game.json") => errors.push(issue("error", file, 0, "", reason)),
     warn = (reason) => warnings.push(issue("warning", manifest.id + "/game.json", 0, "", reason));
 
-  if (manifest.story.source === "txt") stripStory(project, packs);
+  if (manifest.story.source === "txt")
+    manifest.libraryStory === "keep" ? stripStory(project, packs) : isolate(project, packs, meta);
 
   // Private content adds records; changing a library record needs "overrides".
   if (manifest.content) {
@@ -93,7 +134,7 @@ export function compose({ project, packs, meta = {}, manifest, files = [] }) {
 
   if (manifest.story.source === "txt") {
     const library = merge(project, packs);
-    const result = compile(files, library, meta);
+    const result = compile(files, library, { ...meta, ...encounterInfo(library.maps) });
     errors.push(...result.errors);
     warnings.push(...result.warnings);
     result.pack.id = "story." + manifest.id;
@@ -107,6 +148,7 @@ export function compose({ project, packs, meta = {}, manifest, files = [] }) {
         if (inProject) delete project[section][id];
       }
     packs.push(result.pack);
+    if (!errors.length) arrange(project, packs, result.pack.world, fail);
     if (result.head.oyuncu && !manifest.player) manifest = { ...manifest, player: result.head.oyuncu };
   } else if (manifest.story.start) project.story = { start: manifest.story.start };
 
@@ -193,7 +235,7 @@ export function reachableImages(data, images, meta = {}) {
       if (data.rigs?.[v])
         queue.push(...Object.entries(data.clips).filter(([, c]) => c.rig === v).map(([id]) => id));
       const map = data.maps[v];
-      if (map?.encounter) queue.push(...(meta.encounterRigs?.[v] ?? []));
+      if (map?.encounter) queue.push(...(map.encounter.rigs ?? []));
     } else if (v && typeof v === "object") queue.push(...Object.values(v), ...Object.keys(v));
   }
   const prefixes = [...strings].filter((s) => s.startsWith("portrait."));
