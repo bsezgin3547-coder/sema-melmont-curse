@@ -41,7 +41,7 @@ export function manifest() {
         entries.push({ schemaVersion: 1, id: "library", type: "data", path });
         continue;
       }
-      if (!/\.(png|webp|mp3|wav)$/.test(path) && path !== "game/project.json" && path !== "game/music.json" && path !== "game/loading.json" && !/^game\/packs\/[^/]+\.json$/.test(path))
+      if (!/\.(png|webp|mp3|wav|glb)$/.test(path) && path !== "game/project.json" && path !== "game/music.json" && path !== "game/loading.json" && !/^game\/packs\/[^/]+\.json$/.test(path))
         continue;
       if (
         !/^[a-z0-9._/-]+$/.test(path) ||
@@ -61,7 +61,9 @@ export function manifest() {
         id,
         type: path.endsWith(".json")
           ? "data"
-          : /\.(wav|mp3)$/.test(path)
+          : path.endsWith(".glb")
+            ? "model"
+            : /\.(wav|mp3)$/.test(path)
             ? "audio"
             : "image",
         path,

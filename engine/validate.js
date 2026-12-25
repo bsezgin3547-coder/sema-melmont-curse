@@ -1,6 +1,7 @@
 import { easing } from "./pivot-rig.js";
 import { duration, pose } from "./animation.js";
 import { commands } from "./script.js";
+import { checkRig3d } from "./rig3d.js";
 export function validate(d) {
   function check(ok, label) {
     if (!ok) throw Error("Geçersiz alan · " + label);
@@ -83,7 +84,9 @@ export function validate(d) {
     check(!t.rig || (d.rigs && has(d.rigs, t.rig)), id);
     check(!t.hurtbox || tuple(t.hurtbox, 4), id);
     check(positive(t.hp) && ["npc", "player", "enemy"].includes(t.role), id);
-    if (t.role === "npc") check(has(d.nodes, t.dialogue) && num(t.speed), id);
+    check(!t.rig3d || (d.rig3d && has(d.rig3d, t.rig3d)), id + ".rig3d");
+    // A silent NPC is never talked to, so it needs no dialogue.
+    if (t.role === "npc") check((t.silent || has(d.nodes, t.dialogue)) && num(t.speed), id);
     if (t.role === "enemy")
       check(
         [t.delay, t.sight, t.speed, t.range, t.damage].every(positive) &&
@@ -110,6 +113,7 @@ export function validate(d) {
     }
     for (let shot of Object.values(b.shots || {})) check(has(d.shots, shot.id), id + ".shot");
   }
+  checkRig3d(d.rig3d || {}, check);
   check(has(d.shots, d.wind), "wind");
   for (let a of Object.values(d.shots))
     check(

@@ -1,0 +1,11 @@
+{
+ "schemaVersion": 1,
+ "id": "rig3d-test",
+ "type": "pack",
+ "types": {
+  "model.plague_doctor": {"name": "Veba Doktoru", "role": "npc", "rig3d": "plague_doctor", "silent": true, "speed": 0, "hp": 1, "w": 32, "h": 74, "color": "#3d5c46"}
+ },
+ "maps": {
+  "rig3d.test": {"name": "3D model test sahnesi", "width": 1400, "solid": [[0, 460, 1400, 90]], "slopes": [], "oneWay": [], "spawns": {"start": [300, 460]}, "entities": [["model.plague_doctor", 400, 460], ["ghoul.standard", 1150, 460]], "doors": [{"x": 60, "y": 460, "target": "village", "spawn": "start"}], "grapples": [], "triggers": []}
+ }
+}

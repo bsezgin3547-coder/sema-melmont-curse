@@ -146,3 +146,23 @@ Paket (`ghost-game-package`, `game/package.js`): `manifest`, `files` (TXT), tam 
 Kabul: Melmont birleşik verisi eskisiyle aynıdır; iki oyunun kaydı ayrıdır; hatalı TXT çalışan oyunu değiştirmez (`tests/game.test.js`, `tests/manager_browser.py`).
 
 Lacrimosa denetleyicisinde `encounter.preset` ortak ayarların alındığı arena kimliğidir. Yerel alanlar bu değerleri geçersiz kılar. `phase3Ratio` son fazın HP oranı, `avatarCount` pozitif tam sayı, `avatarHP` her Avatarın canıdır. `finish: "avatars"` son Avatarın ölüm klibi bittiğinde zafer verir. `finish: "boss"` aynı anda ana gövdenin hasar kilidini açar ve son vuruşu bekler.
+
+## Canlı 3D karakterler (`rig3d`)
+
+Paket bölümü `rig3d`, kimlik başına bir karakter; örnek `game/packs/rig3d.plague_doctor.json`. Varlık türü `rig3d: "<kimlik>"` ile bağlanır. `silent: true` olan NPC `dialogue` istemez.
+
+| Alan | Anlamı |
+| --- | --- |
+| `model` | `assets/…glb` yolu; tek dosya en çok 25 MiB (build denetler). Dosya adı manifestte benzersizdir |
+| `pixelsPerMeter`, `yaw`, `ground` | ölçek, derece cinsinden yön düzeltmesi, modelde zeminin yüksekliği (m) |
+| `view` | `{width,height,below}` metre; zemin noktasının çevresinde çizilen alan. Taşan parça kırpılır |
+| `camera` | ortografik `{azimuth,elevation}` derece; azimuth modelin +Z yönünden |
+| `lights`, `emissive` | ortam ışığı, yönlü ışıklar; malzeme adına göre kendinden ışıma |
+| `crossfade`, `rootNode` | klip geçişi (s); yatay konumu sabitlenen kök düğüm |
+| `states` | `{idle, move}` klip adları; duruş ve hareket bunlardan seçilir |
+| `anchors` | anchor adı → GLB düğüm adı |
+| `clips` | GLB klip adı → `{duration, loop, next?, events}`; event `{id, kind:"marker", time, anchor?}`, `time ≤ duration` |
+
+Klipler olay dosyasından üretilir: `node tools/convert-rig3d.js <animation_events.json> <kimlik> <assets/…glb>`. Yeniden çalıştırmak klipleri yeniler, elle ayarlanan alanları korur. Kabul: `tests/rig3d.test.js`.
+
+Model her zaman sağa bakacak biçimde tanımlanır; sola dönüş 2D rigler gibi aynalamadır.

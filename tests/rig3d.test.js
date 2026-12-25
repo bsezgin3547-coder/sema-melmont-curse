@@ -1,0 +1,78 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { play3d, advance3d, poses } from "../engine/rig3d.js";
+import { world, step } from "../engine/world.js";
+import { validate } from "../engine/validate.js";
+import data from "./data.js";
+
+const rig = data.rig3d.plague_doctor;
+const glb = fs.readFileSync(rig.model);
+const gltf = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)));
+const actor = () => ({ rig3d: "plague_doctor", x: 0, y: 0, vx: 0, face: 1 });
+function run(a, seconds) {
+  const seen = [];
+  for (let i = 0; i < Math.round(seconds * 60); i++) advance3d(data, a, 1 / 60, (e) => seen.push(e.id));
+  return seen;
+}
+
+test("GLB holds every clip and anchor the rig names", () => {
+  const clips = gltf.animations.map((a) => a.name).sort();
+  assert.equal(clips.length, 25);
+  assert.deepEqual(Object.keys(rig.clips).sort(), clips);
+  const nodes = new Set(gltf.nodes.map((n) => n.name));
+  for (const name of Object.values(rig.anchors)) assert.ok(nodes.has(name), name);
+  assert.ok(glb.length < 25 * 1024 * 1024);
+});
+
+test("one-shot events fire once, also at the clip end, then the next clip starts", () => {
+  const a = actor();
+  play3d(data, a, "poison_absorb_start");
+  assert.deepEqual(run(a, 1.5), ["absorb_start"]);
+  assert.equal(a.anim3d.name, "poison_absorb_loop");
+  play3d(data, a, "phase2_double_swipe");
+  assert.deepEqual(run(a, 3), ["impact_1", "impact_2"]);
+  assert.equal(a.anim3d.name, "phase2_idle");
+});
+
+test("changing or restarting a clip does not replay old events; death holds", () => {
+  const a = actor();
+  play3d(data, a, "poison_projectile");
+  assert.deepEqual(run(a, 0.5), []);
+  play3d(data, a, "hurt");
+  assert.deepEqual(run(a, 1), []);
+  assert.equal(a.anim3d.name, "idle");
+  play3d(data, a, "death");
+  assert.deepEqual(run(a, 6), ["death_complete"]);
+  assert.equal(a.anim3d.name, "death");
+});
+
+test("crossfade weights add up and end; speed scales the clock", () => {
+  const a = actor();
+  play3d(data, a, "idle");
+  run(a, 0.5);
+  play3d(data, a, "move");
+  run(a, 0.05);
+  const blend = poses(rig, a.anim3d);
+  assert.equal(blend.length, 2);
+  assert.equal(blend[0].weight + blend[1].weight, 1);
+  run(a, 0.2);
+  assert.equal(poses(rig, a.anim3d).length, 1);
+  a.anim3d.speed = 2;
+  const before = a.anim3d.time;
+  run(a, 0.5);
+  assert.ok(Math.abs(a.anim3d.time - before - 1) < 1e-6);
+});
+
+test("the test map runs without AI or dialogue, and movement picks the move clip", () => {
+  validate(structuredClone(data));
+  const map = structuredClone(data.maps["rig3d.test"]);
+  assert.ok(map.entities.some(([type]) => data.types[type].rig3d));
+  const local = { ...data, start: "rig3d.test" };
+  const w = world(local);
+  const doctor = w.actors.find((t) => t.rig3d);
+  const input = { tap: () => false, down: () => false, held: () => false, axis: () => 0 };
+  doctor.speed = 30;
+  for (let i = 0; i < 5; i++) step(w, input, 1 / 60);
+  assert.equal(doctor.anim3d.name, "move");
+});
