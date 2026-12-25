@@ -1,3 +1,4 @@
+import { combatPanel } from "./lacrimosa-combat.js";
 import { previewVoices } from "./voice.js";
 import { preview } from "./preview.js";
 import { enemySection } from "./enemies.js";
@@ -145,6 +146,7 @@ export function install(app) {
       advance(p, (duration(c) * slider.value) / 100, () => {});
     });
     enemySection(box, app, panel);
+    btn("Lacrimosa savaş testi", () => combatPanel(app));
     el(box, "h3", "Proje verisi");
     btn("Hikâye editörü", () => storyEditor(app));
     btn("İçerik editörü", edit);

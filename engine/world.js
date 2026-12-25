@@ -1,6 +1,6 @@
 import { Camera, body, inside, move } from "./core.js";
 import { entity } from "./animation.js";
-import { control, projectiles } from "./combat.js";
+import { control, projectiles, tick } from "./combat.js";
 import { think } from "./ai.js";
 import { test } from "./condition.js";
 import { summon } from "./script.js";
@@ -31,6 +31,7 @@ export function enter(s, id, spawn = "start") {
   let actors = m.entities.map(([type, x, y]) => entity(s.data, type, x, y));
   // Script-spawned enemies come back after a respawn or load until they are defeated.
   (s.story?.live[id] || []).forEach((row, i) => row && actors.push(summon(s, row, i)));
+  s.encounter?.stop();
   Object.assign(s, {
     map: m,
     id,
@@ -72,7 +73,7 @@ export function step(s, i, dt) {
       enter(s, map.travel.target);
     return;
   }
-  if (i.tap("use")) {
+  if (!s.encounter?.captor && i.tap("use")) {
     let t = nearby(s);
     if (t?.target) {
       if (!test(s, t.requires)) return;
@@ -85,10 +86,11 @@ export function step(s, i, dt) {
     }
   }
   const previousX = p.x;
-  control(s, i, dt);
+  if (!s.encounter?.captor) control(s, i, dt);
+  else tick(p, dt);
   p.runTime = p.x === previousX ? 0 : (p.runTime || 0) + dt;
   for (let t of s.actors) {
-    if (!t.hp && !t.brain) continue;
+    if (t.encounterPart || (!t.hp && !t.brain)) continue;
     if (t.role === "npc") {
       t.age += dt;
       t.vx = t.speed * Math.cos(t.age);
@@ -97,11 +99,12 @@ export function step(s, i, dt) {
   }
   if (s.spawned) s.actors.push(...s.spawned.splice(0));
   projectiles(s, dt);
+  s.encounter?.update(dt);
   // Forget fallen story enemies before they leave the list, or their fight never ends.
   for (let t of s.actors)
     if (t.tag && !t.hp && s.story?.live[s.id]) s.story.live[s.id][t.liveId] = null;
   // Rigged actors stay until their death clip has finished.
-  s.actors = s.actors.filter((t) => (t.brain ? !t.gone : t.hp) && t.y < 700);
+  s.actors = s.actors.filter((t) => (t.encounterPart ? !t.gone : t.brain ? !t.gone : t.hp) && t.y < 700);
   s.effects = s.effects.filter((a) => (a.life -= dt) > 0);
   for (let t of map.triggers) {
     let active = inside(p.x, p.y, t.rect);

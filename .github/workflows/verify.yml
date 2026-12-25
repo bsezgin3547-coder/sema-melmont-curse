@@ -32,3 +32,4 @@ jobs:
           trap 'kill $! || true' EXIT
           curl --fail --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:4173/manifest.json
           python tests/browser.py
+          python tests/lacrimosa_combat_browser.py http://127.0.0.1:4173
