@@ -3,15 +3,14 @@
 // seeking. The sound is a second element that simply loops forward.
 import { assetUrl } from "../engine/url.js";
 
-export const MENU_VIDEO = "assets/ui/menu/menu_video.mp4";
-
-export function menuVideo(app, list) {
-  const found = list.some((a) => a.path === MENU_VIDEO);
+// Each game names its own video ("menu.video" in game.json); without one the menu stays still.
+export function menuVideo(app, list, id) {
+  const path = list.find((a) => a.type === "video" && a.id === id)?.path;
   let source, video, audio, back, position;
 
   // Downloaded whole so that seeking never depends on the host's range support.
   const fetchSource = () =>
-    (source ??= fetch(assetUrl(MENU_VIDEO)).then(async (r) => {
+    (source ??= fetch(assetUrl(path)).then(async (r) => {
       if (!r.ok) throw Error(r.status);
       return URL.createObjectURL(await r.blob());
     }));
@@ -66,7 +65,7 @@ export function menuVideo(app, list) {
 
   return {
     update(dt) {
-      if (!found) return;
+      if (!path) return;
       if (!app.inMenu) {
         if (video) stop();
         return;

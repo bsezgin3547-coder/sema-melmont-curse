@@ -14,11 +14,17 @@ export const bigChange = (maps, from, to) =>
 export async function loadingScreen(app, list, own) {
   let file = loadingDefaults;
   try {
-    file = parseLoading({ ...(await (await fetch("/game/loading.json")).json()), ...own });
+    const common = await (await fetch("/game/loading.json")).json();
+    // The common picks and pictures belong to the game that declares "shared".
+    file = parseLoading({ ...common, ...(own?.shared ? {} : { pool: [], areas: {} }), ...own });
   } catch (e) {
     console.warn("loading.json okunamadı", e.message);
   }
-  const library = list.filter((a) => a.type === "loading").map((a) => a.path.slice(LOADING_DIR.length));
+  const picked = [...file.pool, ...Object.values(file.areas).flat()];
+  const library = list
+    .filter((a) => a.type === "loading")
+    .map((a) => a.path.slice(LOADING_DIR.length))
+    .filter((n) => own?.shared || picked.includes(n));
   const box = document.createElement("div"),
     talk = document.querySelector("#talk");
   box.id = "loading";

@@ -33,7 +33,7 @@ export function manifest() {
       }
       // Games are identified by folder, so their file names may repeat.
       if (path.startsWith("game/games/")) {
-        if (/\.(json|txt)$/.test(path) && /^[a-z0-9._/-]+$/.test(path) && !path.includes("/."))
+        if (/\.(json|txt|png|webp|jpe?g|mp3|ogg|wav|mp4)$/.test(path) && /^[a-z0-9._/-]+$/.test(path) && !path.includes("/."))
           entries.push({ schemaVersion: 1, id: path.slice("game/".length), type: "game", path });
         continue;
       }

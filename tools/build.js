@@ -4,6 +4,7 @@ import { manifest } from "./manifest.js";
 import { mockVoice } from "./voice.js";
 const development = process.argv.includes("--dev");
 import { compose } from "../engine/game.js";
+import { assetId } from "../engine/assets.js";
 let files = manifest();
 const json = (path) => JSON.parse(fs.readFileSync(path));
 // Every game in the build must compose cleanly. Production ships one game (--game=<id>).
@@ -20,7 +21,11 @@ for (const id of shipped) {
   const dir = "game/games/" + id + "/";
   const game = json(dir + "game.json");
   const sources = (game.story.files ?? []).map((name) => ({ name, text: fs.readFileSync(dir + name, "utf8") }));
-  const result = compose({ ...library, manifest: game, files: sources });
+  for (const a of game.assets ?? [])
+    if (!fs.existsSync(dir + "assets/" + a.file)) throw Error(id + " · özel dosya yok: " + a.file);
+  const meta = { ...library.meta, music: files.filter((f) => f.type === "music").map((f) => f.id) };
+  meta.music.push(...(game.assets ?? []).filter((a) => a.type === "music").map(assetId));
+  const result = compose({ ...library, meta, manifest: game, files: sources });
   if (result.errors.length) throw Error(id + " · " + result.errors.map((e) => e.reason).join(" · "));
 }
 files = files.filter((f) => f.type !== "game" || f.id === "games/index.json" || shipped.includes(f.id.split("/")[1]));

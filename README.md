@@ -67,6 +67,17 @@ python -m playwright install chromium
 python tests/browser.py
 ```
 
+## Tarayıcıda yapılan oyunu yayınlamak
+
+Oyun yöneticisinde **Dışa aktar (tam paket)**, sonra depo kökünde:
+
+```bash
+npm run add-game -- indirilen.oyun.json      # game/games/<id>/ (güncellemek için --replace)
+npm run build -- --game=<id>                 # dist/ yalnız bu oyunu açar
+```
+
+Oluşan klasörü ve `game/games/index.json` değişikliğini commit et.
+
 ## Web geliştirme paketi
 
 `npm run build:dev` F2, kutu/sprite/rig görünümleri ve editörlerle birlikte `dist-dev/` üretir. Yerelde `python -m http.server 8081 --bind 127.0.0.1 --directory dist-dev` ile sunup tarayıcıda 8081 portunu aç. Statik geliştirme paketinde mock önizleme, build sırasında oluşturulan test tonunu oynatır. Önbellek sayfa oturumu boyunca tutulur. Yerel Node sunucusundaki `POST /voice` uç noktasını sınamak için `npm run dev` kullan. Gamepad erişimi tarayıcı politikasıyla kapalıysa klavye ve fareyle devam edebilirsin. JSON içe/dışa aktarımı yerel dosya seçici ve indirme üzerinden çalışır.

@@ -5,6 +5,7 @@ import { validate } from "./validate.js";
 import { resolveMechanics } from "./features.js";
 import { compile, issue } from "./dsl/compile.js";
 import { encounterInfo } from "./encounters.js";
+import { checkAssets } from "./assets.js";
 
 export const ENGINE_VERSION = "1.1";
 export const gameId = /^[a-z][a-z0-9-]{1,40}$/;
@@ -25,6 +26,10 @@ export function checkManifest(m) {
   if (!["packs", "txt"].includes(m.story?.source)) fail("story.source");
   if (m.names && !(Array.isArray(m.names) && m.names.length && m.names.every((n) => typeof n === "string" && n)))
     fail("names");
+  checkAssets(m.assets);
+  for (const [k, v] of Object.entries(m.theme ?? {}))
+    if (!["text", "accent", "background"].includes(k) || !/^#[0-9a-f]{6}$/i.test(v)) fail("theme." + k);
+  for (const k of ["video", "image"]) if (m.menu?.[k] !== undefined && typeof m.menu[k] !== "string") fail("menu." + k);
   return m;
 }
 

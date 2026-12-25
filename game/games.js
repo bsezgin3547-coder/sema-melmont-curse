@@ -1,6 +1,7 @@
 // Finds the games (built in or made in the browser) and composes the one to run.
 import { compose } from "../engine/game.js";
 import { merge } from "../engine/packs.js";
+import { assetId } from "../engine/assets.js";
 
 const json = async (path) => {
   const r = await fetch("/" + path);
@@ -35,7 +36,11 @@ export async function openGame(list, id, extra = []) {
   const wanted = games.find((g) => g.id === (id ?? fallback)),
     record = wanted ?? games.find((g) => g.id === fallback) ?? games[0];
   const audio = list.filter((a) => a.type === "music").map((a) => a.id);
-  const build = (game) => compose({ ...lib, meta: { ...lib.meta, music: audio }, manifest: game.manifest, files: game.files });
+  const build = (game) => {
+    const own = Array.isArray(game.manifest.assets) ? game.manifest.assets.filter((a) => a.type === "music") : [];
+    const meta = { ...lib.meta, music: [...audio, ...own.map(assetId)] };
+    return compose({ ...lib, meta, manifest: game.manifest, files: game.files });
+  };
   let current = record,
     result = build(current);
   // A broken browser game never blocks the default one.

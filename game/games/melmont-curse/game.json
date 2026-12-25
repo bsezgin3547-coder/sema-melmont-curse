@@ -11,5 +11,8 @@
   "player": "hero",
   "names": ["Sema", "Sera"],
   "saveKey": "ghost",
+  "menu": { "video": "menu/menu_video.mp4" },
+  "music": { "shared": true },
+  "loading": { "shared": true },
   "ui": { "endTitle": "Sema Melmont's Curse", "sandbox": true }
 }

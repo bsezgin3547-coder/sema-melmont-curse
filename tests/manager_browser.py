@@ -68,7 +68,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
     page.locator("pre.report").get_by_text("boss.yok").first.wait_for()
     button("← Geri").click()
     with page.expect_download() as got:
-        page.locator(".game-card", has_text="Deneme Oyunu").get_by_role("button", name="Dışa aktar").click()
+        page.locator(".game-card", has_text="Deneme Oyunu").get_by_role("button", name="Dışa aktar (tam paket)").click()
     package = tmp / "paket.json"
     got.value.save_as(package)
     assert "boss.yok" not in package.read_text(encoding="utf-8")
@@ -76,6 +76,28 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
     page.locator(".game-card", has_text="Deneme Oyunu").wait_for(state="detached")
     page.get_by_label("Paket içe aktar (.json)").set_input_files(str(package))
     page.locator(".game-card", has_text="Deneme Oyunu").wait_for()
+
+    # Private art, theme and title background stay with that game and travel in the full package.
+    page.locator(".game-card", has_text="Deneme Oyunu").get_by_role("button", name="Ayarlar ve hikâye").click()
+    page.get_by_label("Dosya seç").set_input_files("assets/ui/loading/loading_screen1.png")
+    page.get_by_label("Ana menü arka planı").select_option("loading_screen1")
+    page.get_by_label("Vurgu rengi özel").check()
+    page.get_by_label("Vurgu rengi", exact=True).fill("#33ccff")
+    shot(page, "look.png")
+    button("Kaydet").click()
+    with page.expect_download() as got:
+        page.locator(".game-card", has_text="Deneme Oyunu").get_by_role("button", name="Dışa aktar (tam paket)").click()
+    got.value.save_as(tmp / "tam.json")
+    assert "data:image/png;base64," in (tmp / "tam.json").read_text(encoding="utf-8")
+    page.goto(URL + "/?oyun=deneme-oyunu")
+    button("Yeni oyun").wait_for()
+    style = page.evaluate("document.documentElement.getAttribute('style')")
+    assert "--theme-accent" in style and "--menu-image" in style, style[:200]
+    assert page.locator("#menu-video").count() == 0
+    shot(page, "ozel-menu.png")
+    page.goto(URL)
+    page.locator("#menu-video").wait_for(state="attached")
+    button("Oyun yöneticisi").click()
 
     # A built-in game is copied to an editable TXT game.
     page.locator(".game-card", has_text="Sema Melmont").get_by_role("button", name="Çoğalt").click()

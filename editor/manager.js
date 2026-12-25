@@ -3,7 +3,9 @@
 // TXT files are its only story source and the compiled form is never stored.
 import { el, select } from "../engine/ui.js";
 import { loadGames, saveGame, removeGame } from "../engine/store.js";
-import { checkManifest, compose, gameId, ENGINE_VERSION } from "../engine/game.js";
+import { compose, gameId, ENGINE_VERSION } from "../engine/game.js";
+import { packageOf, readPackage } from "../game/package.js";
+import { assetKinds, assetId, checkAssets, checkData, mime } from "../engine/assets.js";
 import { formatIssue } from "../engine/dsl/compile.js";
 import { exportStory } from "../engine/dsl/export.js";
 import { mechanics } from "../engine/features.js";
@@ -31,38 +33,28 @@ const play = (id, scene) =>
   location.assign("?oyun=" + encodeURIComponent(id) + (scene ? "&sahne=" + encodeURIComponent(scene) : ""));
 
 // A light package references the shared library by id and carries only the game's own data.
-export function packageOf(record, data) {
-  const manifest = structuredClone(record.manifest);
-  const maps = new Set(), types = new Set();
-  for (const scene of Object.values(data?.scenes ?? {}))
-    for (const c of scene.steps) {
-      if (c.do === "map" || c.do === "encounter") maps.add(c.id ?? c.map);
-      if (c.do === "spawn" || c.do === "interact") types.add(c.type ?? c.actor);
-    }
-  return {
-    schemaVersion: 1,
-    type: "ghost-game-package",
-    engine: ENGINE_VERSION,
-    manifest,
-    files: record.files,
-    dependencies: { player: data?.player, maps: [...maps], types: [...types] },
-  };
-}
-
-export function readPackage(text) {
-  const v = JSON.parse(text);
-  if (v.type !== "ghost-game-package" || v.schemaVersion !== 1) throw Error("Bu dosya bir oyun paketi değil.");
-  checkManifest(v.manifest);
-  if (!Array.isArray(v.files) || !v.files.every((f) => typeof f.name === "string" && typeof f.text === "string"))
-    throw Error("Paketteki hikâye dosyaları bozuk.");
-  const manifest = structuredClone(v.manifest);
-  delete manifest.saveKey; // every browser game keeps its own save area
-  return { id: manifest.id, manifest, files: v.files.map(({ name, text }) => ({ name, text })) };
-}
-
 const slug = (v) =>
   v.toLocaleLowerCase("tr").replace(/[çğıöşü]/g, (c) => ({ ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u" })[c])
     .replace(/[^a-z0-9]+/g, "-").replace(/^[^a-z]+|-+$/g, "").slice(0, 40);
+
+const toDataUrl = (blob, type) =>
+  new Promise((done, fail) => {
+    const reader = new FileReader();
+    reader.onload = () => done(reader.result);
+    reader.onerror = () => fail(reader.error);
+    reader.readAsDataURL(type ? new Blob([blob], { type }) : blob);
+  });
+// The private files of a game as data, wherever they are kept.
+async function assetData(record) {
+  if (!record.builtin) return structuredClone(record.assets ?? {});
+  const out = {};
+  for (const { file } of record.manifest.assets ?? []) {
+    const r = await fetch("/game/games/" + record.id + "/assets/" + file);
+    if (!r.ok) throw Error(file + " okunamadı");
+    out[file] = await toDataUrl(await r.blob(), mime[file.split(".").at(-1)]);
+  }
+  return out;
+}
 
 export function install(app) {
   const { game } = app;
@@ -119,14 +111,15 @@ export function install(app) {
   async function keep(record) {
     const result = game.build(record);
     if (!result.data) throw Error(result.errors.map(formatIssue).join("\n\n"));
-    await saveGame({ id: record.id, manifest: record.manifest, files: record.files });
+    for (const { file } of record.manifest.assets ?? []) checkData(file, record.assets?.[file]);
+    await saveGame({ id: record.id, manifest: record.manifest, files: record.files, assets: record.assets ?? {} });
     const i = game.games.findIndex((g) => g.id === record.id);
     game.games.splice(i < 0 ? game.games.length : i, i < 0 ? 0 : 1, record);
     navigator.storage?.persist?.();
     return result;
   }
   // Editing a built-in game works on a copy, so the shipped one stays as it is.
-  function copy(source) {
+  async function copy(source) {
     const id = freeId(source.id + "-kopya"),
       manifest = structuredClone(source.manifest);
     Object.assign(manifest, { id, title: source.manifest.title + " (kopya)" });
@@ -142,7 +135,7 @@ export function install(app) {
       manifest.libraryStory = "keep";
     } else
       files = files.map((f) => ({ ...f, text: f.text.replace(/^@hikaye .*$/m, "@hikaye " + id) }));
-    return { id, manifest, files };
+    return { id, manifest, files, assets: await assetData(source) };
   }
 
   function list() {
@@ -151,12 +144,12 @@ export function install(app) {
     btn(top, "Yeni oyun oluştur", () => form());
     btn(top, "Ortak kütüphane", () => shelf());
     btn(top, "Katalog indir", () =>
-      download("ICERIK_KATALOGU.txt", catalog(game.lib.data, game.lib.meta, app.assets) + "\n"));
+      download("ICERIK_KATALOGU.txt", catalog(game.lib.data, game.lib.meta, app.shared) + "\n"));
     const load = picker(top, "Paket içe aktar (.json)");
     load.accept = ".json";
     load.onchange = async () => {
       try {
-        const record = readPackage(await load.files[0].text());
+        const record = readPackage(await load.files[0].text(), (id) => game.games.find((g) => g.id === id)?.assets);
         if (game.games.some((g) => g.id === record.id)) {
           if (game.games.find((g) => g.id === record.id).builtin) {
             const id = freeId(record.id);
@@ -183,11 +176,15 @@ export function install(app) {
       btn(row, "Oyna / devam et", () => play(g.id));
       if (!g.builtin) btn(row, "Ayarlar ve hikâye", () => form(g));
       btn(row, "Çoğalt", async () => {
-        await keep(copy(g));
+        await keep(await copy(g));
         list();
       });
-      btn(row, "Dışa aktar", () =>
-        download(g.id + ".oyun.json", JSON.stringify(packageOf(g, game.build(g).data), null, 1), "application/json"));
+      const save = async (full) => {
+        const made = packageOf(g, game.build(g).data, full ? await assetData(g) : undefined);
+        download(g.id + (full ? "" : "-hafif") + ".oyun.json", JSON.stringify(made, null, 1), "application/json");
+      };
+      btn(row, "Dışa aktar (tam paket)", () => save(true));
+      if (g.manifest.assets?.length) btn(row, "Hafif paket", () => save(false));
       if (!g.builtin)
         btn(row, "Kaldır", async () => {
           if (!confirm(g.manifest.title + " bu cihazdan kaldırılsın mı? Ortak içerikler silinmez.")) return;
@@ -197,6 +194,102 @@ export function install(app) {
         });
     }
     el(box, "p", "Tarayıcı verisi temizlenirse bu cihazdaki oyunlar silinir. Dışa aktararak yedekle.");
+  }
+
+  // Title screen, theme colours, music and the game's private files.
+  function lookFields(box, m, stored, choose) {
+    let list = structuredClone(m.assets ?? []);
+    const data = structuredClone(stored ?? {});
+    el(box, "h3", "Özel dosyalar (yalnız bu oyuna ait)");
+    el(box, "p", "Ortak bir görselle aynı ada sahip dosya (ör. ui-panel.png, ghoul.png) bu oyunda onun yerine geçer.");
+    const kind = choose("Dosya türü", Object.keys(assetKinds), "image"),
+      input = picker(box, "Dosya seç");
+    input.multiple = true;
+    const shownList = el(box, "div"),
+      selects = [];
+    const options = (type, shared) => [
+      "",
+      ...new Set([...shared, ...list.filter((a) => a.type === type).map(assetId)]),
+    ];
+    const bind = (name, type, value, shared = () => []) => {
+      const s = choose(name, options(type, shared()), value ?? "");
+      selects.push({ s, type, shared });
+      return s;
+    };
+    const sharedIds = (type) => () => app.shared.filter((a) => a.type === type).map((a) => a.id);
+    const picture = bind("Ana menü arka planı", "image", m.menu?.image),
+      video = bind("Ana menü videosu", "video", m.menu?.video, sharedIds("video"));
+    const areas = { menu: "Ana menü müziği", idle: "Keşif müziği", combat: "Savaş müziği", boss: "Boss müziği" };
+    const tracks = Object.fromEntries(
+      Object.entries(areas).map(([area, name]) => {
+        const now = m.music?.areas?.[area]?.[0];
+        return [area, bind(name, "music", now && "music/" + now, sharedIds("music"))];
+      }),
+    );
+    const colors = Object.fromEntries(
+      Object.entries({ text: "Yazı rengi", accent: "Vurgu rengi", background: "Arka plan rengi" }).map(([k, name]) => {
+        const on = check(box, name + " özel", !!m.theme?.[k]),
+          color = labelled(box, name);
+        color.type = "color";
+        color.value = m.theme?.[k] ?? { text: "#efe4d8", accent: "#dfb78b", background: "#0f0e17" }[k];
+        return [k, { on, color }];
+      }),
+    );
+    const render = () => {
+      shownList.replaceChildren();
+      for (const a of list) {
+        const row = el(shownList, "p", a.type + " · " + a.file + " ");
+        btn(row, "Sil", () => {
+          list = list.filter((x) => x !== a);
+          delete data[a.file];
+          render();
+        });
+      }
+      for (const { s, type, shared } of selects) {
+        const value = s.value;
+        s.replaceChildren();
+        for (const v of options(type, shared())) el(s, "option", v || "—").value = v;
+        s.value = value;
+      }
+    };
+    input.onchange = async () => {
+      try {
+        for (const file of input.files) {
+          const name = file.name.toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD")
+              .replace(/[^a-z0-9._-]+/g, "-").replace(/^[^a-z]+/, ""),
+            entry = { type: kind.value, file: name },
+            next = [...list.filter((a) => a.file !== name), entry];
+          checkAssets(next);
+          const url = await toDataUrl(file, mime[name.split(".").at(-1)]);
+          checkData(name, url);
+          list = next;
+          data[name] = url;
+        }
+      } catch (e) {
+        report(box.closest("dialog"), e.message);
+      }
+      input.value = "";
+      render();
+    };
+    render();
+    return {
+      assets: () => data,
+      values() {
+        const theme = Object.fromEntries(
+          Object.entries(colors).filter(([, v]) => v.on.checked).map(([k, v]) => [k, v.color.value]),
+        );
+        const chosen = { ...m.music?.areas };
+        for (const [area, s] of Object.entries(tracks))
+          if (s.value) chosen[area] = [s.value.replace(/^music\//, "")];
+          else delete chosen[area];
+        return {
+          assets: list,
+          theme,
+          menu: { ...(picture.value && { image: picture.value }), ...(video.value && { video: video.value }) },
+          music: { ...m.music, areas: chosen },
+        };
+      },
+    };
   }
 
   function form(record) {
@@ -249,9 +342,7 @@ export function install(app) {
     el(box, "h3", "Başlangıç ekipmanı");
     const owned = Array.isArray(m.inventory) ? Object.fromEntries(m.inventory.map((k) => [k, 1])) : m.inventory ?? {};
     const gear = Object.fromEntries(Object.entries(lib.items).map(([k, v]) => [k, check(box, v.name, !!owned[k])]));
-    el(box, "h3", "Müzik");
-    const tracks = app.assets.filter((a) => a.type === "music").map((a) => a.id),
-      menuTrack = choose("Ana menü müziği", ["", ...tracks], (m.music?.areas?.menu?.[0] ?? "") && "music/" + m.music.areas.menu[0]);
+    const look = lookFields(box, m, record?.assets, choose);
     el(box, "h3", "Hikâye (TXT)");
     el(box, "p", files.length ? "Yüklü: " + files.map((f) => f.name).join(", ") : "Henüz dosya yok.");
     const txt = picker(box, "TXT dosyaları");
@@ -275,9 +366,7 @@ export function install(app) {
         settings: { ...m.settings, speed: Number(speed.value), souls: Number(souls.value) || 0 },
         overrides: { ...m.overrides, types: { ...m.overrides?.types, [hero.value]: { ...patch, hp: Number(hp.value) } } },
         ui: { ...m.ui, endTitle: title.value.trim() },
-        music: menuTrack.value
-          ? { ...m.music, areas: { ...m.music?.areas, menu: [menuTrack.value.replace(/^music\//, "")] } }
-          : m.music,
+        ...look.values(),
       };
       if (!gameId.test(next.id)) throw Error("Oyun ID: küçük harf, rakam ve tire; harfle başlar.");
       if (!record && game.games.some((g) => g.id === next.id)) throw Error("Bu ID kullanılıyor: " + next.id);
@@ -290,7 +379,7 @@ export function install(app) {
           reader.readAsDataURL(cover.files[0]);
         });
       }
-      return { id: next.id, manifest: next, files };
+      return { id: next.id, manifest: next, files, assets: look.assets() };
     }
     const describe = (result) =>
       [...result.errors, ...result.warnings].map(formatIssue).join("\n\n") || "Hata ve uyarı yok.";
@@ -341,8 +430,8 @@ export function install(app) {
     section("Yetenekler", Object.entries(game.lib.data.perks).map(([k, v]) => k + " · " + v.name));
     section("Mekanikler", Object.entries(mechanics).map(([k, v]) => k + " · " + v.name));
     section("Animasyonlar", Object.keys(game.lib.data.clips));
-    section("Görseller", app.assets.filter((a) => a.type === "image").map((a) => a.id));
-    section("Müzikler", app.assets.filter((a) => a.type === "music").map((a) => a.id));
+    section("Görseller", app.shared.filter((a) => a.type === "image").map((a) => a.id));
+    section("Müzikler", app.shared.filter((a) => a.type === "music").map((a) => a.id));
     el(box, "p", "Animasyon ve rig önizlemesi: oyunu açıp F2 → İçerik editörü.");
   }
 

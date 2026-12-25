@@ -29,7 +29,8 @@ export function areaKeys(s, { menu, boss, combat }) {
 export async function soundtrack(app, list, own) {
   let file = defaults;
   try {
-    file = parseMusic({ ...(await (await fetch("/game/music.json")).json()), ...own });
+    const common = await (await fetch("/game/music.json")).json();
+    file = parseMusic({ ...common, ...(own?.shared ? {} : { areas: {} }), ...own });
   } catch (e) {
     console.warn("music.json okunamadı", e.message);
   }

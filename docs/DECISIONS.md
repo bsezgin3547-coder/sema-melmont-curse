@@ -38,3 +38,7 @@
 - TXT oyununda kütüphanenin hikâyesi (sahneler, görevler) çıkarılır; kütüphane NPC'lerinin konuşabilmesi için onların replikleri kalır.
 - Kayıt anahtarı: Melmont eski `ghost` anahtarını korur, diğerleri `ghost:<id>`. Kayıt sürümü 2 kaldı; `game`, `scene`, `vars` alanları isteğe bağlı eklendi, eski kayıtlar açılır. Eski motor yeni alanları yok sayar.
 - Tarayıcıda üretilen oyunlar IndexedDB'de tutulur ve yalnız geliştirme build'inde oynanır. Yeni bağımlılık yok.
+- Yeni oyun ortak kütüphanenin mekânını ve karakterlerini alır, eski hikâyesini almaz (NPC sözü, kapı koşulu, koşullu eşya, ipucu). Melmont kendi JSON paketlerinden aynen çalışır.
+- Boss denetleyicileri `engine/encounters.js` kayıt tablosunda; `engine/` oyun koduna bağlanmaz, kayıt `game/bosses/index.js` içindedir.
+- Oyuna özel dosyalar `engine/url.js` adres tablosuyla yüklenir; tarayıcı oyunlarında blob adresi kullanılır. Yeni bağımlılık yok.
+- `npm run add-game` paketi doğrulamadan depoya hiçbir şey yazmaz.

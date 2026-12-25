@@ -131,8 +131,16 @@ Sema için yaklaşık 163 cm boyun dünya karşılığı mevcut 60 piksel yükse
 | `player`, `names`, `startMap`, `startGold`, `inventory` | başlangıç |
 | `mechanics` | `{ "mask": false }`; yazılmayan açık. Liste: `engine/features.js` |
 | `settings`, `overrides`, `content` | hareket ayarları; kütüphane kaydını bu oyun için değiştirme; oyuna özel yeni kayıtlar |
-| `ui`, `music`, `loading`, `saveKey` | bitiş başlığı/sandbox; `music.json` ve `loading.json` üzerine yazma; kayıt alanı |
+| `menu` | `{ "video", "image" }` asset kimlikleri; yazılmayan oyunda menü sade |
+| `theme` | `{ "text", "accent", "background" }`, `#rrggbb` |
+| `assets` | `[{ "type": "image\|audio\|music\|loading\|video", "file" }]`; dosya `game/games/<id>/assets/` altında. Aynı kimlikli ortak görsel/sesin yerine yalnız bu oyunda geçer (`ui-panel.png` gibi) |
+| `libraryStory` | `"keep"`: ortak NPC replikleri, kapı koşulları ve ipuçları korunur (Melmont kopyaları). Yoksa nötrlenir |
+| `ui`, `music`, `loading`, `saveKey` | bitiş başlığı/sandbox; `music.json` ve `loading.json` üzerine yazma (`shared: true` olmayan oyun ortak atamaları almaz); kayıt alanı |
 
 Oynanabilir tip `hud: { portrait, mask, crop, maskCrop }` ve `settings` alabilir. Yeni komutlar: `encounter`, `item`, `var`; `waitKill.lose`; koşul `{ "var": ["ad", ">=", 2] }`; seçim `goto`.
+
+Boss arenası: haritada `encounter.controller` (kayıt: `game/bosses/index.js`), `encounter.boss` (tip kimliği), `encounter.rigs`.
+
+Paket (`ghost-game-package`, `game/package.js`): `manifest`, `files` (TXT), tam pakette `assets: { dosya: data URL }`. Dosya sınırı 25 MB, toplam 80 MB; uzantı ile veri türü uyuşmalı.
 
 Kabul: Melmont birleşik verisi eskisiyle aynıdır; iki oyunun kaydı ayrıdır; hatalı TXT çalışan oyunu değiştirmez (`tests/game.test.js`, `tests/manager_browser.py`).

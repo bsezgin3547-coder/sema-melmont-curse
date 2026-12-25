@@ -15,6 +15,7 @@ import { loadingScreen } from "./game/loading.js";
 import { menuVideo } from "./game/menuvideo.js";
 import { openGame } from "./game/games.js";
 import { reachableImages } from "./engine/game.js";
+import { applyLook, gameAssets } from "./game/look.js";
 import "./game/bosses/index.js";
 async function boot() {
   let canvas = document.querySelector("canvas"),
@@ -35,6 +36,8 @@ async function boot() {
     );
     list = list.filter((a) => a.type !== "image" || needed.has(a.id));
   }
+  const own = gameAssets(list, game.record);
+  list = own.list;
   let mixer = new Mixer(list);
   let app = {
     clock,
@@ -46,8 +49,10 @@ async function boot() {
     c: canvas.getContext("2d"),
     media: await loadMedia(list),
     game,
-    assets,
+    assets: [...assets.filter((a) => !own.ids.has(a.id)), ...list.filter((a) => own.ids.has(a.id))],
+    shared: assets,
   };
+  const manifest = game.record.manifest;
   app.reset = (data) => {
     let s = world(validate(data));
     initStory(s);
@@ -59,9 +64,13 @@ async function boot() {
   app.sources = { project: game.result.project, packs: game.result.packs };
   app.reset(game.result.data);
   document.title = game.result.data.game.title + " · Ghost Engine";
-  app.music = await soundtrack(app, list, game.record.manifest.music);
-  app.loading = await loadingScreen(app, list, game.record.manifest.loading);
-  const video = menuVideo(app, list);
+  applyLook(manifest, app.media, own.ids);
+  app.music = await soundtrack(app, list, manifest.music);
+  app.loading = await loadingScreen(app, list, {
+    ...manifest.loading,
+    pool: [...(manifest.loading?.pool ?? []), ...own.loading],
+  });
+  const video = menuVideo(app, list, manifest.menu?.video);
   await import("./editor/panel.js").then((m) => m.install(app));
   menus(app);
   manager?.install(app);
