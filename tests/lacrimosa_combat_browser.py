@@ -28,9 +28,11 @@ with sync_playwright() as pw:
     page.get_by_role("button", name="Boss AI açık").click()
     page.get_by_role("button", name="Yakalama kolu", exact=True).click()
     page.wait_for_function("testApp.s.encounter.captor", timeout=9000)
+    # Direct the gameplay inputs at the field after leaving the developer dialog.
+    page.get_by_label("Oyun alanı").click(position={"x": 300, "y": 250})
     page.keyboard.down("KeyD")
     page.keyboard.press("Space")
-    page.get_by_label("Oyun alanı").click(position={"x": 300, "y": 250})
+    assert not page.locator("dialog").is_visible(), page.locator("dialog").inner_text()
     assert page.evaluate("testApp.s.encounter.captor && !testApp.s.p.clip && !testApp.s.p.vx")
     page.keyboard.up("KeyD")
     try:
