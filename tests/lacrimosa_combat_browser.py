@@ -19,7 +19,7 @@ with sync_playwright() as pw:
     page.get_by_role("button", name="Lacrimosa savaş testi", exact=True).click()
     page.get_by_label("Başlangıçta boss AI açık").uncheck()
     page.get_by_role("button", name="Karşılaşmayı başlat").click()
-    page.wait_for_function("testApp.s.encounter && !testApp.loading.active")
+    page.wait_for_function("testApp.s.encounter && testApp.s.elapsed > 0.05 && !testApp.loading.active")
     x = page.evaluate("testApp.s.p.x")
     page.keyboard.down("KeyD")
     page.wait_for_function("x => testApp.s.p.x > x + 3", arg=x)
