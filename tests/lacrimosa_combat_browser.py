@@ -91,6 +91,15 @@ with sync_playwright() as pw:
       f.ai=false;f.request('arm');until(()=>f.captor,'capture before exit');
       enter(s,'village');check(!s.encounter && !s.actors.some(t=>t.encounterPart),'exit');
     }""")
+    page.keyboard.press("F2")
+    page.get_by_role("button", name="Lacrimosa savaş testi", exact=True).click()
+    page.get_by_role("button", name="Faz 3", exact=True).click()
+    page.get_by_role("button", name="Kapat ×").click()
+    page.wait_for_function("testApp.s.encounter.hands.some(a=>a.kind==='avatar' && a.state==='idle')")
+    page.keyboard.press("F2")
+    page.get_by_role("button", name="Lacrimosa savaş testi", exact=True).click()
+    page.get_by_role("button", name="Gövde saldırısı", exact=True).click()
+    page.wait_for_function("testApp.s.encounter.hands[0].state==='fallen_idle'")
     assert not errors, errors
     print("F2 ve Chromium savaş kontrolleri geçti.")
     browser.close()

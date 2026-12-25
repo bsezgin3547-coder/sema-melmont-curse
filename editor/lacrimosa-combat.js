@@ -1,5 +1,6 @@
 import { el, field } from "../engine/ui.js";
-import { startEncounter } from "../game/lacrimosa-combat.js";
+import { startEncounter } from "../engine/encounters.js";
+import { attacks } from "../game/bosses/lacrimosa-avatar.js";
 
 export function combatPanel(app) {
   const box = app.open("Lacrimosa · Savaş testi"),
@@ -13,7 +14,7 @@ export function combatPanel(app) {
     fight ? "Karşılaşmayı sıfırla" : "Karşılaşmayı başlat",
     () => {
       if (app.s.story) app.reset(app.data);
-      startEncounter(app.s).ai = startAI.checked;
+      startEncounter(app.s, "lacrimosa.test").ai = startAI.checked;
       app.close();
     },
   );
@@ -27,10 +28,10 @@ export function combatPanel(app) {
   field(box, "Boss HP", b.hp, (v) => {
     if (Number.isFinite(v)) b.hp = Math.max(0, Math.min(v, b.max));
   });
-  for (const phase of [1, 2])
+  for (const phase of [1, 2, 3])
     el(box, "button", "Faz " + phase, () => {
       if (phase === 1) b.hp = b.max;
-      else b.hp = Math.min(b.hp, b.max * fight.cfg.phaseRatio);
+      else b.hp = Math.ceil(b.max * (phase === 3 ? fight.cfg.phase3Ratio : fight.cfg.phaseRatio));
       fight.phase(phase);
       combatPanel(app);
     });
@@ -48,6 +49,14 @@ export function combatPanel(app) {
     },
   );
   const status = el(box, "p");
+  if (b.phase === 3) {
+    for (const [index, label] of ["Alt el darbesi", "Çift savurma", "Dört el koşusu", "Gövde saldırısı"].entries())
+      el(box, "button", label, () => {
+        if (fight.avatarAttack(attacks[index])) app.close();
+        else status.textContent = "Avatarın doğuşu veya önceki hareketi henüz bitmedi.";
+      });
+    return;
+  }
   for (const [label, kind] of [
     ["Saldırı eli", "attack"],
     ["Koruyucu kafes", "shield"],

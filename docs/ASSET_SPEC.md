@@ -144,3 +144,5 @@ Boss arenası: haritada `encounter.controller` (kayıt: `game/bosses/index.js`),
 Paket (`ghost-game-package`, `game/package.js`): `manifest`, `files` (TXT), tam pakette `assets: { dosya: data URL }`. Dosya sınırı 25 MB, toplam 80 MB; uzantı ile veri türü uyuşmalı.
 
 Kabul: Melmont birleşik verisi eskisiyle aynıdır; iki oyunun kaydı ayrıdır; hatalı TXT çalışan oyunu değiştirmez (`tests/game.test.js`, `tests/manager_browser.py`).
+
+Lacrimosa denetleyicisinde `encounter.preset` ortak ayarların alındığı arena kimliğidir. Yerel alanlar bu değerleri geçersiz kılar. `phase3Ratio` son fazın HP oranı, `avatarCount` pozitif tam sayı, `avatarHP` her Avatarın canıdır. `finish: "avatars"` son Avatarın ölüm klibi bittiğinde zafer verir. `finish: "boss"` aynı anda ana gövdenin hasar kilidini açar ve son vuruşu bekler.

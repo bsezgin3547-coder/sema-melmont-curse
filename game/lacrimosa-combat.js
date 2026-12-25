@@ -1,3 +1,4 @@
+import { updateFinalPhase, avatarAttack } from "./bosses/lacrimosa-avatar.js";
 import { body, clamp, overlap, rect } from "../engine/core.js";
 import { advance, play } from "../engine/animation.js";
 import { hurt, tick } from "../engine/combat.js";
@@ -5,6 +6,7 @@ import { enter } from "../engine/world.js";
 import { drawPivot, pivotPose, worldAnchor } from "../engine/pivot-rig.js";
 
 const rigIds = {
+  avatar: "lacrimosa.avatar",
   boss: "boss.lacrimosa",
   attack: "lacrimosa.attack_hand",
   shield: "lacrimosa.shield_hand",
@@ -12,6 +14,7 @@ const rigIds = {
   chain: "lacrimosa.grab_arm",
 };
 const sizes = {
+  avatar: [68,184],
   boss: [90, 134],
   attack: [45, 90],
   shield: [42, 120],
@@ -19,6 +22,7 @@ const sizes = {
   chain: [44, 64],
 };
 const names = {
+  avatar: "Avatar",
   boss: "Lacrimosa",
   attack: "Taş el",
   shield: "Koruyucu el",
@@ -27,7 +31,11 @@ const names = {
 };
 
 export function startEncounter(s, map = "lacrimosa.test", { testing = true } = {}) {
-  enter(s, map);
+  // Old chapter-four saves can still contain the replaced placeholder enemy.
+  const live = s.story?.live[map];
+  if (live && s.data.maps[map].encounter.preset)
+    live.forEach((row,i) => { if (row?.[0] === rigIds.boss && row[3] === "lacrimosa") live[i] = null; });
+  enter(s, map, s.data.maps[map].spawns.fight ? "fight" : "start");
   if (testing) s.testing = true;
   s.p.hp = s.p.max;
   s.encounter = new Lacrimosa(s);
@@ -45,11 +53,12 @@ class Lacrimosa {
 
   constructor(s) {
     this.s = s;
-    this.cfg = { ...s.map.encounter };
+    this.cfg = { ...s.data.maps[s.map.encounter.preset]?.encounter, ...s.map.encounter };
     this.floor = s.map.solid[0][1];
     this.boss = this.actor("boss", 805, this.cfg.bossHP);
+    this.boss.minHP = 1;
     this.boss.damageBlocked = () =>
-      this.hands.filter((t) => t.kind === "shield" && t.hp && t.closed)
+      (this.boss.phase === 3 && this.boss.minHP > 0) || this.hands.filter((t) => t.kind === "shield" && t.hp && t.closed)
         .length === 2;
     this.clip(this.boss, "idle");
     this.rest = this.cfg.cooldown;
@@ -161,16 +170,19 @@ class Lacrimosa {
     this.s.encounter = null;
   }
   phase(n) {
+    if (n === 3 && this.boss.phase === 3) return;
     this.removeHands();
+    this.finalSpawned = false;
+    this.boss.minHP = 1;
     this.boss.phase = n;
     this.pending = null;
-    this.clip(this.boss, n === 2 ? "rage_idle" : "idle");
+    this.clip(this.boss, n === 3 ? "phase3_transition" : n === 2 ? "rage_idle" : "idle");
     this.rest = this.cfg.cooldown;
   }
   request(kind) {
     const need = kind === "shield" || kind === "rage" ? 2 : 1;
     if (
-      !this.boss.hp ||
+      this.boss.phase === 3 || !this.boss.hp ||
       this.pending ||
       this.hands.length ||
       need > this.cfg.maxHands ||
@@ -394,6 +406,9 @@ class Lacrimosa {
     if (t.state === "chain_emerge") this.aimChain(t);
     this.clip(t, next);
   }
+  avatarAttack(name) {
+    return this.hands.some(t => avatarAttack(this,t,name));
+  }
   update(dt) {
     const b = this.boss;
     if (!b.hp || !this.s.p.hp) {
@@ -402,6 +417,8 @@ class Lacrimosa {
     }
     tick(b, dt);
     if (b.phase === 1 && b.hp <= b.max * this.cfg.phaseRatio) this.phase(2);
+    if (b.phase === 2 && b.hp <= b.max * this.cfg.phase3Ratio) this.phase(3);
+    if (b.phase === 3) return updateFinalPhase(this, dt);
     advance(b, dt, (e) => {
       if (e.id === "command" && this.pending) {
         this.spawn(this.pending);

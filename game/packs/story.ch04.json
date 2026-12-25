@@ -84,11 +84,12 @@
   },
   "s04.nave": {
    "name": "Ana ibadet salonu",
+   "encounter": {"controller":"lacrimosa","preset":"lacrimosa.test"},
    "width": 1300,
    "solid": [[0, 460, 1300, 90]],
    "slopes": [],
    "oneWay": [[430, 350, 170], [760, 300, 170]],
-   "spawns": {"start": [140, 450], "back": [1130, 450]},
+   "spawns": {"start": [140, 450], "back": [1130, 450], "fight": [550, 460]},
    "entities": [],
    "doors": [
     {"x": 60, "y": 460, "target": "s04.crypt", "spawn": "back"},
@@ -629,8 +630,8 @@
     {"do": "music", "id": "music.boss.lacrimosa"},
     {"do": "movie", "id": "cine.boss.lacrimosa"},
     {"do": "say", "node": "l435"},
-    {"do": "spawn", "type": "boss.lacrimosa", "x": 820, "y": 460, "tag": "lacrimosa"},
-    {"do": "waitKill", "tag": "lacrimosa", "label": "Lacrimosa · savaş"},
+    {"do": "map", "id": "s04.nave", "spawn": "fight"},
+    {"do": "encounter", "map": "s04.nave", "label": "Lacrimosa · savaş"},
     {"do": "flag", "set": "boss.lacrimosa.down", "value": true},
     {"do": "flag", "set": "hidden.soul.lacrimosa", "value": true},
     {"do": "music", "id": null}
