@@ -1,5 +1,6 @@
 import { current } from "../engine/script.js";
 import { fill } from "../engine/condition.js";
+import { has } from "../engine/features.js";
 import { slimBar, ease } from "./bar.js";
 
 // Which inventory entries each quick slot counts. "oil" has no item yet and shows zero.
@@ -15,8 +16,7 @@ export const barLength = (base, max, baseMax, limit = base * 2) =>
 export const clock = (seconds) =>
   Math.floor(Math.ceil(seconds) / 60) + ":" + String(Math.ceil(seconds) % 60).padStart(2, "0");
 
-// Portrait crop inside each source image: x, y, side.
-const faces = { "ui-sema": [215, 45, 390], "ui-sema-mask": [225, 60, 420] };
+// A playable type names its portraits and crops (x, y, side) in "hud".
 const bars = new WeakMap();
 
 export function icon(c, media, id, x, y, height, color = "#8a6b52") {
@@ -40,9 +40,9 @@ export function text(c, value, x, y, size = 15, align = "left", color = "#fff0db
   c.fillText(value, x, y);
 }
 
-function portrait(c, media, p) {
-  const id = p.mask ? "ui-sema-mask" : "ui-sema",
-    im = media[id],
+function portrait(c, media, p, look = {}) {
+  const im = media[p.mask ? look.mask ?? look.portrait : look.portrait],
+    crop = (p.mask && look.maskCrop) || look.crop || (im && [0, 0, Math.min(im.width, im.height)]),
     [x, y, r] = [58, 62, 29];
   const disc = (radius, color) => {
     c.beginPath();
@@ -54,8 +54,8 @@ function portrait(c, media, p) {
   disc(48, "#24161fc8"); // behind the openwork of the ring
   disc(r, "#24161f");
   c.clip();
-  if (im) c.drawImage(im, ...faces[id], faces[id][2], x - r, y - r, 2 * r, 2 * r);
-  else text(c, p.mask ? "◆" : "S", x, y + 9, 26, "center");
+  if (im) c.drawImage(im, ...crop, crop[2], x - r, y - r, 2 * r, 2 * r);
+  else text(c, p.mask ? "◆" : (p.name ?? "?")[0], x, y + 9, 26, "center");
   c.restore();
   const ring = media["ui-portrait-ring"];
   if (ring) c.drawImage(ring, x - 50, y - 50, 100, (100 * ring.height) / ring.width);
@@ -77,8 +77,9 @@ export function hud(app, dt) {
   slimBar(c, media, "hp", 90, 33, health, 30, ease(state.hp, p.hp / p.max, dt), "#b1473f");
   text(c, Math.ceil(p.hp) + " / " + p.max, 90 + health / 2, 52, 12, "center");
   const manaMax = 100;
-  slimBar(c, media, "st", 94, 66, barLength(230, manaMax, 100), 21, ease(state.mana, p.mana / manaMax, dt), "#4f9a6a");
-  portrait(c, media, p);
+  if (has(s.data, "mana"))
+    slimBar(c, media, "st", 94, 66, barLength(230, manaMax, 100), 21, ease(state.mana, p.mana / manaMax, dt), "#4f9a6a");
+  portrait(c, media, p, s.data.types[s.data.player].hud);
   // No adrenaline mechanic exists yet, so the four gems stay empty until one sets p.adrenaline.
   for (let i = 0; i < 4; i++) {
     // A dark backing keeps the open frame readable over the scene.
@@ -98,11 +99,11 @@ export function hud(app, dt) {
     icon(c, media, id, right, 31, 30, color);
     right -= 32;
   };
-  money("ui-soul", p.souls, "#7fd4ff");
-  if (s.story) money("ui-coin", p.gold, "#d9ad4e");
+  if (has(s.data, "souls")) money("ui-soul", p.souls, "#7fd4ff");
+  if (s.story && has(s.data, "gold")) money("ui-coin", p.gold, "#d9ad4e");
   text(c, map.name, width - 18, 72, 20, "right", "#ffebc9");
   let y = 94;
-  for (const [id, q] of Object.entries(s.quests)) {
+  for (const [id, q] of has(s.data, "quests") ? Object.entries(s.quests) : []) {
     const quest = s.data.quests[id];
     if (q.paid && s.story) continue;
     text(c, quest.name + " · " + (q.paid ? "Tamamlandı" : quest.stages[q.stage].label), width - 18, y, 13, "right");
@@ -112,7 +113,7 @@ export function hud(app, dt) {
   if (goal) text(c, "▸ " + fill(s, goal), width - 18, y, 13, "right");
 
   // Quick slots, bottom left. They only report stock; items are still used from the bag.
-  slots.forEach((slot, i) => {
+  (has(s.data, "potions") ? slots : []).forEach((slot, i) => {
     const x = 42 + i * 60,
       cy = bottom - 42,
       n = count(rpg.inventory, slot.items),

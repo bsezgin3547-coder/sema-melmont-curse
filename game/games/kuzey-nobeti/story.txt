@@ -1,0 +1,42 @@
+# Kuzey Nöbeti — ortak kütüphaneyle kurulan kısa örnek oyun (geçici deneme içeriği).
+@format 1
+@hikaye kuzey-nobeti
+@baslik Kuzey Nöbeti
+@oyuncu character.sema
+@baslangic giris
+
+@konusmaci nobetci | ad: Nöbetçi | yan: sol
+
+== giris | ad: Köy meydanı
+@harita map.s00.village
+@baslik-ekrani Kuzey Nöbeti | alt: Örnek hikâye | sure: 3
+nobetci: Mağaradan yine sesler geliyor.
+sema: Ne zamandır böyle?
+nobetci: Üç gecedir. Gidip bakar mısın?
+> Araştıracağım. | git: gorev
+> Beni ilgilendirmez. | git: ayril
+
+== gorev | ad: Mağara
+@gorev magara_temizligi | ad: Mağarayı temizle | odul-altin: 100
+- asama: kill enemy.ghoul.standard 3 | yazi: Ghoulları yen
+- asama: flag magara_guvenli | yazi: Derinliğe in
+@harita s00.cave1
+@dusman enemy.ghoul.standard | adet: 3 | x: 650
+@bekle dusmanlar_olduruldu | yazi: Ghoullar
+@harita s00.cave3
+sema: Burada daha büyük bir şey var.
+@boss boss.spriggan | x: 850
+@bekle boss_olduruldu | yazi: Spriggan
+@bayrak magara_guvenli
+@git donus
+
+== donus | ad: Dönüş
+@harita s00.village | nokta: back
+nobetci: Sesler kesildi. Sağ ol.
+@odul altin:50
+@son nobet_bitti | baslik: Nöbet tamamlandı
+
+== ayril | ad: Geri çevirme
+@bayrak gorev_reddedildi
+sema: Başka bir işim var.
+@son yol_ayrimi | baslik: Başka bir yol

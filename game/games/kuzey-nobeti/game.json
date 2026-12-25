@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "type": "game",
+  "id": "kuzey-nobeti",
+  "title": "Kuzey Nöbeti",
+  "description": "Motorun TXT hikâyeyle kurulan örnek oyunu. Geçici deneme içeriği.",
+  "version": "1",
+  "engine": "1.1",
+  "cover": "ui-sema-mask",
+  "story": { "source": "txt", "files": ["story.txt"] },
+  "player": "hero",
+  "names": ["Sema"],
+  "startGold": 20,
+  "inventory": ["potion"],
+  "mechanics": { "doubleJump": false, "mask": false, "prayer": false, "wheel": false, "perks": false, "whip": false },
+  "overrides": { "types": { "hero": { "hp": 220 } }, "settings": { "speed": 300, "souls": 0 } }
+}

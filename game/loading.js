@@ -11,10 +11,10 @@ export const regionOf = (id) => id.split(".")[0];
 export const bigChange = (maps, from, to) =>
   from !== to && (regionOf(from) !== regionOf(to) || !!maps[from]?.travel);
 
-export async function loadingScreen(app, list) {
+export async function loadingScreen(app, list, own) {
   let file = loadingDefaults;
   try {
-    file = parseLoading(await (await fetch("/game/loading.json")).json());
+    file = parseLoading({ ...(await (await fetch("/game/loading.json")).json()), ...own });
   } catch (e) {
     console.warn("loading.json okunamadı", e.message);
   }

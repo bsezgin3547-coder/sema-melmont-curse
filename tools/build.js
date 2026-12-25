@@ -1,18 +1,29 @@
 import fs from "node:fs";
 import { dirname } from "node:path";
 import { manifest } from "./manifest.js";
-import { validate } from "../engine/validate.js";
 import { mockVoice } from "./voice.js";
 const development = process.argv.includes("--dev");
-import { merge } from "../engine/packs.js";
-const files = manifest();
+import { compose } from "../engine/game.js";
+let files = manifest();
 const json = (path) => JSON.parse(fs.readFileSync(path));
-validate(
-  merge(
-    json("game/project.json"),
-    files.filter((f) => f.path.startsWith("game/packs/")).map((f) => json(f.path)),
-  ),
-);
+// Every game in the build must compose cleanly. Production ships one game (--game=<id>).
+const library = {
+  project: json("game/project.json"),
+  packs: files.filter((f) => f.path.startsWith("game/packs/")).map((f) => json(f.path)),
+  meta: json("game/library.json"),
+};
+const index = json("game/games/index.json");
+const chosen = process.argv.find((a) => a.startsWith("--game="))?.slice(7) ?? index.default;
+if (!index.games.includes(chosen)) throw Error("Bilinmeyen oyun: " + chosen);
+const shipped = development ? index.games : [chosen];
+for (const id of shipped) {
+  const dir = "game/games/" + id + "/";
+  const game = json(dir + "game.json");
+  const sources = (game.story.files ?? []).map((name) => ({ name, text: fs.readFileSync(dir + name, "utf8") }));
+  const result = compose({ ...library, manifest: game, files: sources });
+  if (result.errors.length) throw Error(id + " · " + result.errors.map((e) => e.reason).join(" · "));
+}
+files = files.filter((f) => f.type !== "game" || f.id === "games/index.json" || shipped.includes(f.id.split("/")[1]));
 const scripts = ["game", "engine", ...(development ? ["editor"] : [])].flatMap((dir) =>
   fs
     .readdirSync(dir, { recursive: true })
@@ -37,6 +48,8 @@ for (let path of [
   fs.mkdirSync(dirname(dest + "/" + path), { recursive: true });
   fs.copyFileSync(path, dest + "/" + path);
 }
+if (!development)
+  fs.writeFileSync(dest + "/game/games/index.json", JSON.stringify({ ...index, default: chosen, games: [chosen] }));
 const src = fs.readFileSync("main.js", "utf8");
 let code = src;
 if (development) {

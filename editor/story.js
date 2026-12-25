@@ -5,7 +5,7 @@ import { merge } from "../engine/packs.js";
 import { validate } from "../engine/validate.js";
 import { commands, current } from "../engine/script.js";
 import { show, processEvents } from "../engine/story.js";
-import { fill } from "../engine/condition.js";
+import { fill, heroNames } from "../engine/condition.js";
 import { skipTo, goToGoal, defeat } from "./driver.js";
 
 const templates = {
@@ -286,7 +286,7 @@ export function storyEditor(app) {
     btn(r, "Bu sahneden test et", () => launch(view.scene));
     btn(r, "İyi sonu test et", () => launch("s09.good"));
     btn(r, "Kötü sonu test et", () => launch("s09.bad"));
-    pick(r, "İsim", ["Sema", "Sera"], s.name, (v) => ((s.name = v), (s.testing = true), redraw()));
+    pick(r, "İsim", heroNames(s.data), s.name, (v) => ((s.name = v), (s.testing = true), redraw()));
     if (s.story) {
       const c = current(s);
       el(box, "p", "Şu an: " + s.story.scene + " [" + (s.story.step + 1) + "] " + (c ? c.do + " · " + fill(s, c.label || "") : "son"));

@@ -5,8 +5,9 @@ import { fill } from "../engine/condition.js";
 
 // The hero uses the painted bust, which follows the mask. Others use the node's own images.
 export function portraits(s, n, media) {
-  const hero = fill(s, n.speaker) === (s.name ?? s.data.types[s.data.player].name),
-    bust = hero && media[s.p.mask ? "ui-sema-mask" : "ui-sema"],
+  const look = s.data.types[s.data.player].hud ?? {},
+    hero = fill(s, n.speaker) === (s.name ?? s.data.types[s.data.player].name),
+    bust = hero && media[s.p.mask ? look.mask ?? look.portrait : look.portrait],
     side = n.side ?? "right",
     list = [];
   // All art faces right, so anyone facing left is mirrored.

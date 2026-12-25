@@ -10,10 +10,21 @@ function wounds(s) {
     if (a.tag && a.hp > 0 && a.hp < a.max && live[s.id]?.[a.liveId]) live[s.id][a.liveId][4] = a.hp;
   return live;
 }
+// Short fingerprint of one scene, to notice that a story was edited under a save.
+export function sceneMark(data, scene) {
+  const text = JSON.stringify(data.scenes?.[scene]?.steps ?? null);
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  return (h >>> 0).toString(36);
+}
+export const saveKey = (data) => data.game?.saveKey ?? "ghost";
 export function encode(s, input, mixer) {
   let { x, y, hp, mana, souls, mask, gold } = s.p;
   return JSON.stringify({
     saveVersion: 2,
+    game: s.data.game?.id,
+    scene: s.story ? sceneMark(s.data, s.story.scene) : undefined,
+    vars: s.vars,
     name: s.name,
     story: s.story && { ...s.story, live: wounds(s) },
     choices: s.choices,
@@ -45,13 +56,17 @@ export function decode(data, text) {
       [1, 2].includes(v.saveVersion) &&
       Object.hasOwn(data.maps, v.id),
   );
+  // Saves made before games had ids carry none; they are told apart by their storage key.
+  check(v.game === undefined || data.game === undefined || v.game === data.game.id);
+  v.vars ??= {};
+  check(typeof v.vars === "object" && Object.values(v.vars).every(Number.isFinite));
   // Version 1 predates the story: it has no name, gold, choices or script position.
   v.player.gold ??= 0;
-  v.name ??= heroNames[0];
+  v.name ??= heroNames(data)[0];
   v.story ??= null;
   v.choices ??= {};
   check(
-    heroNames.includes(v.name) &&
+    heroNames(data).includes(v.name) &&
       Object.values(v.choices).every(Number.isInteger) &&
       [null, undefined].concat(typeof v.music === "string" ? v.music : []).includes(v.music),
   );
@@ -80,7 +95,7 @@ export function decode(data, text) {
         ),
     );
   }
-  Object.assign(s, { story: v.story, flags: v.flags });
+  Object.assign(s, { story: v.story, flags: v.flags, vars: v.vars });
   enter(s, v.id, v.spawn);
   for (const a of s.actors) {
     const row = a.tag && s.story.live[s.id]?.[a.liveId];
@@ -164,13 +179,15 @@ export function decode(data, text) {
   });
   derive(s);
   s.camera.follow(s.p, s.map, 0);
-  return { s, settings: b };
+  const changed = !!(v.story && v.scene && v.scene !== sceneMark(data, v.story.scene));
+  return { s, settings: b, changed };
 }
 export function save(store, s, input, mixer) {
   if (s.testing) throw Error("Test oturumu · Normal kayıt korunuyor");
   let text = encode(s, input, mixer);
   decode(s.data, text);
-  let old = store.getItem("ghost");
+  const key = saveKey(s.data);
+  let old = store.getItem(key);
   if (old) {
     let valid = true;
     try {
@@ -178,7 +195,8 @@ export function save(store, s, input, mixer) {
     } catch {
       valid = false;
     }
-    if (valid) store.setItem("ghost.backup", old);
+    // An unreadable save is set aside, never overwritten without a copy.
+    store.setItem(key + (valid ? ".backup" : ".uyumsuz"), old);
   }
-  store.setItem("ghost", text);
+  store.setItem(key, text);
 }

@@ -26,10 +26,10 @@ export function areaKeys(s, { menu, boss, combat }) {
   ];
 }
 
-export async function soundtrack(app, list) {
+export async function soundtrack(app, list, own) {
   let file = defaults;
   try {
-    file = parseMusic(await (await fetch("/game/music.json")).json());
+    file = parseMusic({ ...(await (await fetch("/game/music.json")).json()), ...own });
   } catch (e) {
     console.warn("music.json okunamadı", e.message);
   }

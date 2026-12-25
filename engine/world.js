@@ -16,7 +16,7 @@ export function world(data) {
       ...entity(data, data.player, 0, 0),
       mana: 100,
       souls: data.settings.souls,
-      gold: 0,
+      gold: data.game?.startGold ?? 0,
       extraJump: false,
       airDash: false,
     },
