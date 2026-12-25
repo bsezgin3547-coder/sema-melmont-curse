@@ -30,10 +30,19 @@ with sync_playwright() as pw:
     page.wait_for_function("testApp.s.encounter.captor", timeout=9000)
     page.keyboard.down("KeyD")
     page.keyboard.press("Space")
-    page.mouse.click(100, 100)
+    page.get_by_label("Oyun alanı").click(position={"x": 300, "y": 250})
     assert page.evaluate("testApp.s.encounter.captor && !testApp.s.p.clip && !testApp.s.p.vx")
     page.keyboard.up("KeyD")
-    page.wait_for_function("!testApp.s.encounter.captor && testApp.s.p.hp < testApp.s.p.max")
+    try:
+        page.wait_for_function("!testApp.s.encounter.captor && testApp.s.p.hp < testApp.s.p.max")
+    except Exception:
+        print(page.evaluate("""() => {
+          const {s,dialog}=testApp;
+          return {hp:s.p.hp, max:s.p.max, god:s.god, state:s.encounter?.captor?.state,
+                  hands:s.encounter?.hands.map(t=>[t.state,t.time]), dialog:dialog.open,
+                  camera:s.camera.x, elapsed:s.elapsed};
+        }"""), errors, flush=True)
+        raise
     page.evaluate("""async () => {
       const {startEncounter}=await import('/game/lacrimosa-combat.js');
       const {world,step,enter}=await import('/engine/world.js');
