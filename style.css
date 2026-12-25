@@ -125,7 +125,7 @@ summary {
 /* Themed game screens. The F2 developer panels use the plain dialog. */
 dialog.ui-menu {
   border: 40px solid transparent;
-  border-image: url(/assets/ui/ui-panel.png) 90 fill / 40px stretch;
+  border-image: var(--ui-panel, url(/assets/ui/ui-panel.png)) 90 fill / 40px stretch;
   background: transparent;
   box-shadow: none;
   padding: 0 8px;
@@ -138,20 +138,20 @@ dialog.ui-menu::backdrop { background: #07051273; }
   font-size: 1.9em;
   text-align: center;
   padding-bottom: 44px;
-  background: url(/assets/ui/ui-divider.png) center bottom / min(289px, 80%) auto no-repeat;
+  background: var(--ui-divider, url(/assets/ui/ui-divider.png)) center bottom / min(289px, 80%) auto no-repeat;
 }
 .ui-menu button {
   position: relative;
   min-height: 2.8em;
   border: 10px solid transparent;
-  border-image: url(/assets/ui/ui-button.png) 22 fill / 10px stretch;
+  border-image: var(--ui-button, url(/assets/ui/ui-button.png)) 22 fill / 10px stretch;
   background: transparent;
   border-radius: 0;
   padding: 0 0.8em;
 }
 .ui-menu button:hover:enabled,
 .ui-menu button:focus-visible {
-  border-image: url(/assets/ui/ui-button-selected.png) 31 fill / 14px / 4px stretch;
+  border-image: var(--ui-button-selected, url(/assets/ui/ui-button-selected.png)) 31 fill / 14px / 4px stretch;
   background: transparent;
   outline: none;
 }
@@ -163,10 +163,10 @@ dialog.ui-menu::backdrop { background: #07051273; }
   width: 17px;
   height: 20px;
   margin-top: -10px;
-  background: url(/assets/ui/ui-pointer.png) center / contain no-repeat;
+  background: var(--ui-pointer, url(/assets/ui/ui-pointer.png)) center / contain no-repeat;
 }
 .ui-menu button:disabled {
-  border-image: url(/assets/ui/ui-button-disabled.png) 22 fill / 10px stretch;
+  border-image: var(--ui-button-disabled, url(/assets/ui/ui-button-disabled.png)) 22 fill / 10px stretch;
   color: #8f8790;
   cursor: default;
 }
@@ -181,8 +181,8 @@ dialog.ui-menu::backdrop { background: #07051273; }
   margin-top: -1.1em;
   background: center / contain no-repeat;
 }
-.ui-menu .ui-potion::before { background-image: url(/assets/ui/ui-potion.png); }
-.ui-menu .ui-purify::before { background-image: url(/assets/ui/ui-purify.png); }
+.ui-menu .ui-potion::before { background-image: var(--ui-potion, url(/assets/ui/ui-potion.png)); }
+.ui-menu .ui-purify::before { background-image: var(--ui-purify, url(/assets/ui/ui-purify.png)); }
 .ui-menu .ui-gear { padding-left: 0.8em; }
 
 /* Dialogue: busts rise from behind the panel, answers sit above it. */
@@ -216,7 +216,7 @@ dialog.ui-menu::backdrop { background: #07051273; }
   position: relative;
   min-height: 9em;
   border: 1.3em solid transparent;
-  border-image: url(/assets/ui/ui-dialog.png) 105 220 fill / 3.6em 7.5em stretch;
+  border-image: var(--ui-dialog, url(/assets/ui/ui-dialog.png)) 105 220 fill / 3.6em 7.5em stretch;
   padding: 0.6em 4.5em 0;
 }
 .talk-panel p { margin: 0.4em 0; font-size: 1.15em; max-height: 22vh; overflow: auto; }
@@ -228,7 +228,7 @@ dialog.ui-menu::backdrop { background: #07051273; }
   text-align: center;
   line-height: 1.2;
   border: 0.7em solid transparent;
-  border-image: url(/assets/ui/ui-nameplate.png) 24 50 fill / 0.7em 1.5em stretch;
+  border-image: var(--ui-nameplate, url(/assets/ui/ui-nameplate.png)) 24 50 fill / 0.7em 1.5em stretch;
   padding: 0 1.4em;
   font: 1.1em Georgia, serif;
 }
@@ -254,7 +254,7 @@ dialog.ui-menu::backdrop { background: #07051273; }
   min-height: 2.6em;
   background: transparent;
   border: 0.7em solid transparent;
-  border-image: url(/assets/ui/ui-choice.png) 22 fill / 0.7em stretch;
+  border-image: var(--ui-choice, url(/assets/ui/ui-choice.png)) 22 fill / 0.7em stretch;
   border-radius: 0;
   padding: 0 0.6em;
 }
@@ -262,7 +262,7 @@ dialog.ui-menu::backdrop { background: #07051273; }
 .talk-choices button:focus {
   background: transparent;
   outline: none;
-  border-image: url(/assets/ui/ui-choice-selected.png) 31 fill / 1em / 0.3em stretch;
+  border-image: var(--ui-choice-selected, url(/assets/ui/ui-choice-selected.png)) 31 fill / 1em / 0.3em stretch;
 }
 .talk-next {
   position: absolute;
@@ -270,7 +270,7 @@ dialog.ui-menu::backdrop { background: #07051273; }
   bottom: -0.2em;
   width: 2em;
   height: 1.3em;
-  background: url(/assets/ui/ui-continue.png) center / contain no-repeat;
+  background: var(--ui-continue, url(/assets/ui/ui-continue.png)) center / contain no-repeat;
   animation: talk-next 0.9s ease-in-out infinite alternate;
 }
 @keyframes talk-rise { from { opacity: 0; translate: 0 2em; } }
@@ -294,28 +294,28 @@ dialog.ui-menu.ui-growth { width: min(64em, 98vw); max-height: 96vh; }
   padding: 0;
   border: 0;
   border-image: none;
-  background: url(/assets/ui/ui-node-open.png) center / contain no-repeat;
+  background: var(--ui-node-open, url(/assets/ui/ui-node-open.png)) center / contain no-repeat;
   font: 1em Georgia, serif;
   z-index: 1;
 }
 .ui-menu .perk button span { font-size: 1.6em; }
 .ui-menu .perk button img { width: 55%; }
-.ui-menu .perk.locked button { background-image: url(/assets/ui/ui-node-locked.png); color: #77727a; }
-.ui-menu .perk.learned button { background-image: url(/assets/ui/ui-node-learned.png); color: #ffd98a; }
+.ui-menu .perk.locked button { background-image: var(--ui-node-locked, url(/assets/ui/ui-node-locked.png)); color: #77727a; }
+.ui-menu .perk.learned button { background-image: var(--ui-node-learned, url(/assets/ui/ui-node-learned.png)); color: #ffd98a; }
 .ui-menu .perk.short button { color: #9a8f98; }
 .ui-menu .perk button:hover,
 .ui-menu .perk button:focus-visible {
   border-image: none;
-  background: url(/assets/ui/ui-node-selected.png) center / 114% no-repeat;
+  background: var(--ui-node-selected, url(/assets/ui/ui-node-selected.png)) center / 114% no-repeat;
 }
 .ui-menu .perk button:focus-visible::after { display: none; }
 .perk small { margin: 0; font-size: 0.7em; min-height: 1em; }
 .perk em { font-size: 0.8em; color: #bfa98f; font-style: normal; }
 .link { position: absolute; }
-.link.v { width: 0.5em; margin-left: -0.25em; background: url(/assets/ui/ui-link-off-v.png) center / 100% 100% no-repeat; }
-.link.h { height: 0.5em; background: url(/assets/ui/ui-link-off.png) center / 100% 100% no-repeat; }
-.link.v.on { width: 0.9em; margin-left: -0.45em; background-image: url(/assets/ui/ui-link-on-v.png); }
-.link.h.on { height: 0.9em; margin-top: -0.2em; background-image: url(/assets/ui/ui-link-on.png); }
+.link.v { width: 0.5em; margin-left: -0.25em; background: var(--ui-link-off-v, url(/assets/ui/ui-link-off-v.png)) center / 100% 100% no-repeat; }
+.link.h { height: 0.5em; background: var(--ui-link-off, url(/assets/ui/ui-link-off.png)) center / 100% 100% no-repeat; }
+.link.v.on { width: 0.9em; margin-left: -0.45em; background-image: var(--ui-link-on-v, url(/assets/ui/ui-link-on-v.png)); }
+.link.h.on { height: 0.9em; margin-top: -0.2em; background-image: var(--ui-link-on, url(/assets/ui/ui-link-on.png)); }
 .perk-detail { min-height: 2.8em; margin-top: 0.6em; color: #e8d3b4; }
 .growth-wheel { display: grid; grid-template-columns: 10.5em minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: center; }
 .growth-wheel h3 { grid-column: 1 / -1; text-align: right; }
@@ -328,7 +328,7 @@ dialog.ui-menu .growth-wheel canvas { justify-self: end; width: auto; height: au
 .wheel-slots { display: flex; flex-direction: column; }
 .wheel-slots .bad { color: #ffc2ba; }
 .ui-menu button[aria-disabled="true"] { cursor: default; }
-.ui-menu .wheel-spin[aria-disabled="true"] { border-image: url(/assets/ui/ui-button-disabled.png) 22 fill / 10px stretch; color: #8f8790; }
+.ui-menu .wheel-spin[aria-disabled="true"] { border-image: var(--ui-button-disabled, url(/assets/ui/ui-button-disabled.png)) 22 fill / 10px stretch; color: #8f8790; }
 .growth-wheel small { display: block; text-transform: none; letter-spacing: 0; text-align: center; }
 @media (max-width: 760px) { .growth { grid-template-columns: 1fr; } }
 @media (max-width: 760px) {
@@ -383,3 +383,17 @@ dialog.ui-menu.ui-title::backdrop { background: transparent; }
 #loading { position: absolute; inset: 0; z-index: 3; background: #07060a; }
 #loading[hidden] { display: none; }
 #loading img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Game manager (developer build) */
+dialog.ui-manager { width: min(56em, 96vw); max-height: 94vh; overflow: auto; }
+dialog.ui-manager * { text-transform: none; }
+dialog.ui-manager label { display: inline-block; margin: 0.25em 0.75em 0.25em 0; }
+dialog.ui-manager .game-card { border-top: 1px solid #ffffff30; padding: 0.5em 0; }
+dialog.ui-manager .game-card img { float: right; width: 5em; height: 5em; object-fit: contain; }
+dialog.ui-manager pre.report { white-space: pre-wrap; max-height: 40vh; overflow: auto; }
+
+/* Per-game theme (manifest "theme") and title picture (manifest "menu.image"). */
+dialog.ui-menu { color: var(--theme-text, #efe4d8); }
+.ui-menu small, .ui-menu h2, .ui-menu h3, .ui-menu b { color: var(--theme-accent, inherit); }
+html.themed body { background: var(--theme-background); }
+dialog.ui-title[open]::backdrop { background: var(--menu-image, transparent) center / cover no-repeat; }

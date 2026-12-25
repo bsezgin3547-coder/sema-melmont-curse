@@ -31,6 +31,16 @@ export function manifest() {
           });
         continue;
       }
+      // Games are identified by folder, so their file names may repeat.
+      if (path.startsWith("game/games/")) {
+        if (/\.(json|txt|png|webp|jpe?g|mp3|ogg|wav|mp4)$/.test(path) && /^[a-z0-9._/-]+$/.test(path) && !path.includes("/."))
+          entries.push({ schemaVersion: 1, id: path.slice("game/".length), type: "game", path });
+        continue;
+      }
+      if (path === "game/library.json") {
+        entries.push({ schemaVersion: 1, id: "library", type: "data", path });
+        continue;
+      }
       if (!/\.(png|webp|mp3|wav)$/.test(path) && path !== "game/project.json" && path !== "game/music.json" && path !== "game/loading.json" && !/^game\/packs\/[^/]+\.json$/.test(path))
         continue;
       if (

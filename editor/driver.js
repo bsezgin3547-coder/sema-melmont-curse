@@ -61,6 +61,11 @@ export function satisfy(s) {
     talkTo(s, c.actor);
   } else if (c.do === "waitKill") {
     defeat(s, c.tag, c.until ? c.until.below && 0.4 : 0);
+  } else if (c.do === "encounter") {
+    s.encounter.boss.hp = 0;
+    s.events.push({ kind: "kill", target: s.encounter.boss.type });
+    s.encounter.stop();
+    processEvents(s);
   } else if (c.if === "inn.slept") {
     const host = (m) => m.entities.find(([type]) => type.startsWith("npc.inn."));
     const id = reach(s, host);

@@ -1,6 +1,7 @@
 // Perk tree (left) and soul wheel (right). Every rule stays in engine/rpg.js.
 import { el } from "../engine/ui.js";
 import { spin, cost, learn } from "../engine/rpg.js";
+import { has } from "../engine/features.js";
 import { statNames } from "./overlay.js";
 
 // Slot limits of the wheel, as engine/rpg.js and the save check define them.
@@ -282,6 +283,6 @@ export function growth(box, app, redraw) {
   let view = views.get(app.s);
   if (!view) views.set(app.s, (view = { hot: -1, roll: null }));
   const grid = div(box, "growth");
-  tree(div(grid, "growth-tree"), app, redraw);
-  wheel(div(grid, "growth-wheel"), app, redraw, view);
+  if (has(app.s.data, "perks")) tree(div(grid, "growth-tree"), app, redraw);
+  if (has(app.s.data, "wheel")) wheel(div(grid, "growth-wheel"), app, redraw, view);
 }

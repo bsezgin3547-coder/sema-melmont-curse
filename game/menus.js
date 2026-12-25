@@ -3,7 +3,8 @@ import { useItem } from "../engine/rpg.js";
 import { heroNames } from "../engine/condition.js";
 import { growth } from "./growth.js";
 import { dialogue } from "./dialogue.js";
-import { save, decode } from "../engine/save.js";
+import { save, decode, saveKey } from "../engine/save.js";
+import { has } from "../engine/features.js";
 import { actions } from "../engine/input.js";
 import { keyName } from "./keys.js";
 const labels =
@@ -54,13 +55,21 @@ export function menus(app) {
   };
   // The title screen cannot be dismissed, only answered.
   app.title = () => {
-    let box = titleScreen("Sema Melmont's Curse");
+    const game = app.data.game,
+      key = saveKey(app.data);
+    let box = titleScreen(game.title);
     app.locked = true;
     app.inMenu = true;
     const status = () => el(box, "p", "Kayıt yok veya bozuk.");
     button(box, "Yeni oyun", () => {
+      const names = heroNames(app.data);
+      if (names.length === 1) {
+        app.close();
+        app.newGame(names[0]);
+        return;
+      }
       let pick = titleScreen("Adını seç");
-      for (let name of heroNames)
+      for (let name of names)
         button(pick, name, () => {
           app.close();
           app.newGame(name);
@@ -68,26 +77,47 @@ export function menus(app) {
       button(pick, "Geri", app.title);
       choose(pick);
     });
-    if (localStorage.getItem("ghost"))
+    if (localStorage.getItem(key))
       button(box, "Devam et", () => {
-        if (!restore("ghost") && !restore("ghost.backup")) status();
+        if (!restore(key) && !restore(key + ".backup")) status();
       });
-    button(box, "Sandbox", () => {
-      app.reset(app.data);
-      app.close();
-    });
+    if (game.ui.sandbox)
+      button(box, "Sandbox", () => {
+        app.reset(app.data);
+        app.close();
+      });
+    app.manage?.(box, button);
     choose(box);
   };
+  // The story was edited since this save: nothing is changed until the player picks.
+  function updated(loaded) {
+    const box = titleScreen("Hikâye güncellendi");
+    el(box, "p", "Kayıttaki sahne sonradan değiştirilmiş. Kaydın silinmez.");
+    button(box, "Sahnenin başından devam et", () => {
+      Object.assign(loaded.s.story, { step: 0, live: {} });
+      loaded.s.actors = loaded.s.actors.filter((a) => !a.tag);
+      apply(loaded);
+    });
+    button(box, "Kaldığım adımdan devam et", () => apply(loaded));
+    button(box, "Vazgeç", app.title);
+    choose(box);
+  }
+  function apply({ s, settings: b }) {
+    app.s = s;
+    app.debug = false;
+    mixer.stop();
+    mixer.levels = b.levels;
+    Object.assign(input, { bindings: b.bindings, profile: b.profile, zone: b.zone });
+    app.close();
+    app.loading.show(s.id);
+  }
   function restore(key) {
     try {
-      let { s, settings: b } = decode(app.data, localStorage.getItem(key));
-      app.s = s;
-      app.debug = false;
-      mixer.stop();
-      mixer.levels = b.levels;
-      Object.assign(input, { bindings: b.bindings, profile: b.profile, zone: b.zone });
-      app.close();
-      app.loading.show(s.id);
+      const loaded = decode(app.data, localStorage.getItem(key));
+      if (loaded.changed) {
+        app.locked = app.inMenu = true;
+        updated(loaded);
+      } else apply(loaded);
       return true;
     } catch {
       return false;
@@ -130,8 +160,9 @@ export function menus(app) {
   };
   app.inventory = () => {
     let { s } = app,
-      { rpg: r, data: d } = s,
-      box = screen("Çanta · " + s.p.souls + " ruh");
+      { rpg: r, data: d } = s;
+    if (!["inventory", "wheel", "perks"].some((id) => has(d, id))) return;
+    let box = screen(has(d, "souls") ? "Çanta · " + s.p.souls + " ruh" : "Çanta");
     box.classList.add("ui-growth");
     growth(box, app, (focus) => {
       app.inventory();
@@ -145,9 +176,11 @@ export function menus(app) {
       b.disabled = !!off;
       return b;
     };
+    if (!has(d, "inventory")) return;
     el(box, "h3", "Ekipman ve iksirler");
     for (let [k, n] of Object.entries(r.inventory)) {
       let a = d.items[k];
+      if (!a.slot && !has(d, "potions")) continue;
       const b = act(
         (r.equipment[a.slot] === k ? "✓ " : "") + a.name + " ×" + n,
         () => useItem(s, k),
@@ -174,7 +207,7 @@ export function menus(app) {
     button(box, "Çanta", app.inventory);
     button(box, "Harita", app.maps);
     button(box, "Yardım", () => {
-      const help = screen("Sema Melmont Curse");
+      const help = screen(app.data.game.title);
       el(help, "p", "Ghost Engine · F4 tam ekran");
       el(help, "div").id = "guide";
       guide();
@@ -188,8 +221,8 @@ export function menus(app) {
       }
     });
     for (let [name, key] of [
-      ["Yükle", "ghost"],
-      ["Yedekten yükle", "ghost.backup"],
+      ["Yükle", saveKey(app.data)],
+      ["Yedekten yükle", saveKey(app.data) + ".backup"],
     ]) {
       const load = button(box, name, () => {
         if (!restore(key)) status.textContent = "Kayıt yok veya bozuk. Oyun korundu.";

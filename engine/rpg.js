@@ -1,3 +1,4 @@
+import { has } from "./features.js";
 export function initRpg(s) {
   s.rpg = {
     inventory: { ...s.data.inventory },
@@ -24,14 +25,13 @@ export function derive(s) {
     airDash: false,
   });
   for (let a of [
-    ...Object.values(equipment).map((k) => s.data.items[k]),
-    ...perks.map((k) => s.data.perks[k]),
-    ...wheel.positive,
-    ...(wheel.seconds ? [] : wheel.negative),
+    ...(has(s.data, "inventory") ? Object.values(equipment).map((k) => s.data.items[k]) : []),
+    ...(has(s.data, "perks") ? perks.map((k) => s.data.perks[k]) : []),
+    ...(has(s.data, "wheel") ? [...wheel.positive, ...(wheel.seconds ? [] : wheel.negative)] : []),
   ])
     p[a.stat] += a.value;
-  p.extraJump = perks.some((k) => s.data.perks[k].jump);
-  p.airDash = perks.some((k) => s.data.perks[k].dash);
+  p.extraJump = has(s.data, "doubleJump") && perks.some((k) => s.data.perks[k].jump);
+  p.airDash = has(s.data, "perks") && perks.some((k) => s.data.perks[k].dash);
 }
 export function cost(s) {
   return Math.ceil(
@@ -60,7 +60,7 @@ export function spin(s, rng = Math.random) {
 export function useItem(s, k) {
   let r = s.rpg,
     a = s.data.items[k];
-  if (!r.inventory[k]) return;
+  if (!r.inventory[k] || !has(s.data, "inventory") || (!a.slot && !has(s.data, "potions"))) return;
   if (a.slot) {
     if (r.equipment[a.slot] === k) delete r.equipment[a.slot];
     else r.equipment[a.slot] = k;

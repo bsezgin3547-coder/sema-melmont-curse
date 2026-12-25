@@ -3,7 +3,6 @@ import { Input } from "./engine/input.js";
 import { world, step } from "./engine/world.js";
 import { entity, loadMedia } from "./engine/animation.js";
 import { validate } from "./engine/validate.js";
-import { merge } from "./engine/packs.js";
 import { Mixer } from "./engine/audio.js";
 import { initStory, processEvents, cinema, shots } from "./engine/story.js";
 import { runStory, start } from "./engine/script.js";
@@ -14,11 +13,31 @@ import { menus } from "./game/menus.js";
 import { soundtrack } from "./game/soundtrack.js";
 import { loadingScreen } from "./game/loading.js";
 import { menuVideo } from "./game/menuvideo.js";
+import { openGame } from "./game/games.js";
+import { reachableImages } from "./engine/game.js";
+import { applyLook, gameAssets } from "./game/look.js";
+import "./game/bosses/index.js";
 async function boot() {
   let canvas = document.querySelector("canvas"),
     input = new Input(),
     clock = new Clock();
   let list = await (await fetch("/manifest.json")).json();
+  // "?oyun=<id>" picks a game; changing games is a page load, so nothing carries over.
+  const query = new URLSearchParams(location.search);
+  // Developer build only; the production build removes this line.
+  let manager;
+  await import("./editor/manager.js").then((m) => (manager = m));
+  const game = await openGame(list, query.get("oyun"), await manager?.stored());
+  const assets = list;
+  // The story games only load the art they can reach; the original keeps everything for F2.
+  if (game.record.manifest.story.source === "txt") {
+    const needed = new Set(
+      reachableImages(game.result.data, list.filter((a) => a.type === "image").map((a) => a.id), game.lib.meta),
+    );
+    list = list.filter((a) => a.type !== "image" || needed.has(a.id));
+  }
+  const own = gameAssets(list, game.record);
+  list = own.list;
   let mixer = new Mixer(list);
   let app = {
     clock,
@@ -29,7 +48,11 @@ async function boot() {
     dialog: document.querySelector("dialog"),
     c: canvas.getContext("2d"),
     media: await loadMedia(list),
+    game,
+    assets: [...assets.filter((a) => !own.ids.has(a.id)), ...list.filter((a) => own.ids.has(a.id))],
+    shared: assets,
   };
+  const manifest = game.record.manifest;
   app.reset = (data) => {
     let s = world(validate(data));
     initStory(s);
@@ -38,17 +61,19 @@ async function boot() {
     app.data = data;
     mixer.stop();
   };
-  const json = async (path) => (await fetch("/" + path)).json();
-  const packs = await Promise.all(
-    list.filter((a) => a.path.startsWith("game/packs/")).map((a) => json(a.path)),
-  );
-  app.sources = { project: await json("game/project.json"), packs };
-  app.reset(merge(app.sources.project, packs));
-  app.music = await soundtrack(app, list);
-  app.loading = await loadingScreen(app, list);
-  const video = menuVideo(app, list);
+  app.sources = { project: game.result.project, packs: game.result.packs };
+  app.reset(game.result.data);
+  document.title = game.result.data.game.title + " · Ghost Engine";
+  applyLook(manifest, app.media, own.ids);
+  app.music = await soundtrack(app, list, manifest.music);
+  app.loading = await loadingScreen(app, list, {
+    ...manifest.loading,
+    pool: [...(manifest.loading?.pool ?? []), ...own.loading],
+  });
+  const video = menuVideo(app, list, manifest.menu?.video);
   await import("./editor/panel.js").then((m) => m.install(app));
   menus(app);
+  manager?.install(app);
   input.attach(canvas);
   app.newGame = (name) => {
     app.reset(app.data);
@@ -153,7 +178,8 @@ async function boot() {
   document.querySelector("#pause").hidden = false;
   requestAnimationFrame(frame);
   // "?sandbox" keeps the original test maps one address away from the story.
-  if (app.data.story && !new URLSearchParams(location.search).has("sandbox")) app.title();
+  if (app.data.story && !query.has("sandbox")) app.title();
+  if (query.has("sahne") && app.testScene && app.data.scenes[query.get("sahne")]) app.testScene(query.get("sahne"));
 }
 boot().catch(
   (e) =>

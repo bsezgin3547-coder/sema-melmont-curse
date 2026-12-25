@@ -1,5 +1,7 @@
 // Streams one music track at a time and crossfades between them. Only the track
 // being heard (and the one fading out) is ever loaded.
+import { assetUrl } from "./url.js";
+
 export const defaults = { schemaVersion: 1, volume: 1, loop: true, crossfade: 2, areas: {} };
 
 export function parseMusic(data) {
@@ -17,8 +19,6 @@ export function parseMusic(data) {
     throw Error("Geçersiz music.json");
   return structuredClone(m);
 }
-
-const url = (path) => "/" + path.split("/").map(encodeURIComponent).join("/");
 
 export class MusicPlayer {
   voices = [];
@@ -52,7 +52,7 @@ export class MusicPlayer {
   switch(track) {
     let v = this.voices.find((x) => x.track === track && !x.audio.ended);
     if (!v) {
-      v = { track, audio: this.create(url(track)), gain: 0 };
+      v = { track, audio: this.create(assetUrl(track)), gain: 0 };
       v.audio.volume = 0;
       v.audio.onerror = () => {
         this.failed.add(track);

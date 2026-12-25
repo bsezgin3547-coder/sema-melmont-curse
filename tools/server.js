@@ -5,6 +5,7 @@ import { mockVoice, voiceService } from "./voice.js";
 let voice = voiceService(mockVoice);
 let mime = {
   html: "text/html; charset=utf-8",
+  txt: "text/plain; charset=utf-8",
   css: "text/css",
   js: "text/javascript",
   json: "application/json",

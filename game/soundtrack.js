@@ -26,10 +26,11 @@ export function areaKeys(s, { menu, boss, combat }) {
   ];
 }
 
-export async function soundtrack(app, list) {
+export async function soundtrack(app, list, own) {
   let file = defaults;
   try {
-    file = parseMusic(await (await fetch("/game/music.json")).json());
+    const common = await (await fetch("/game/music.json")).json();
+    file = parseMusic({ ...common, ...(own?.shared ? {} : { areas: {} }), ...own });
   } catch (e) {
     console.warn("music.json okunamadı", e.message);
   }
@@ -75,7 +76,7 @@ export async function soundtrack(app, list) {
       }
       // Story and map music ids still play when an audio asset carries that name.
       if (!tracks.length && !app.inMenu) {
-        const old = list.find((a) => a.type === "audio" && a.id === (s.music ?? s.map.music));
+        const old = list.find((a) => (a.type === "audio" || a.type === "music") && a.id === (s.music ?? s.map.music));
         if (old) tracks = [old.path];
       }
       const { main, music: group } = app.mixer.levels;

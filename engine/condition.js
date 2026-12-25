@@ -11,12 +11,18 @@ export function test(s, c) {
   if (c.at) return s.id === c.at;
   if (c.x !== undefined) return s.p.x >= c.x;
   if (c.quest) return !!s.quests[c.quest]?.paid;
+  if (c.var) {
+    const [id, op, n] = c.var,
+      v = s.vars?.[id] ?? 0;
+    return { ">=": v >= n, "<=": v <= n, ">": v > n, "<": v < n, "=": v === n, "!=": v !== n }[op];
+  }
   return false;
 }
-const names = { Sema: ["sema", "セマ"], Sera: ["sera", "セラ"] };
-export const heroNames = Object.keys(names);
+// Known spellings for {nameId} and {nameJa}; other names are used as written.
+const spellings = { Sema: ["sema", "セマ"], Sera: ["sera", "セラ"] };
+export const heroNames = (data) => data?.game?.names ?? Object.keys(spellings);
 export function fill(s, text = "") {
-  const name = s.name ?? heroNames[0];
-  const [id, ja] = names[name] ?? names.Sema;
+  const name = s.name ?? heroNames(s.data)[0];
+  const [id, ja] = spellings[name] ?? [name.toLowerCase(), name];
   return text.replaceAll("{name}", name).replaceAll("{nameId}", id).replaceAll("{nameJa}", ja);
 }

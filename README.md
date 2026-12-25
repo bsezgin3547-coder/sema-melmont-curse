@@ -44,6 +44,10 @@ Ayarlar menüsünde profili seç, eksen ölü bölgesini veya tuş kodlarını d
 - F2 ile konum, denge, god mode, sahne veya test verisi değişince normal kayda yazma kapanır. Sayfayı yenileyip kayıt yükleyerek normal oturuma dön.
 - **ElevenLabs · Mock** seçili Japonca satırların yerel test tonunu üretir. Kimlik, model, metin veya ayar değişince önbellek anahtarı değişir. Canlı servis bağlantısı yoktur. Anahtar girme.
 
+## Oyunlar ve TXT hikâye
+
+Geliştirme sürümünde ana menüdeki **Oyun yöneticisi** ile TXT hikâyeden yeni oyun kurulur. [Yazım rehberi](docs/HIKAYE_YAZIM_REHBERI.md) · [İçerik kataloğu](docs/ICERIK_KATALOGU.txt) · [Rapor ve kullanım](raporlar/modular-game-engine.md). Yayın build'i tek oyun içerir: `node tools/build.js --game=<id>` (varsayılan `melmont-curse`).
+
 ## Test ve build
 
 ```sh
@@ -62,6 +66,17 @@ python -m pip install playwright
 python -m playwright install chromium
 python tests/browser.py
 ```
+
+## Tarayıcıda yapılan oyunu yayınlamak
+
+Oyun yöneticisinde **Dışa aktar (tam paket)**, sonra depo kökünde:
+
+```bash
+npm run add-game -- indirilen.oyun.json      # game/games/<id>/ (güncellemek için --replace)
+npm run build -- --game=<id>                 # dist/ yalnız bu oyunu açar
+```
+
+Oluşan klasörü ve `game/games/index.json` değişikliğini commit et.
 
 ## Web geliştirme paketi
 

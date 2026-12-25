@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "type": "game",
+  "id": "melmont-curse",
+  "title": "Sema Melmont's Curse",
+  "description": "Hayalet avcısı Sema'nın hikâyesi.",
+  "version": "1",
+  "engine": "1.1",
+  "cover": "ui-sema",
+  "story": { "source": "packs" },
+  "player": "hero",
+  "names": ["Sema", "Sera"],
+  "saveKey": "ghost",
+  "menu": { "video": "menu/menu_video.mp4" },
+  "music": { "shared": true },
+  "loading": { "shared": true },
+  "ui": { "endTitle": "Sema Melmont's Curse", "sandbox": true }
+}

@@ -1,3 +1,4 @@
+import { assetUrl } from "./url.js";
 import { drawPivot } from "./pivot-rig.js";
 import { body } from "./core.js";
 export function entity(data, type, x, y) {
@@ -240,7 +241,7 @@ export async function loadMedia(list) {
       .filter((a) => a.type === "image")
       .map(async (a) => {
         let im = new Image();
-        im.src = "/" + a.path;
+        im.src = assetUrl(a.path);
         try {
           await im.decode();
           media[a.id] = im;

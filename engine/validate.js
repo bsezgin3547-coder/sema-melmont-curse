@@ -28,10 +28,11 @@ export function validate(d) {
       d.types[d.player]?.role === "player",
     "project",
   );
-  for (let k of "speed jump gravity dash damage immunity dashDelay prayerRange prayerCost shotCost regen grapple whip souls spin roll unlock knockback dashTime dashShield prayerDelay revealTime bindTime shotDelay comboTime whipFactor airFactor comboFactor areaDelay".split(
+  for (let k of "speed jump gravity dash damage immunity dashDelay prayerRange prayerCost shotCost regen grapple whip spin roll unlock knockback dashTime dashShield prayerDelay revealTime bindTime shotDelay comboTime whipFactor airFactor comboFactor areaDelay".split(
     " ",
   ))
     check(positive(d.settings[k]), k);
+  check(num(d.settings.souls) && d.settings.souls >= 0, "souls");
   for (let [id, m] of Object.entries(d.maps)) {
     check(positive(m.width) && tuple(m.spawns.start, 2), id);
     for (let k of [
@@ -70,6 +71,7 @@ export function validate(d) {
           has(d.maps[a.target].spawns, a.spawn),
         id + ".doors",
       );
+    if (m.encounter) check(typeof m.encounter.controller === "string", id + ".encounter");
     if (m.travel)
       check(
         has(d.maps, m.travel.target) && positive(m.travel.seconds),
@@ -250,7 +252,9 @@ export function validate(d) {
     } else
       check(
         { gold: () => num(x) || (typeof x === "string" && x[0] === "$" && has(d.values || {}, x.slice(1))),
-          at: () => has(d.maps, x), x: () => num(x), quest: () => has(d.quests, x) }[key]?.(),
+          at: () => has(d.maps, x), x: () => num(x), quest: () => has(d.quests, x),
+          var: () => Array.isArray(x) && x.length === 3 && typeof x[0] === "string" &&
+            [">=", "<=", ">", "<", "=", "!="].includes(x[1]) && num(x[2]) }[key]?.(),
         where + "." + key,
       );
   }
@@ -266,11 +270,15 @@ export function validate(d) {
     condition(c.if, where);
     for (let [field, section] of Object.entries(spec.refs || {}))
       check(
+        (field === "lose" && c[field] === undefined) ||
         [c[field]].flat().every((id) => has(records[section], id)),
         where + "." + c.do + "." + field,
       );
     for (let k of ["gold", "souls", "ratio", "amount", "below"])
       if (typeof c[k] === "string") check(has(d.values || {}, c[k].slice(1)), where + "." + k);
+    if (c.do === "encounter") check(d.maps[c.map].encounter, where + ".encounter");
+    if (c.do === "var") check(typeof c.id === "string" && (num(c.set) || num(c.add)), where + ".var");
+    if (c.do === "item") check(c.count === undefined || Number.isInteger(c.count), where + ".count");
     if (c.do === "map") check(has(d.maps[c.id].spawns, c.spawn ?? "start"), where + ".spawn");
   }
   for (let [id, n] of Object.entries(d.nodes)) {
@@ -286,7 +294,8 @@ export function validate(d) {
       check(
         (!a.next || has(d.nodes, a.next)) &&
           (!a.accept || has(d.quests, a.accept)) &&
-          (!a.movie || has(d.movies, a.movie)),
+          (!a.movie || has(d.movies, a.movie)) &&
+          (!a.goto || has(scenes, a.goto)),
         id + ".choices",
       );
       (a.do || []).forEach((c) => command(c, id, true));

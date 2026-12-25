@@ -5,8 +5,11 @@ import { merge } from "../engine/packs.js";
 import { validate } from "../engine/validate.js";
 import { commands, current } from "../engine/script.js";
 import { show, processEvents } from "../engine/story.js";
-import { fill } from "../engine/condition.js";
+import { fill, heroNames } from "../engine/condition.js";
 import { skipTo, goToGoal, defeat } from "./driver.js";
+import { exportStory } from "../engine/dsl/export.js";
+import { saveGame } from "../engine/store.js";
+import { download } from "./manager.js";
 
 const templates = {
   say: { node: "" }, once: { pool: [] }, movie: { id: "" }, title: { text: "", sub: "", seconds: 3 },
@@ -14,12 +17,27 @@ const templates = {
   waitKill: { tag: "foe", label: "" }, interact: { actor: "", label: "" }, wait: { if: "", label: "" },
   quest: { id: "" }, flag: { set: "", value: true }, give: { gold: 0 }, take: { gold: 0 }, purse: { gold: 0 },
   damage: { amount: 10 }, heal: {}, music: { id: "" }, goto: { scene: "" }, ending: { id: "", title: "" },
+  item: { id: "", count: 1 }, var: { id: "sayac", add: 1 }, encounter: { map: "" },
 };
+// Which field of a new command is picked from a list, and from where.
+const pickers = (data, app) => ({
+  say: ["node", Object.keys(data.nodes)],
+  movie: ["id", Object.keys(data.movies)],
+  map: ["id", Object.keys(data.maps)],
+  spawn: ["type", Object.keys(data.types).filter((k) => data.types[k].role !== "player")],
+  interact: ["actor", Object.keys(data.types).filter((k) => data.types[k].role === "npc")],
+  quest: ["id", Object.keys(data.quests)],
+  goto: ["scene", Object.keys(data.scenes)],
+  item: ["id", Object.keys(data.items)],
+  encounter: ["map", Object.keys(data.maps).filter((k) => data.maps[k].encounter)],
+  music: ["id", (app.assets ?? []).filter((a) => a.type === "music").map((a) => a.id)],
+});
 let draft, view = { tab: "Sahne", scene: "", node: "", quest: "", movie: "", open: -1, note: "" };
 
 export function storyEditor(app) {
-  // Rig packs stay as loaded; only the story packs are staged.
-  const isStory = (p) => p.id.startsWith("story."),
+  // Rig packs stay as loaded; only the story packs are staged. A TXT game stages its own.
+  const txt = app.game?.record.manifest.story.source === "txt";
+  const isStory = (p) => (txt ? p.id === "story." + app.game.record.id : p.id.startsWith("story.")),
     original = app.sources.packs.filter(isStory),
     others = app.sources.packs.filter((p) => !isStory(p)),
     build = (list) => merge(app.sources.project, [...others, ...list]);
@@ -100,18 +118,20 @@ export function storyEditor(app) {
   if (view.note) el(box, "pre", view.note);
 
   const scenes = Object.keys(data.scenes);
+  if (!data.scenes[view.scene]) view.scene = "";
   view.scene ||= app.s.story?.scene || data.story.start;
-  const chapters = [...new Set(scenes.map((id) => data.scenes[id].chapter))];
+  const chapterOf = (id) => data.scenes[id].chapter ?? "Genel",
+    chapters = [...new Set(scenes.map(chapterOf))];
   function sceneSelect() {
     const r = row(),
-      chapter = data.scenes[view.scene].chapter;
+      chapter = chapterOf(view.scene);
     pick(r, "Bölüm", chapters, chapter, (v) => {
-      view.scene = scenes.find((id) => data.scenes[id].chapter === v);
+      view.scene = scenes.find((id) => chapterOf(id) === v);
       view.open = -1;
       view.node = "";
       redraw();
     });
-    const own = scenes.filter((id) => data.scenes[id].chapter === chapter);
+    const own = scenes.filter((id) => chapterOf(id) === chapter);
     pick(r, "Sahne", own, view.scene, (v) => ((view.scene = v), (view.open = -1), (view.node = ""), redraw()));
     el(r, "span", " " + data.scenes[view.scene].name);
   }
@@ -147,14 +167,57 @@ export function storyEditor(app) {
       }
     });
     const add = row();
-    let kind = "say";
-    pick(add, "Komut", Object.keys(commands), kind, (v) => (kind = v));
+    const kind = view.kind ?? "say";
+    const source = pickers(data, app)[kind];
+    let chosen = source?.[1][0];
+    pick(add, "Komut", Object.keys(commands), kind, (v) => ((view.kind = v), redraw()));
+    if (source) pick(add, "İçerik", source[1], chosen, (v) => (chosen = v));
     btn(add, "Komut ekle", () => {
-      scene.steps.push({ do: kind, ...structuredClone(templates[kind] || {}) });
+      const step = { do: kind, ...structuredClone(templates[kind] || {}) };
+      if (source && chosen) step[source[0]] = chosen;
+      scene.steps.push(step);
       view.open = scene.steps.length - 1;
       redraw();
     });
-    json(add, "Sonraki sahne (JSON)", scene, "next");
+    pick(add, "Sonraki sahne", ["", ...scenes], scene.next ?? "", (v) => {
+      if (v) scene.next = v;
+      else delete scene.next;
+      redraw();
+    });
+
+    el(box, "h3", "Sahneler");
+    const pack = owner("scenes", view.scene),
+      reorder = (by) => {
+        const keys = Object.keys(pack.scenes),
+          i = keys.indexOf(view.scene);
+        if (!keys[i + by]) return;
+        move(keys, i, by);
+        pack.scenes = Object.fromEntries(keys.map((k) => [k, pack.scenes[k]]));
+        redraw();
+      };
+    const tools = row();
+    text(tools, "Sahne adı", scene, "name");
+    btn(tools, "Sahneyi yukarı taşı", () => reorder(-1));
+    btn(tools, "Sahneyi aşağı taşı", () => reorder(1));
+    btn(tools, "Sahneyi sil", () => {
+      delete pack.scenes[view.scene];
+      validate(build(draft));
+      view.scene = "";
+      redraw();
+    });
+    field(row(), "Yeni sahne kimliği", "", (v) => {
+      if (!/^[a-z_][\w.-]*$/i.test(v) || data.scenes[v]) view.note = "Kimlik geçersiz ya da kullanılıyor.";
+      else {
+        // A new scene is an alternative ending until it is linked onward.
+        pack.scenes[v] = {
+          name: v,
+          ...(scene.chapter && { chapter: scene.chapter }),
+          steps: [{ do: "ending", id: v, title: v }],
+        };
+        view.scene = v;
+      }
+      redraw();
+    });
   }
 
   if (view.tab === "Diyalog") {
@@ -197,6 +260,11 @@ export function storyEditor(app) {
       const r = row();
       text(r, "Seçenek " + (i + 1), c, "text");
       text(r, "Hedef " + (i + 1), c, "next");
+      pick(r, "Sahneye git " + (i + 1), ["", ...scenes], c.goto ?? "", (v) => {
+        if (v) c.goto = v;
+        else delete c.goto;
+        redraw();
+      });
       text(r, "tone", c, "tone");
       json(r, "requires", c, "requires");
       json(r, "do", c, "do");
@@ -284,9 +352,9 @@ export function storyEditor(app) {
     };
     const r = row();
     btn(r, "Bu sahneden test et", () => launch(view.scene));
-    btn(r, "İyi sonu test et", () => launch("s09.good"));
-    btn(r, "Kötü sonu test et", () => launch("s09.bad"));
-    pick(r, "İsim", ["Sema", "Sera"], s.name, (v) => ((s.name = v), (s.testing = true), redraw()));
+    if (data.scenes["s09.good"]) btn(r, "İyi sonu test et", () => launch("s09.good"));
+    if (data.scenes["s09.bad"]) btn(r, "Kötü sonu test et", () => launch("s09.bad"));
+    pick(r, "İsim", heroNames(s.data), s.name, (v) => ((s.name = v), (s.testing = true), redraw()));
     if (s.story) {
       const c = current(s);
       el(box, "p", "Şu an: " + s.story.scene + " [" + (s.story.step + 1) + "] " + (c ? c.do + " · " + fill(s, c.label || "") : "son"));
@@ -370,6 +438,28 @@ export function storyEditor(app) {
     }
   }
   const foot = row();
+  const source = () => {
+    const story = { scenes: {}, nodes: {}, quests: {}, movies: {}, speakers: {}, values: {} };
+    for (const pack of draft) for (const k in story) Object.assign(story[k], pack[k]);
+    if (txt) story.world = draft[0]?.world;
+    const full = validate(build(draft)),
+      id = full.game.id;
+    return exportStory(story, { id, title: full.game.title, start: full.story.start, speakers: full.speakers });
+  };
+  btn(foot, "TXT indir", () => download(data.game.id + ".txt", source()));
+  if (txt && !app.game.record.builtin)
+    btn(foot, "Oyuna kaydet (TXT)", async () => {
+      const record = app.game.record,
+        next = { id: record.id, manifest: record.manifest, files: [{ name: "hikaye.txt", text: source() }] },
+        result = app.game.build(next);
+      if (!result.data) view.note = result.errors.map((e) => e.reason).join("\n");
+      else {
+        await saveGame(next);
+        record.files = next.files;
+        view.note = "Kaydedildi. Dosyalar tek TXT oldu; yorum satırları korunmaz. Görmek için sayfayı yenile.";
+      }
+      redraw();
+    });
   btn(foot, "Taslağı doğrula", () => {
     validate(build(draft));
     view.note = "Doğrulandı";

@@ -1,5 +1,6 @@
 import { inside, rect, move, overlap } from "./core.js";
 import { play, advance, duration } from "./animation.js";
+import { has } from "./features.js";
 export function hurt(s, t, n, dir) {
   if (t.untargetable > 0 || t.damageBlocked?.()) return;
   // A raised guard stops frontal damage; thorned guards answer a close attacker.
@@ -116,18 +117,19 @@ export function control(s, i, dt) {
   let { p, cfg, data } = s;
   tick(p, dt);
   if (i.dir && !p.dash) p.face = Math.sign(i.dir);
+  const can = (id) => has(data, id);
   if (i.tap("jump") && (p.ground || p.jumps < (p.extraJump ? 2 : 1))) {
     p.vy = -cfg.jump;
     p.jumps++;
     p.ground = false;
   }
-  if (i.tap("dash") && !p.dashCool && (p.ground || p.airDash)) {
+  if (can("dash") && i.tap("dash") && !p.dashCool && (p.ground || p.airDash)) {
     p.dash = cfg.dashTime;
     p.dashCool = cfg.dashDelay;
     p.immune = cfg.dashShield;
   }
-  if (i.tap("mask")) p.mask = !p.mask;
-  if (i.tap("pray") && !p.bless && p.mana >= cfg.prayerCost) {
+  if (can("mask") && i.tap("mask")) p.mask = !p.mask;
+  if (can("prayer") && i.tap("pray") && !p.bless && p.mana >= cfg.prayerCost) {
     p.mana -= cfg.prayerCost;
     p.bless = cfg.prayerDelay;
     for (let t of s.actors)
@@ -138,13 +140,13 @@ export function control(s, i, dt) {
   }
   p.mana = Math.min(100, p.mana + dt * cfg.regen);
   if (!p.cool) {
-    if (i.tap("shoot") && p.mana >= cfg.shotCost) {
+    if (can("ranged") && i.tap("shoot") && p.mana >= cfg.shotCost) {
       fire(s, p, data.wind);
       s.shots.at(-1).damage += p.wind || 0;
       p.mana -= cfg.shotCost;
       p.cool = cfg.shotDelay;
-    } else if (i.tap("whip") || i.tap("sword")) {
-      p.whip = i.tap("whip");
+    } else if ((can("whip") && i.tap("whip")) || (can("sword") && i.tap("sword"))) {
+      p.whip = can("whip") && i.tap("whip");
       p.combo = p.chain ? (p.combo % 3) + 1 : 1;
       p.chain = cfg.comboTime;
       play(p, data.clips[p.attackClip] || data.clips.attack);

@@ -1,17 +1,18 @@
 import { test, fill, value } from "./condition.js";
-import { effect, intercept } from "./script.js";
+import { effect, intercept, start } from "./script.js";
 export function initStory(s) {
   Object.assign(s, {
     flags: {},
     quests: {},
     choices: {},
+    vars: {},
     node: null,
     movie: null,
     title: null,
     ending: null,
     music: null,
     story: null,
-    name: "Sema",
+    name: s.data?.game?.names[0] ?? "Sema",
   });
 }
 export function choices(s) {
@@ -31,6 +32,7 @@ export function choose(s, c) {
   if (c.accept) effect(s, { do: "quest", id: c.accept });
   for (let cmd of c.do || []) effect(s, cmd);
   show(s, c.next);
+  if (c.goto) start(s, c.goto);
   if (c.movie) s.movie = { id: c.movie, time: 0 };
 }
 // Continues a line that offers no choice.

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { portraits } from "../game/dialogue.js";
 
-const s = { name: "Sera", p: { mask: false }, data: { player: "hero", types: { hero: { name: "Sema" } } } },
+const s = { name: "Sera", p: { mask: false }, data: { player: "hero", types: { hero: { name: "Sema", hud: { portrait: "ui-sema", mask: "ui-sema-mask" } } } } },
   media = { "ui-sema": 1, "ui-sema-mask": 2, dummy: 3, "portrait.arnin.normal": 4 };
 
 test("hero bust follows the mask and faces as the node says", () => {

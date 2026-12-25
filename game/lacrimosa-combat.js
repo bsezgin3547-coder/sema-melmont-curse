@@ -26,9 +26,9 @@ const names = {
   chain: "Zincir kol",
 };
 
-export function startEncounter(s) {
-  enter(s, "lacrimosa.test");
-  s.testing = true;
+export function startEncounter(s, map = "lacrimosa.test", { testing = true } = {}) {
+  enter(s, map);
+  if (testing) s.testing = true;
   s.p.hp = s.p.max;
   s.encounter = new Lacrimosa(s);
   return s.encounter;

@@ -4,6 +4,8 @@ import { test, value } from "./condition.js";
 import { show, progress } from "./story.js";
 import { enter } from "./world.js";
 import { entity } from "./animation.js";
+import { derive } from "./rpg.js";
+import { startEncounter } from "./encounters.js";
 
 const busy = (s) => s.node || s.movie || s.title || s.ending || !s.story;
 
@@ -32,6 +34,7 @@ function met(s, c) {
     .filter((r) => r && r[3] === c.tag);
   if (c.until) {
     const down = c.until.playerDown && !s.p.hp;
+    if (down) s.story.downed = true;
     const hurt = foes(s, c.tag).some((a) => a.hp / a.max <= value(s, c.until.below ?? 0));
     if (down || hurt) return true;
   }
@@ -78,12 +81,53 @@ export const commands = {
   },
   waitKill: {
     run(s, c) {
-      s.story.holdDeath = !!c.until?.playerDown;
-      if (!met(s, c)) return "wait";
+      s.story.holdDeath = !!(c.until?.playerDown || c.lose);
+      // "lose" turns a defeat into another story branch instead of a restart.
+      const lost = c.lose && !s.p.hp;
+      if (!lost && !met(s, c)) return "wait";
       s.story.holdDeath = false;
-      if (c.until) release(s, c.tag);
+      const downed = lost || s.story.downed;
+      delete s.story.downed;
+      if (c.until || lost) release(s, c.tag);
       if (!s.p.hp) s.p.hp = 1;
+      if (c.lose && downed) {
+        start(s, c.lose);
+        return "jump";
+      }
     },
+    refs: { lose: "scenes" },
+  },
+  // A scripted boss fight that lives on its arena map. Only a fallen boss counts as a win.
+  encounter: {
+    run(s, c) {
+      const fight = s.fight?.step === c ? s.fight.encounter : null;
+      if (fight && !fight.boss.hp) {
+        s.fight = null;
+        return;
+      }
+      if (!fight || s.encounter !== fight) {
+        s.fight = { step: c, encounter: startEncounter(s, c.map, { testing: false }) };
+      }
+      return "wait";
+    },
+    refs: { map: "maps" },
+  },
+  item: {
+    run(s, c) {
+      const n = Math.max(0, (s.rpg.inventory[c.id] ?? 0) + (c.count ?? 1));
+      s.rpg.inventory[c.id] = n;
+      if (!n)
+        for (const [slot, id] of Object.entries(s.rpg.equipment)) if (id === c.id) delete s.rpg.equipment[slot];
+      derive(s);
+    },
+    refs: { id: "items" },
+    instant: true,
+  },
+  var: {
+    run(s, c) {
+      s.vars[c.id] = c.set ?? (s.vars[c.id] ?? 0) + c.add;
+    },
+    instant: true,
   },
   interact: {
     run(s, c) {

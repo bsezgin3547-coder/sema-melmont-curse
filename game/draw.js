@@ -29,7 +29,7 @@ export function draw(app) {
     c.font = "26px Georgia";
     c.fillText(s.ending.title, camera.width / 2, 235, camera.width - 24);
     c.font = "19px Georgia";
-    c.fillText("Sema Melmont's Curse — SON", camera.width / 2, 285);
+    c.fillText((s.data.game?.ui.endTitle ?? "") + " — SON", camera.width / 2, 285);
     c.font = "14px sans-serif";
     c.fillText("E  ·  Ana menü", camera.width / 2, 470);
     c.restore();

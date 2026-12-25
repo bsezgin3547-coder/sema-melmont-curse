@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "aliases": { "sema": "hero" },
+  "npcLine": "Şimdilik söyleyecek bir şeyi yok.",
+  "status": { "lacrimosa.test": "tamam", "boss.lacrimosa": "tamam" },
+  "descriptions": {
+    "hero": "Sema · oynanabilir kenshi (kılıç, kırbaç, maske, dua)",
+    "boss.lacrimosa": "Üç kollu savaş: kalkan, yakalama, öfke fazı. @boss ile çağrılınca kendi arenasında başlar.",
+    "lacrimosa.test": "Lacrimosa arenası",
+    "ghost": "Ruh: önce maske, sonra dua ile bağlanır",
+    "wolf": "Basit yakın dövüş düşmanı"
+  }
+}
