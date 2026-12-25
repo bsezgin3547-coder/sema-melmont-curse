@@ -113,3 +113,9 @@ Sema için yaklaşık 163 cm boyun dünya karşılığı mevcut 60 piksel yükse
 `assets/ui/menu/menu_video.mp4` manifest'e `type: "video"`, `assets/ui/loading/` altındaki PNG, JPG, JPEG ve WebP dosyaları `type: "loading"` olarak yazılır. Yükleme görsellerinde dosya adı serbesttir.
 
 `game/loading.json`: `{ "schemaVersion": 1, "seconds": 0–30, "pool": ["dosya.png"], "areas": { alan: ["dosya.png"] } }`. Alan anahtarları `map:<harita>` ve `region:<bölge>`; bölge, harita kimliğinin ilk noktadan önceki kısmıdır. Sıra: harita, bölge, genel havuz, (havuz boşsa) tüm görseller.
+
+## Ortak tuval pivotlu rigler
+
+`tools/convert-rig.js <ölçek> <rigKimliği>=<klasör>/rig.json` komutu, rig ile aynı dizindeki `animations/*.json` dosyalarını okuyup PNG parçalarını manifest kimliklerine bağlar. `pivotTracks` yerel tuval koordinatlarında çalışır. Easing her anahtarın çıkışına uygulanır. Kemik dönüşümü üst kemiğin matrisini, mutlak pivotu ve flip eksenini içerir. `worldAnchor(rig, pose, name, placement)` sonucu verilen yerleştirme matrisinin koordinat sistemindedir. Oyun dünyası koordinatları için kamera uygulanmadan önceki matrisi kullanın.
+
+`marker` eventleri kaynak adını ve saniye cinsinden zamanını taşır. Klip sonuna denk gelen marker da iletilir. `hideBones` doğrudan belirtilen kemiğin parçalarını gizler, çocuklarının pozunu korur. `groundClip` ve `clipMinX` tuval uzayında kırpılır. `front` ile öne taşınan parçalar ayrıca klibin `groundY` sınırına tabidir.

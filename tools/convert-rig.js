@@ -133,23 +133,44 @@ export function convert(source, rigId, k, images) {
   return { rig, clips };
 }
 
+// Pivot packages use a shared artboard and per-channel easing.
+function convertPivot(source, directory, rigId, worldScale, image) {
+  const parts = source.parts.map(({file, scale, sx = 1, ...part}) => {
+    const { image: id, size } = image({ img: file });
+    return { ...part, image: id, rect: [0, 0, ...size], pivot: [0, 0], scale: [scale * sx, scale] };
+  });
+  const bones = source.bones.map(b => ({ ...b, transform: [0, 0, 0] }));
+  const rig = { ...source, bones, parts, worldScale, previewRig: true };
+  const clips = {};
+  for (const file of fs.readdirSync(directory + "/animations").filter(f => f.endsWith(".json"))) {
+    const { tracks: pivotTracks, eventTimes, ...clip } = JSON.parse(fs.readFileSync(directory + "/animations/" + file));
+    const events = Object.entries(eventTimes || {}).map(([id, time]) => ({id, time, kind: "marker"}))
+      .sort((a, b) => a.time - b.time);
+    clips[rigId + "." + clip.name] = { ...clip, pivotTracks, events, rig: rigId, fps: 60, scale: worldScale };
+  }
+  return { rig, clips };
+}
+
 export function build(sourceDir, rigFile, rigId, scale, seen = new Map()) {
   const source = JSON.parse(fs.readFileSync(sourceDir + "/" + rigFile));
   const out = "assets/enemies";
   fs.mkdirSync(out, { recursive: true });
   fs.mkdirSync("game/packs", { recursive: true });
-  const { rig, clips } = convert(source, rigId, scale, (p) => {
-    if (!/^[a-z0-9_/-]+\.png$/.test(p.img) || p.img.includes(".."))
+  const loadImage = (p) => {
+    if (!/^[a-zA-Z0-9_/-]+\.png$/.test(p.img) || p.img.includes(".."))
       throw Error("Geçersiz parça yolu " + p.img);
     const bytes = fs.readFileSync(sourceDir + "/" + p.img);
     const hash = createHash("sha256").update(bytes).digest("hex");
     if (!seen.has(hash)) {
-      const id = "en." + rigId + "." + p.img.split("/").at(-1).replace(".png", "");
+      const id = "en." + rigId + "." + p.img.split("/").at(-1).toLowerCase().replace(".png", "");
       fs.writeFileSync(out + "/" + id + ".png", bytes);
       seen.set(hash, id);
     }
     return { image: seen.get(hash), size: pngSize(bytes) };
-  });
+  };
+  const { rig, clips } = source.bones && source.drawOrder
+    ? convertPivot(source, sourceDir, rigId, scale, loadImage)
+    : convert(source, rigId, scale, loadImage);
   const id = "rig." + rigId;
   fs.writeFileSync(
     "game/packs/" + id + ".json",

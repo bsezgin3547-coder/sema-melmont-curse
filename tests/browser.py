@@ -33,6 +33,9 @@ def check(browser, url, dev, static=False):
         p.get_by_role("button",name=name,exact=True).click()
     def close():
         click("Kapat ×")
+    def wait_for_gameplay():
+        # Save restores and region changes block gameplay input while the image is shown.
+        p.locator("#loading").wait_for(state="hidden")
     key("Tab")
     click("Kenshi · Çifte zıplama · 20")
     click("Çevir · 30")
@@ -42,12 +45,14 @@ def check(browser, url, dev, static=False):
     state=json.loads(p.evaluate("localStorage.ghost"))
     assert state["rpg"]["perks"]==["air"] and state["rpg"]["wheel"]["xp"]==1
     click("Yükle")
+    wait_for_gameplay()
     key("Escape")
     click("Kaydet")
     p.evaluate("localStorage.ghost='{'")
     click("Yükle")
     assert "bozuk" in p.locator("dialog").inner_text()
     click("Yedekten yükle")
+    wait_for_gameplay()
     p.keyboard.down("d")
     p.wait_for_timeout(650)
     p.keyboard.up("d")
@@ -69,7 +74,8 @@ def check(browser, url, dev, static=False):
         p.locator("select").first.select_option("rig")
         p.locator("select").nth(1).select_option("field")
         click("Git")
-        p.wait_for_timeout(120)
+        p.locator("#loading").wait_for(state="visible")
+        wait_for_gameplay()
         p.mouse.click(480,320)
         for k in ["r","q","f","Space","Space","Shift"]:
             key(k)
