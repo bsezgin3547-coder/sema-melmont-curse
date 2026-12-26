@@ -15,7 +15,11 @@ for (const [name, a] of Object.entries(animations))
     loop: a.loop,
     ...(a.phase && { phase: a.phase }),
     ...(Object.hasOwn(animations, a.next) && { next: a.next }),
-    events: a.events.map((e) => ({ id: e.name, kind: "marker", time: e.time, ...(e.socket && { anchor: e.socket }) })),
+    // Event ids are unique per clip: a repeated name becomes "tug", "tug.2", …
+    events: a.events.map((e, i) => {
+      const nth = a.events.slice(0, i + 1).filter((o) => o.name === e.name).length;
+      return { id: nth > 1 ? e.name + "." + nth : e.name, kind: "marker", time: e.time, ...(e.socket && { anchor: e.socket }) };
+    }),
   };
 const defaults = {
   model,

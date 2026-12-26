@@ -82,7 +82,7 @@ export function rig3dPanel(app) {
   el(box, "button", "Sahnede devriye aç / kapat", () => {
     app.s.testing = true;
     for (const a of ensure()) {
-      a.speed = a.speed ? 0 : 35;
+      a.speed = a.speed ? 0 : (rig.patrolSpeed ?? 35);
       if (a.anim3d) a.anim3d.hold = false;
     }
     app.close();
