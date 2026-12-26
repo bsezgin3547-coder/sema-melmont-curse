@@ -59,7 +59,7 @@ Anchorlar (13): `axe_head`, `axe_blade`, `axe_tip`, `axe_handle`, `right_hand`, 
 - `.blend`, lite model ve kaynak script/önizleme dosyaları depoya alınmadı.
 
 ## Lisans
-Yüklenen dosyalarda lisans, telif veya kaynak bilgisi yok (GLB `asset` alanında yalnız üretici: Blender glTF I/O). Depo herkese açık. Dağıtım izni bu dosyalardan **doğrulanamadı**.
+Yüklenen dosyalarda lisans, telif veya kaynak bilgisi yok (GLB `asset` alanında yalnız üretici: Blender glTF I/O). Depo herkese açık. Dağıtım izni bu dosyalardan doğrulanamadı; push öncesi kullanıcıya soruldu ve 2026-12-26'da "lisans sorunu yok" onayı verildi. Kaynak modelin adı/lisans metni kayıtlı değil.
 
 ## Kontroller (gerçek sonuçlar)
 - `npm test`: 127 geçti, 0 kaldı (1'i yeni).
