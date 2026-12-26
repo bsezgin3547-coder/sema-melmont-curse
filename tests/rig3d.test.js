@@ -76,3 +76,22 @@ test("the test map runs without AI or dialogue, and movement picks the move clip
   for (let i = 0; i < 5; i++) step(w, input, 1 / 60);
   assert.equal(doctor.anim3d.name, "move");
 });
+
+test("Snough: GLB holds the 23 clips and anchors; repeated events stay unique; death holds", () => {
+  const snough = data.rig3d.snough;
+  const file = fs.readFileSync(snough.model);
+  const json = JSON.parse(file.subarray(20, 20 + file.readUInt32LE(12)));
+  const names = json.animations.map((a) => a.name).sort();
+  assert.equal(names.length, 23);
+  assert.deepEqual(Object.keys(snough.clips).sort(), names);
+  const nodes = new Set(json.nodes.map((n) => n.name));
+  for (const name of Object.values(snough.anchors)) assert.ok(nodes.has(name), name);
+  assert.ok(file.length < 25 * 1024 * 1024);
+  const a = { rig3d: "snough", x: 0, y: 0, vx: 0, face: 1 };
+  play3d(data, a, "axe_stuck");
+  assert.deepEqual(run(a, 1.5), ["vulnerable_start", "tug", "tug.2"]);
+  play3d(data, a, "death");
+  assert.deepEqual(run(a, 5), ["weapon_drop", "knee_impact", "body_impact", "death_complete"]);
+  assert.equal(poses(snough, a.anim3d).at(0).time, snough.clips.death.duration);
+  assert.ok(data.maps["rig3d.snough"].entities.some(([type]) => data.types[type].rig3d === "snough"));
+});

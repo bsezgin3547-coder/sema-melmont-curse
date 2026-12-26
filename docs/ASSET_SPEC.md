@@ -163,6 +163,8 @@ Paket bölümü `rig3d`, kimlik başına bir karakter; örnek `game/packs/rig3d.
 | `anchors` | anchor adı → GLB düğüm adı |
 | `clips` | GLB klip adı → `{duration, loop, next?, events}`; event `{id, kind:"marker", time, anchor?}`, `time ≤ duration` |
 
+İsteğe bağlı `patrolSpeed` (px/s): F2 devriyesinin hızı (yoksa 35). Bir klipte aynı event adı tekrarlanırsa dönüştürücü `tug`, `tug.2` diye numaralar.
+
 Klipler olay dosyasından üretilir: `node tools/convert-rig3d.js <animation_events.json> <kimlik> <assets/…glb>`. Yeniden çalıştırmak klipleri yeniler, elle ayarlanan alanları korur. Kabul: `tests/rig3d.test.js`.
 
 Model her zaman sağa bakacak biçimde tanımlanır; sola dönüş 2D rigler gibi aynalamadır.
