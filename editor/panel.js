@@ -2,6 +2,7 @@ import { combatPanel } from "./lacrimosa-combat.js";
 import { rig3dPanel } from "./rig3d.js";
 import { doctorPanel } from "./plague-doctor-combat.js";
 import { witchPanel } from "./three-witches-combat.js";
+import { snoughPanel } from "./snough-combat.js";
 import { previewVoices } from "./voice.js";
 import { preview } from "./preview.js";
 import { enemySection } from "./enemies.js";
@@ -153,6 +154,7 @@ export function install(app) {
     btn("Lacrimosa savaş testi", () => combatPanel(app));
     btn("Veba Doktoru savaş testi", () => doctorPanel(app));
     btn("Üç Cadı savaş testi", () => witchPanel(app));
+    btn("Cellat Snough savaş testi", () => snoughPanel(app));
     el(box, "h3", "Proje verisi");
     btn("Hikâye editörü", () => storyEditor(app));
     btn("İçerik editörü", edit);

@@ -1,0 +1,212 @@
+{
+ "schemaVersion": 1,
+ "id": "snough-arena",
+ "type": "pack",
+ "maps": {
+  "snough.test": {
+   "name": "Cellat Snough · Deneme avlusu",
+   "width": 1100,
+   "solid": [
+    [
+     0,
+     460,
+     1100,
+     100
+    ]
+   ],
+   "oneWay": [],
+   "slopes": [],
+   "grapples": [],
+   "entities": [],
+   "triggers": [],
+   "spawns": {
+    "start": [
+     420,
+     460
+    ]
+   },
+   "doors": [
+    {
+     "x": 40,
+     "y": 460,
+     "target": "village",
+     "spawn": "start"
+    }
+   ],
+   "encounter": {
+    "controller": "snough",
+    "boss": "boss.snough",
+    "rigs": [],
+    "rig3d": "snough",
+    "name": "Cellat Snough",
+    "bossHP": 800,
+    "bossX": 760,
+    "zoom": 1.7,
+    "size": 1,
+    "body": [
+     44,
+     104
+    ],
+    "margin": 50,
+    "cooldown": 1.5,
+    "knockback": 0.05,
+    "hurtGap": 6,
+    "gait": {
+     "idle": "idle",
+     "stop": 65,
+     "walk": {
+      "clip": "walk",
+      "speed": 36,
+      "native": 22.3
+     },
+     "run": {
+      "clip": "run",
+      "speed": 92,
+      "native": 91.9,
+      "beyond": 230
+     }
+    },
+    "swing": {
+     "reach": 85,
+     "height": 62,
+     "damage": 24,
+     "rate": 1,
+     "recover": 1.4
+    },
+    "slam": {
+     "offset": 47,
+     "direct": 20,
+     "height": 90,
+     "radius": 72,
+     "shockHeight": 18,
+     "damage": 32,
+     "shock": 18,
+     "rate": 1,
+     "recover": 1.5
+    },
+    "drag": {
+     "reach": 70,
+     "height": 105,
+     "range": 220,
+     "damage": 30,
+     "rate": 1,
+     "stop": 55,
+     "steps": [
+      [
+       0.3,
+       1.5,
+       63
+      ]
+     ],
+     "recover": 1.4
+    },
+    "phase2": {
+     "at": 0.5,
+     "vulnerable": 1.5,
+     "cooldown": 0.55,
+     "gait": {
+      "idle": "phase2_idle",
+      "stop": 55,
+      "walk": {
+       "clip": "phase2_move",
+       "speed": 118,
+       "native": 67.8
+      }
+     },
+     "combo": {
+      "reach": 85,
+      "range": 190,
+      "height": 62,
+      "lastHeight": 75,
+      "damage": 18,
+      "lastDamage": 28,
+      "rate": 1.2,
+      "stop": 50,
+      "steps": [
+       [
+        0.1,
+        0.5,
+        110
+       ],
+       [
+        0.7,
+        1.0,
+        110
+       ],
+       [
+        1.6,
+        2.1,
+        130
+       ]
+      ],
+      "recover": 0.55
+     },
+     "spin": {
+      "radius": 82,
+      "height": 58,
+      "damage": 17,
+      "rate": 0.86,
+      "stop": 10,
+      "steps": [
+       [
+        0.6,
+        1.6,
+        75
+       ]
+      ],
+      "recover": 0.7
+     },
+     "grab": {
+      "reach": 72,
+      "radius": 22,
+      "damage": 34,
+      "throw": 620,
+      "rate": 1.15,
+      "stop": 45,
+      "steps": [
+       [
+        0.15,
+        0.55,
+        95
+       ]
+      ],
+      "recover": 1.1
+     },
+     "stuck": {
+      "seconds": 1.8,
+      "recover": 0.5
+     },
+     "execution": {
+      "first": 6,
+      "cooldown": 22,
+      "drops": [
+       3,
+       4,
+       5
+      ],
+      "rate": 1,
+      "sky": -160,
+      "rise": 0.35,
+      "air": 1.1,
+      "airRepeat": 0.65,
+      "track": 420,
+      "warn": 0.5,
+      "dive": 0.16,
+      "recoverRate": 1.4,
+      "crouch": 0.4,
+      "recover": 0.8,
+      "direct": {
+       "half": 16,
+       "height": 140
+      },
+      "shock": {
+       "radius": 110,
+       "height": 14,
+       "damage": 22
+      }
+     }
+    }
+   }
+  }
+ }
+}
