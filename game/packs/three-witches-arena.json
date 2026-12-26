@@ -1,0 +1,47 @@
+{
+ "schemaVersion": 1,
+ "id": "three-witches-arena",
+ "type": "pack",
+ "maps": {
+  "three_witches.arena": {
+   "name": "Cadı tapınağı yolu",
+   "width": 1000,
+   "solid": [[0, 460, 1000, 90]],
+   "oneWay": [], "slopes": [], "grapples": [], "entities": [], "triggers": [],
+   "spawns": {"start": [180, 460]},
+   "doors": [{"x": 40, "y": 460, "target": "s02.village", "spawn": "back", "requires": "boss.witches.down"}],
+   "encounter": {
+    "controller": "three_witches",
+    "boss": "boss.witch_old",
+    "rigs": [],
+    "zoom": 1,
+    "margin": 90, "behind": 50, "wreckSlide": 90, "drift": 55, "scroll": 200, "sway": 14, "swaySpeed": 1.6,
+    "carts": [
+     {"type": "boss.witch_young", "kind": "sister", "art": "young", "x": 440},
+     {"type": "boss.witch_middle", "kind": "sister", "art": "middle", "x": 630},
+     {"type": "boss.witch_old", "kind": "blind", "x": 820}
+    ],
+    "cartBody": [80, 70],
+    "firstThrow": 1.5, "throwStagger": 1.8, "throwEvery": 4,
+    "puppet": {"name": "Kukla asker", "color": "#a8764a", "hp": 40, "body": [22, 36], "max": 4, "throwSeconds": 0.75, "release": 0.375, "flight": 0.9, "arc": 90, "spread": 60, "speed": 115, "reach": 38, "ready": 0.6, "windup": 0.45, "attackSeconds": 0.75, "cooldown": 1.1, "damage": 8, "deathSeconds": 0.6},
+    "needle": {"sewSeconds": 9, "count": 3, "warn": 0.7, "every": 1.2, "damage": 9},
+    "ritualSeconds": 2.5,
+    "copy": {"name": "Sema'nın Kopyası", "hp": 260, "speed": 150, "reach": 75, "shotRange": 220, "windup": 0.4, "recover": 0.35, "cooldown": 1, "damage": 14, "shotDamage": 12, "shotSpeed": 360},
+    "clips": {"young": {"drive": "witch_young_drive", "throw": "witch_sister_throw", "death": "witch_sister_death"}, "middle": {"drive": "witch_middle_drive", "throw": "witch_sister_throw", "death": "witch_sister_death"}, "blind": {"sew": "witch_blind_sew", "needle": "witch_blind_needle", "ritual": "witch_ritual"}, "puppet": {"run": "witch_puppet_run", "attack": "witch_puppet_attack", "death": "witch_puppet_death"}, "doll": "witch_doll"}
+   }
+  }
+ },
+ "clips": {
+  "witch_young_drive": {"image": "witch_move", "frames": [{"rect": [1, 1, 340, 157], "foot": [65, 157]}, {"rect": [343, 1, 339, 156], "foot": [64, 156]}, {"rect": [684, 1, 340, 156], "foot": [65, 156]}, {"rect": [1026, 1, 339, 157], "foot": [64, 157]}], "fps": 10, "scale": 0.4853, "loop": true, "events": []},
+  "witch_middle_drive": {"image": "witch_move", "frames": [{"rect": [1, 160, 339, 157], "foot": [64, 157]}, {"rect": [342, 160, 339, 157], "foot": [64, 157]}], "fps": 6, "scale": 0.4853, "loop": true, "events": []},
+  "witch_sister_throw": {"image": "witch_throw", "frames": [{"rect": [1, 1, 340, 157], "foot": [65, 157]}, {"rect": [343, 1, 340, 159], "foot": [65, 159]}, {"rect": [685, 1, 362, 156], "foot": [87, 156]}, {"rect": [1049, 1, 371, 153], "foot": [96, 153]}, {"rect": [1, 162, 381, 151], "foot": [106, 151]}, {"rect": [384, 162, 340, 157], "foot": [65, 157]}], "fps": 8, "scale": 0.4853, "loop": false, "events": []},
+  "witch_sister_death": {"image": "witch_death", "frames": [{"rect": [1, 1, 445, 204], "foot": [85, 204]}, {"rect": [448, 1, 466, 209], "foot": [106, 209]}, {"rect": [916, 1, 462, 168], "foot": [102, 168]}, {"rect": [1380, 1, 467, 160], "foot": [85, 160]}, {"rect": [1, 212, 488, 168], "foot": [85, 168]}, {"rect": [491, 212, 258, 171], "foot": [85, 171]}], "fps": 6, "scale": 0.3708, "loop": false, "events": []},
+  "witch_blind_sew": {"image": "witch_voodoo", "frames": [{"rect": [1, 1, 345, 170], "foot": [66, 170]}, {"rect": [348, 1, 345, 170], "foot": [66, 170]}, {"rect": [695, 1, 345, 170], "foot": [66, 170]}, {"rect": [1042, 1, 344, 170], "foot": [65, 170]}], "fps": 5, "scale": 0.4783, "loop": true, "events": []},
+  "witch_blind_needle": {"image": "witch_voodoo", "frames": [{"rect": [1, 173, 345, 180], "foot": [66, 180]}, {"rect": [348, 173, 345, 165], "foot": [66, 165]}, {"rect": [695, 173, 345, 168], "foot": [66, 168]}, {"rect": [1042, 173, 344, 170], "foot": [65, 170]}], "fps": 3.34, "scale": 0.4783, "loop": true, "events": []},
+  "witch_ritual": {"image": "witch_ritual", "frames": [{"rect": [1, 1, 158, 281], "foot": [65, 281]}, {"rect": [161, 1, 158, 274], "foot": [64, 274]}, {"rect": [321, 1, 166, 278], "foot": [72, 278]}, {"rect": [489, 1, 166, 279], "foot": [72, 279]}, {"rect": [1, 284, 175, 287], "foot": [81, 287]}, {"rect": [178, 284, 186, 288], "foot": [94, 288]}, {"rect": [366, 284, 278, 288], "foot": [144, 288]}, {"rect": [646, 284, 299, 292], "foot": [153, 292]}], "fps": 3.2, "scale": 0.22, "loop": false, "events": []},
+  "witch_puppet_run": {"image": "witch_puppet", "frames": [{"rect": [1, 1, 183, 182], "foot": [96, 182]}, {"rect": [186, 1, 178, 179], "foot": [90, 179]}, {"rect": [366, 1, 195, 179], "foot": [97, 179]}, {"rect": [563, 1, 173, 188], "foot": [101, 188]}, {"rect": [1, 191, 152, 178], "foot": [94, 178]}, {"rect": [155, 191, 164, 182], "foot": [79, 182]}], "fps": 12, "scale": 0.24, "loop": true, "events": []},
+  "witch_puppet_attack": {"image": "witch_puppet", "frames": [{"rect": [321, 191, 168, 188], "foot": [94, 188]}, {"rect": [491, 191, 146, 189], "foot": [81, 189]}, {"rect": [1, 382, 198, 168], "foot": [104, 168]}, {"rect": [201, 382, 222, 166], "foot": [126, 166]}, {"rect": [425, 382, 209, 160], "foot": [115, 160]}, {"rect": [636, 382, 170, 180], "foot": [91, 180]}], "fps": 8, "scale": 0.24, "loop": false, "events": []},
+  "witch_puppet_death": {"image": "witch_puppet", "frames": [{"rect": [1, 564, 175, 188], "foot": [108, 188]}, {"rect": [178, 564, 169, 155], "foot": [105, 155]}, {"rect": [349, 564, 203, 131], "foot": [126, 131]}, {"rect": [554, 564, 208, 85], "foot": [119, 85]}, {"rect": [1, 754, 212, 75], "foot": [110, 75]}, {"rect": [215, 754, 203, 77], "foot": [111, 77]}], "fps": 10, "scale": 0.24, "loop": false, "events": []},
+  "witch_doll": {"image": "witch_doll", "frames": [{"rect": [1, 1, 37, 44], "foot": [18, 44]}], "fps": 1, "scale": 0.4853, "loop": true, "events": []}
+ }
+}

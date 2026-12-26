@@ -1,6 +1,7 @@
 import { combatPanel } from "./lacrimosa-combat.js";
 import { rig3dPanel } from "./rig3d.js";
 import { doctorPanel } from "./plague-doctor-combat.js";
+import { witchPanel } from "./three-witches-combat.js";
 import { previewVoices } from "./voice.js";
 import { preview } from "./preview.js";
 import { enemySection } from "./enemies.js";
@@ -151,6 +152,7 @@ export function install(app) {
     if (Object.keys(s.data.rig3d ?? {}).length) btn("3D modeller", () => rig3dPanel(app));
     btn("Lacrimosa savaş testi", () => combatPanel(app));
     btn("Veba Doktoru savaş testi", () => doctorPanel(app));
+    btn("Üç Cadı savaş testi", () => witchPanel(app));
     el(box, "h3", "Proje verisi");
     btn("Hikâye editörü", () => storyEditor(app));
     btn("İçerik editörü", edit);
