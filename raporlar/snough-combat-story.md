@@ -39,7 +39,9 @@ Yeni: `game/snough-combat.js`, `editor/snough-combat.js`, `game/packs/snough-are
 Değişen: `game/bosses/index.js`, `editor/panel.js` (F2 düğmesi), `game/packs/story.ch06.json`, `game/library.json`. `engine/` değişmedi.
 
 ## Kontroller
-- TEST_SONUCLARI
+- `npm test`: 135 geçti, 0 kaldı (7'si yeni `tests/snough.test.js`); güncel `main` ile birleştirildikten sonra.
+- `npm run build`, `npm run build:dev`: başarılı.
+- `tests/*.py` tarayıcı testleri yerelde çalıştırılmadı; PR CI'ında çalışır.
 - Başsız Chromium (yazılım WebGL), F2'den: gölge takibi, kilit işareti, iniş, şok dalgası, savunmasızlık, yakalama ve saplanma ekran görüntüleriyle görüldü; konsol hatası yok.
 
 ## Doğrulanmayanlar
