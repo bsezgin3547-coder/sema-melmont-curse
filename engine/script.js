@@ -101,7 +101,8 @@ export const commands = {
   encounter: {
     run(s, c) {
       const fight = s.fight?.step === c ? s.fight.encounter : null;
-      if (fight && !fight.boss.hp) {
+      // A controller with a death animation says when it is really over.
+      if (fight && !fight.boss.hp && fight.defeated !== false) {
         s.fight = null;
         return;
       }

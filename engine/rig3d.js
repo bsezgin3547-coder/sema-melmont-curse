@@ -28,8 +28,9 @@ function state(data, actor) {
 }
 export function advance3d(data, actor, dt, emit = () => {}) {
   const rig = data.rig3d[actor.rig3d],
+    states = actor.states3d ?? rig.states, // a boss phase may swap its stance clips
     a = state(data, actor),
-    wanted = Math.abs(actor.vx) > 1 ? rig.states.move : rig.states.idle;
+    wanted = Math.abs(actor.vx) > 1 ? states.move : states.idle;
   if (!a.hold && a.name !== wanted) play3d(data, actor, wanted, { hold: false });
   const step = dt * a.speed,
     name = a.name;
@@ -40,7 +41,7 @@ export function advance3d(data, actor, dt, emit = () => {}) {
   }
   const clip = rig.clips[a.name];
   if (!clip.loop && a.next !== false && a.time >= clip.duration && clip.next)
-    play3d(data, actor, clip.next, { hold: clip.next !== rig.states.idle });
+    play3d(data, actor, clip.next, { hold: clip.next !== states.idle });
 }
 // The clips to blend right now, as plain data.
 export function poses(rig, a) {

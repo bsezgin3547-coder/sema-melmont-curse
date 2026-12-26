@@ -2,6 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import data from "./data.js";
 import { world, step } from "../engine/world.js";
+import { hurt } from "../engine/combat.js";
+import { initStory } from "../engine/story.js";
+import { initRpg } from "../engine/rpg.js";
+import { start, runStory, current } from "../engine/script.js";
+import { encode, decode } from "../engine/save.js";
+import { Input } from "../engine/input.js";
 import "../game/bosses/index.js";
 import { startEncounter } from "../game/plague-doctor-combat.js";
 
@@ -103,12 +109,12 @@ test("vial, swarm and fog: the doctor hides, reappears away and pays nothing twi
 
 test("absorb heals only from real infection and a hit interrupts it", () => {
   const { s, f, p, b } = arena();
-  b.hp = f.seen = 300;
+  b.hp = f.seen = 400;
   assert.equal(f.request("absorb"), false);
   p.infection = 80;
   assert.ok(f.request("absorb"));
   run(s, 2);
-  assert.ok(b.hp > 300 && p.infection < 80);
+  assert.ok(b.hp > 400 && p.infection < 80);
   b.hp -= 10;
   run(s, 0.1);
   const hp = b.hp;
@@ -165,4 +171,108 @@ test("Sema's sword reaches the hovering doctor", () => {
     press = false;
   }
   assert.ok(b.hp < b.max);
+});
+
+function phase2(options) {
+  const all = arena(options);
+  all.f.setPhase(2);
+  return all;
+}
+
+test("one huge blow stops at the threshold; the transition plays once and clears hazards", () => {
+  const { s, f, p, b } = arena();
+  f.spill(400, 0);
+  f.swarms.push({ x: 0, y: 0, life: 9 });
+  p.infection = 60;
+  hurt(s, b, 9999, 1);
+  assert.equal(b.hp, f.threshold);
+  run(s, 0.1);
+  assert.equal(f.clip, "phase2_transition");
+  assert.ok(b.untargetable > 0);
+  assert.equal(f.pools.length + f.swarms.length, 0);
+  assert.ok(p.infection > 55);
+  assert.equal(f.request("swipe"), false);
+  run(s, 4);
+  assert.ok(b.untargetable > 0);
+  run(s, 3.2);
+  assert.equal(f.phase, 2);
+  assert.equal(f.clip, "phase2_idle");
+  assert.equal(f.act, null);
+  assert.equal(f.request("vial"), false);
+});
+
+test("phase II attacks: lunge closes in, the double swipe hits twice, the burst infects", () => {
+  for (const [kind, gap, hits] of [["lunge", 160, 1], ["double", 45, 2], ["burst", 80, 1]]) {
+    const { s, f, p, b } = phase2({ god: false });
+    f.cfg.phase2.self.dps = 0;
+    p.x = b.x - gap;
+    const x = b.x;
+    assert.ok(f.request(kind));
+    run(s, 0.3);
+    assert.equal(p.hp, p.max, kind + " early");
+    run(s, 2.2);
+    // Infection drain may take a sliver on top of the listed blows.
+    const lost = p.max - p.hp,
+      listed = hits * f.cfg.phase2[kind].damage;
+    assert.ok(lost >= listed && lost < listed + 3, kind + " " + lost);
+    assert.ok(p.infection > 0);
+    if (kind === "lunge") assert.ok(x - b.x > 80);
+  }
+});
+
+test("the serum drains him without killing, and coughing opens a window", () => {
+  const { s, f, b } = phase2();
+  const hp = b.hp;
+  run(s, 2);
+  assert.ok(hp - b.hp > 3.5);
+  b.hp = f.seen = 2;
+  run(s, 3);
+  assert.equal(b.hp, 1);
+  b.hp = f.seen = 200;
+  assert.ok(f.request("cough"));
+  run(s, 1);
+  assert.equal(b.damageScale, f.cfg.phase2.cough.damageScale);
+  const before = b.hp;
+  b.immune = 0;
+  hurt(s, b, 10, 1);
+  assert.equal(before - b.hp, 10 * f.cfg.phase2.cough.damageScale);
+  run(s, 5);
+  assert.equal(b.damageScale, 1);
+  assert.equal(f.act, null);
+  f.cfg.phase2.self.canKill = true;
+  b.hp = f.seen = 0.5;
+  run(s, 1);
+  assert.equal(b.hp, 0);
+});
+
+test("the story waits for the death clip, pays once and cannot double the boss", () => {
+  const s = world(structuredClone(data));
+  initStory(s);
+  initRpg(s);
+  s.name = "Sema";
+  start(s, "s01.clinic", 4);
+  // An old save may still hold the placeholder that stood here.
+  s.story.live["s01.clinic"] = [["boss.plague_doctor", 820, 460, "plague_doctor"]];
+  runStory(s);
+  const f = s.encounter;
+  assert.equal(s.id, "s01.clinic");
+  assert.equal(s.actors.filter((a) => a.type === "boss.plague_doctor").length, 1);
+  assert.equal(current(s).do, "encounter");
+  const loaded = decode(s.data, encode(s, new Input(), { levels: { main: 1, music: 1, sfx: 1, ambient: 1, dialogue: 1 } })).s;
+  runStory(loaded);
+  assert.equal(loaded.encounter.boss.hp, loaded.encounter.boss.max);
+  const souls = s.p.souls;
+  f.setPhase(2);
+  f.boss.hp = 0;
+  run(s, 3);
+  runStory(s);
+  assert.equal(current(s).do, "encounter");
+  run(s, 2);
+  runStory(s);
+  assert.ok(s.flags["boss.plague_doctor.down"]);
+  assert.equal(s.p.souls - souls, s.data.types["boss.plague_doctor"].loot);
+  assert.equal(s.p.infection, 0);
+  run(s, 1);
+  runStory(s);
+  assert.equal(s.p.souls - souls, s.data.types["boss.plague_doctor"].loot);
 });

@@ -16,7 +16,7 @@ export function doctorPanel(app) {
   if (!fight) return;
   const b = fight.boss,
     p = app.s.p;
-  el(box, "p", "Doktor " + Math.ceil(b.hp) + " / " + b.max + " HP · Enfeksiyon " + Math.ceil(p.infection) + " / 100");
+  el(box, "p", "Faz " + fight.phase + " · Doktor " + Math.ceil(b.hp) + " / " + b.max + " HP · Enfeksiyon " + Math.ceil(p.infection) + " / 100");
   field(box, "Boss HP", Math.ceil(b.hp), (v) => {
     if (Number.isFinite(v)) b.hp = fight.seen = Math.max(0, Math.min(v, b.max));
   });
@@ -28,16 +28,37 @@ export function doctorPanel(app) {
       fight[key] = !fight[key];
       doctorPanel(app);
     });
+  const redraw = () => doctorPanel(app);
+  for (const n of [1, 2])
+    el(box, "button", "Faz " + n, () => {
+      fight.setPhase(n);
+      redraw();
+    });
+  if (fight.phase === 1)
+    el(box, "button", "Faz II geçişini oynat", () => {
+      if (!b.hp) return;
+      fight.transition();
+      app.close();
+    });
   const status = el(box, "p");
-  for (const [kind, label] of [
-    ["swipe", "Asa savurma"],
-    ["slam", "Asa darbesi"],
-    ["projectile", "Zehir mermisi"],
-    ["cloud", "Sis ve kaybolma"],
-    ["vial", "Şişe at"],
-    ["swarm", "Sinek sürüsü"],
-    ["absorb", "Zehir çekme"],
-  ])
+  const list =
+    fight.phase === 2
+      ? [
+          ["lunge", "Atılma"],
+          ["double", "Çift savurma"],
+          ["burst", "Zehir patlaması"],
+          ["cough", "Öksürük nöbeti"],
+        ]
+      : [
+          ["swipe", "Asa savurma"],
+          ["slam", "Asa darbesi"],
+          ["projectile", "Zehir mermisi"],
+          ["cloud", "Sis ve kaybolma"],
+          ["vial", "Şişe at"],
+          ["swarm", "Sinek sürüsü"],
+          ["absorb", "Zehir çekme"],
+        ];
+  for (const [kind, label] of list)
     el(box, "button", label, () => {
       if (fight.request(kind)) app.close();
       else

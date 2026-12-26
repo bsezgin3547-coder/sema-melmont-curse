@@ -1,4 +1,4 @@
-// Plague Doctor, phase I. Every number comes from the arena's "encounter" record.
+// Plague Doctor, two phases. Every number comes from the arena's "encounter" record.
 // The doctor is a rig3d actor: clip markers decide when an attack lands, anchors decide where.
 import { body, clamp, inside, move, overlap, rect } from "../engine/core.js";
 import { hurt, tick } from "../engine/combat.js";
@@ -14,8 +14,20 @@ export const attacks = {
   swarm: "swarm_cast",
   absorb: "poison_absorb_start",
 };
+export const phase2Attacks = {
+  lunge: "phase2_lunge",
+  double: "phase2_double_swipe",
+  burst: "phase2_toxic_burst",
+  cough: "phase2_cough_start",
+};
+const clipOf = { ...attacks, ...phase2Attacks, transition: "phase2_transition" };
 
 export function startEncounter(s, map = "plague_doctor.test", { testing = true, anchor } = {}) {
+  // Old chapter-one saves can still hold the placeholder enemy this fight replaced.
+  const boss = settings(s, map).boss;
+  s.story?.live[map]?.forEach((row, i, rows) => {
+    if (row?.[0] === boss) rows[i] = null;
+  });
   enter(s, map);
   if (testing) s.testing = true;
   s.p.hp = s.p.max;
@@ -25,6 +37,12 @@ export function startEncounter(s, map = "plague_doctor.test", { testing = true, 
   return s.encounter;
 }
 
+// A story map names the arena whose numbers it borrows and overrides only what differs.
+const settings = (s, map) => {
+  const own = s.data.maps[map].encounter;
+  return structuredClone({ ...s.data.maps[own.preset]?.encounter, ...own });
+};
+
 export class PlagueDoctor {
   ai = true;
   debug = false;
@@ -32,11 +50,12 @@ export class PlagueDoctor {
   turn = 0;
   chemical = 0;
   clock = 0;
+  phase = 1;
 
   constructor(s, anchor) {
     this.s = s;
     this.anchorAt = anchor;
-    this.cfg = structuredClone(s.map.encounter);
+    this.cfg = settings(s, s.id);
     this.floor = s.map.solid[0][1];
     const c = this.cfg;
     this.boss = {
@@ -55,6 +74,8 @@ export class PlagueDoctor {
       color: "#3d5c46",
     };
     this.seen = this.boss.hp;
+    // No single blow can jump over the second phase.
+    this.boss.minHP = this.threshold;
     s.actors.push(this.boss);
     s.p.infection = 0;
     this.clear();
@@ -63,6 +84,16 @@ export class PlagueDoctor {
     this.zoom = s.camera.zoom;
     s.camera.zoom = c.zoom;
     s.camera.follow(s.p, s.map, 0);
+  }
+  get threshold() {
+    return Math.ceil(this.cfg.bossHP * this.cfg.phase2.at);
+  }
+  get states() {
+    return this.phase === 2 ? this.cfg.phase2.states : this.s.data.rig3d[this.boss.rig3d].states;
+  }
+  // A story step only counts the fight as won once the death clip has finished.
+  get defeated() {
+    return !this.boss.hp && !!(this.won || this.stopped);
   }
   clear() {
     this.shots = [];
@@ -79,6 +110,7 @@ export class PlagueDoctor {
     delete this.s.p.regenFactor;
   }
   stop() {
+    this.stopped = true;
     this.clear();
     this.calm();
     this.s.camera.zoom = this.zoom;
@@ -100,17 +132,19 @@ export class PlagueDoctor {
   }
   // No attack starts before the model can say where its staff and hands are.
   get ready() {
-    return !!this.anchor("staff_tip");
+    return !!this.anchor("chest");
   }
 
   request(kind) {
     const b = this.boss;
-    if (!attacks[kind] || this.act || !b.hp || !this.ready) return false;
+    const set = this.phase === 2 ? phase2Attacks : attacks;
+    if (!set[kind] || this.act || !b.hp || !this.ready) return false;
     if (kind === "absorb" && !(this.s.p.infection > 0)) return false;
     b.face = this.s.p.x < b.x ? -1 : 1;
     b.vx = 0;
     this.act = { kind, time: 0, taken: 0 };
-    this.play(attacks[kind]);
+    this.play(set[kind]);
+    if (kind === "cough") this.coughIn = this.cfg.phase2.cough.every;
     // The cloud cast holds its last pose so vanish follows it directly.
     if (kind === "cloud") b.anim3d.next = false;
     return true;
@@ -119,10 +153,52 @@ export class PlagueDoctor {
     this.act = null;
     this.rest = recover ?? this.cfg.cooldown;
     this.boss.untargetable = 0;
-    this.play("idle");
+    this.boss.damageScale = 1;
+    this.play(this.states.idle);
     this.boss.anim3d.hold = false;
   }
+  setStates() {
+    this.boss.states3d = this.phase === 2 ? this.cfg.phase2.states : undefined;
+  }
+  // Phase I ends here: its attacks and hazards vanish, the infection stays.
+  transition() {
+    const b = this.boss;
+    this.clear();
+    this.act = { kind: "transition", time: 0 };
+    b.hp = this.seen = this.threshold;
+    b.untargetable = this.cfg.phase2.transitionSafe;
+    b.push = 0;
+    b.face = this.s.p.x < b.x ? -1 : 1;
+    this.play("phase2_transition");
+    b.anim3d.next = false;
+  }
+  enterPhase2() {
+    this.phase = 2;
+    this.boss.minHP = 0;
+    this.boss.untargetable = 0;
+    this.setStates();
+    this.turn = 0;
+    this.coughIn = this.cfg.phase2.cough.every;
+  }
+  // F2 only: jump straight to a phase with full health for it.
+  setPhase(n) {
+    const b = this.boss;
+    this.clear();
+    this.dead = this.won = false;
+    if (n === 2) {
+      b.hp = this.threshold;
+      this.enterPhase2();
+    } else {
+      this.phase = 1;
+      this.setStates();
+      b.hp = b.max;
+      b.minHP = this.threshold;
+    }
+    this.seen = b.hp;
+    this.finish();
+  }
   choose() {
+    if (this.phase === 2) return this.choose2();
     const a = this.cfg.absorb,
       b = this.boss;
     if (this.s.p.infection >= a.min && b.hp < b.max && !(this.absorbRest > 0)) return "absorb";
@@ -131,6 +207,15 @@ export class PlagueDoctor {
       ? ["swipe", "slam", "cloud"]
       : ["projectile", "vial", "swarm", "vial", "cloud"];
     return cycle[this.turn++ % cycle.length];
+  }
+
+  choose2() {
+    const p = this.s.p,
+      gap = Math.abs(p.x - this.boss.x);
+    // Out of claw reach overhead: the burst is what climbs.
+    if (p.y < this.floor - 60) return "burst";
+    if (gap > this.cfg.phase2.double.range) return "lunge";
+    return ["double", "burst", "double", "lunge"][this.turn++ % 4];
   }
 
   infect(amount) {
@@ -153,10 +238,19 @@ export class PlagueDoctor {
     const s = this.s,
       p = s.p,
       b = this.boss,
-      c = this.cfg,
-      at = e.anchor && this.anchor(e.anchor);
+      c = this.cfg;
+    // State changes never depend on the model being drawn.
+    if (e.id === "phase2_start") return this.enterPhase2();
+    if (e.id === "vulnerable_start") return void (b.damageScale = c.phase2.cough.damageScale);
+    if (e.id === "vulnerable_end") return void (b.damageScale = 1);
+    const at = e.anchor && this.anchor(e.anchor);
     if (!at) return;
     const [x, y] = at;
+    if (this.phase === 2) return this.marker2(x, y);
+    if (this.act.kind === "transition") {
+      s.effects.push({ x, y, color: "#8ee04a", life: e.id === "serum_drink" ? 0.6 : 0.25 });
+      return;
+    }
     if (e.id === "impact") {
       const r = c.swipe.radius,
         left = Math.min(b.x, x) - r;
@@ -194,6 +288,26 @@ export class PlagueDoctor {
     if (e.id === "swarm_release") this.swarms.push({ x, y, life: c.swarm.seconds });
   }
 
+  marker2(x, y) {
+    const s = this.s,
+      p = s.p,
+      b = this.boss,
+      kind = this.act.kind,
+      a = this.cfg.phase2[kind];
+    if (kind === "burst") {
+      if (Math.abs(p.x - x) < a.radius && p.y > this.floor - a.height) this.hit(a.damage, a.infection, x);
+      this.fogs.push({ x, life: a.cloudSeconds, radius: a.radius });
+      s.camera.shake = 10;
+    } else if (kind === "lunge" || kind === "double") {
+      // A claw sweep from the body to the hand, down to the floor; jumping clears it.
+      const tip = b.x + b.face * Math.max(a.reach, (x - b.x) * b.face),
+        left = Math.min(b.x, tip),
+        top = Math.min(y, this.floor - 20) - a.radius;
+      if (overlap([left, top, Math.abs(tip - b.x), this.floor - top], rect(p))) this.hit(a.damage, a.infection, b.x);
+      s.effects.push({ x: tip, y, color: "#b8e070", life: 0.18 });
+    }
+  }
+
   update(dt) {
     const s = this.s,
       p = s.p,
@@ -208,12 +322,21 @@ export class PlagueDoctor {
         this.clear();
         this.calm();
         b.untargetable = 0;
+        b.damageScale = 1;
         this.play("death");
+        b.anim3d.next = false;
       }
       advance3d(s.data, b, dt);
+      if (!this.won && b.anim3d.time >= s.data.rig3d[b.rig3d].clips.death.duration) {
+        this.won = true;
+        s.p.souls += s.data.types[b.type]?.loot ?? 0;
+        s.camera.zoom = this.zoom;
+      }
       return;
     }
     this.dead = false;
+    if (this.phase === 1 && this.act?.kind !== "transition" && b.hp <= this.threshold) this.transition();
+    if (this.phase === 2) this.sideEffects(dt);
     const taken = Math.max(0, this.seen - b.hp);
     this.seen = b.hp;
     this.absorbRest = Math.max(0, (this.absorbRest || 0) - dt);
@@ -222,32 +345,44 @@ export class PlagueDoctor {
     if (this.act) this.perform(dt, taken);
     else this.roam(dt, taken);
     const drift = b.vx;
-    b.vx += (b.push || 0) * this.cfg.knockback;
+    if (this.act?.kind !== "transition") b.vx += (b.push || 0) * this.cfg.knockback;
     move(b, s.map, dt, 0);
     b.x = clamp(b.x, this.cfg.margin, s.map.width - this.cfg.margin);
-    b.y = this.floor - this.cfg.hover + Math.sin(this.clock * 2.4) * this.cfg.bob;
+    const hover = this.phase === 2 ? this.cfg.phase2.hover : this.cfg.hover;
+    b.y = this.floor - hover + Math.sin(this.clock * 2.4) * this.cfg.bob;
     b.vx = drift; // the move clip follows deliberate movement, not knockback
     advance3d(s.data, b, dt, (e) => this.act && !this.act.hidden && this.marker(e));
     this.hazards(dt);
     this.infection(dt);
     s.effects.length > 40 && s.effects.splice(0, s.effects.length - 40);
   }
+  // The serum eats at him; whether it may finish him off is data.
+  sideEffects(dt) {
+    const b = this.boss,
+      { dps, canKill } = this.cfg.phase2.self,
+      floor = canKill ? 0 : Math.min(1, b.hp);
+    b.hp = Math.max(floor, b.hp - dps * dt);
+    this.seen = Math.min(this.seen, b.hp + Math.max(0, this.seen - b.hp - dps * dt));
+    this.coughIn -= dt;
+  }
   roam(dt, taken) {
     const b = this.boss,
-      c = this.cfg,
-      p = this.s.p;
+      c = this.phase === 2 ? { ...this.cfg, ...this.cfg.phase2 } : this.cfg,
+      p = this.s.p,
+      flinch = this.phase === 2 ? "phase2_hurt" : "hurt";
     if (taken && !this.hurtRest) {
-      this.play("hurt");
+      this.play(flinch);
       this.hurtRest = c.hurtGap;
       return;
     }
-    if (this.clip === "hurt") return;
+    if (this.clip === flinch) return;
     b.face = p.x < b.x ? -1 : 1;
     if (!this.ai) return;
     const gap = Math.abs(p.x - b.x),
       want = gap > c.far ? 1 : gap < c.near ? -1 : 0,
       away = gap > c.engage;
     b.vx = want * b.face * c.speed * (away ? c.catchUp : 1);
+    if (this.phase === 2 && this.coughIn <= 0) return void this.request("cough");
     if ((this.rest -= dt) <= 0 && !away) this.request(this.choose());
   }
   perform(dt, taken) {
@@ -257,16 +392,43 @@ export class PlagueDoctor {
       p = this.s.p;
     a.time += dt;
     if (a.kind === "absorb") return this.absorb(dt, taken);
+    if (a.kind === "cough") return this.cough(dt);
+    if (a.kind === "lunge") this.dash();
     if (a.stage) return this.relocate();
-    const clip = this.s.data.rig3d[b.rig3d].clips[attacks[a.kind]];
+    const clip = this.s.data.rig3d[b.rig3d].clips[clipOf[a.kind]];
     // advance3d moves on to idle by itself when a one-shot clip ends.
-    if (this.clip === attacks[a.kind] && b.anim3d.time < clip.duration) return;
+    if (this.clip === clipOf[a.kind] && b.anim3d.time < clip.duration) return;
     if (a.kind === "cloud") {
       a.stage = "vanish";
       this.play("vanish");
       return;
     }
-    this.finish(c[a.kind].recover);
+    this.finish((this.phase === 2 ? c.phase2[a.kind] : c[a.kind])?.recover);
+  }
+  // The lunge is ordinary velocity, so walls and the arena edge still stop it.
+  dash() {
+    const b = this.boss,
+      cfg = this.cfg.phase2.lunge,
+      t = b.anim3d.time;
+    if (t < cfg.from || t >= cfg.to) return;
+    // Aim once; a player who moves or jumps after that is missed.
+    this.act.speed ??= Math.min(
+      cfg.speed,
+      Math.max(0, (this.s.p.x - b.x) * b.face - cfg.stop) / (cfg.to - cfg.from),
+    );
+    b.vx = b.face * this.act.speed;
+  }
+  cough(dt) {
+    const a = this.act,
+      b = this.boss,
+      cfg = this.cfg.phase2.cough,
+      clips = this.s.data.rig3d[b.rig3d].clips;
+    if (a.ending) {
+      if (this.clip !== "phase2_cough_end" || b.anim3d.time >= clips.phase2_cough_end.duration) this.finish(cfg.recover);
+    } else if (this.clip === "phase2_cough_loop" && (a.looped = (a.looped ?? 0) + dt) >= cfg.seconds) {
+      a.ending = true;
+      this.play("phase2_cough_end");
+    }
   }
   // vanish -> hidden -> emerge. The stage, not the clip, says where the doctor is.
   relocate() {
@@ -463,8 +625,24 @@ export class PlagueDoctor {
     }
     const act = this.act;
     if (act && b.hp) {
-      const events = this.s.data.rig3d[b.rig3d].clips[attacks[act.kind]].events,
-        before = (id) => this.clip === attacks[act.kind] && b.anim3d.time < events.find((e) => e.id === id).time;
+      const events = this.s.data.rig3d[b.rig3d].clips[clipOf[act.kind]].events,
+        before = (id) => this.clip === clipOf[act.kind] && b.anim3d.time < events.find((e) => e.id === id).time,
+        two = cfg.phase2;
+      if (act.kind === "lunge" && before("impact")) {
+        const length = two.lunge.speed * (two.lunge.to - two.lunge.from) + two.lunge.reach;
+        zone(Math.min(b.x, b.x + b.face * length), length, 4, "#ff7744");
+      }
+      if (act.kind === "double" && before("impact_2"))
+        zone(Math.min(b.x, b.x + b.face * two.double.range), two.double.range, 4, "#ffab55");
+      if (act.kind === "burst" && before("toxic_burst")) {
+        zone(b.x - two.burst.radius, 2 * two.burst.radius, 5, "#9be34f");
+        c.globalAlpha = pulse;
+        c.strokeStyle = "#c8ff70";
+        c.beginPath();
+        c.arc(b.x, floor - 30, two.burst.radius, Math.PI, 2 * Math.PI);
+        c.stroke();
+        c.globalAlpha = 1;
+      }
       if (act.kind === "swipe" && before("impact")) zone(Math.min(b.x, b.x + b.face * cfg.swipe.range), cfg.swipe.range, 4, "#ffab55");
       if (act.kind === "slam" && before("ground_impact"))
         zone(b.x + b.face * cfg.slam.offset - cfg.slam.radius, 2 * cfg.slam.radius, 5, "#ff7744");
@@ -484,11 +662,18 @@ export class PlagueDoctor {
         c.setLineDash([]);
       }
     }
+    if (b.hp && b.damageScale > 1) {
+      c.fillStyle = "#ffe08a";
+      c.font = "bold 12px Georgia";
+      c.textAlign = "center";
+      c.fillText("Öksürüyor · savunmasız", b.x, floor - 96);
+    }
     if (this.debug && !this.hidden) {
       c.strokeStyle = "#74ffb1";
       c.strokeRect(...rect(b));
       for (const name of Object.keys(this.s.data.rig3d[b.rig3d].anchors)) {
-        const at = this.anchor(name);
+        // The staff is hidden in phase II, so its anchors mean nothing there.
+        const at = !(this.phase === 2 && name.startsWith("staff")) && this.anchor(name);
         if (at) dot(at[0], at[1], 2, "#ffcc63");
       }
     }

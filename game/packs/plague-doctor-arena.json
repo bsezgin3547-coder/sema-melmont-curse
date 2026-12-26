@@ -12,6 +12,16 @@
    "doors": [{"x": 40, "y": 460, "target": "village", "spawn": "start"}],
    "encounter": {
     "controller": "plague_doctor",
+    "phase2": {
+     "at": 0.5, "transitionSafe": 1,
+     "states": {"idle": "phase2_idle", "move": "phase2_move"},
+     "hover": 3, "speed": 125, "near": 35, "far": 70, "engage": 250, "catchUp": 1.6, "cooldown": 0.6, "hurtGap": 3,
+     "lunge": {"damage": 20, "infection": 10, "reach": 45, "radius": 18, "speed": 430, "from": 0.34, "to": 0.62, "stop": 30, "recover": 0.9},
+     "double": {"damage": 13, "infection": 7, "reach": 58, "radius": 18, "range": 80, "recover": 0.8},
+     "burst": {"damage": 18, "infection": 24, "radius": 105, "height": 130, "cloudSeconds": 2, "recover": 1.3},
+     "self": {"dps": 2, "canKill": false},
+     "cough": {"every": 11, "seconds": 2.8, "damageScale": 1.5, "recover": 0.5}
+    },
     "boss": "boss.plague_doctor",
     "rigs": [],
     "rig3d": "plague_doctor",
