@@ -138,7 +138,7 @@ export function control(s, i, dt) {
         if (p.mask) t.bound = cfg.bindTime;
       }
   }
-  p.mana = Math.min(100, p.mana + dt * cfg.regen);
+  p.mana = Math.min(100, p.mana + dt * cfg.regen * (p.regenFactor ?? 1));
   if (!p.cool) {
     if (can("ranged") && i.tap("shoot") && p.mana >= cfg.shotCost) {
       fire(s, p, data.wind);

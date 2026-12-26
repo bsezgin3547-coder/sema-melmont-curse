@@ -2,11 +2,13 @@
   "schemaVersion": 1,
   "aliases": { "sema": "hero" },
   "npcLine": "Şimdilik söyleyecek bir şeyi yok.",
-  "status": { "lacrimosa.test": "tamam", "boss.lacrimosa": "tamam" },
+  "status": { "lacrimosa.test": "tamam", "boss.lacrimosa": "tamam", "plague_doctor.test": "geçici: yalnız faz I test karşılaşması", "boss.plague_doctor": "geçici: yalnız faz I test karşılaşması" },
   "descriptions": {
     "hero": "Sema · oynanabilir kenshi (kılıç, kırbaç, maske, dua)",
     "boss.lacrimosa": "Kalkan ve yakalama elleri, öfke zinciri ve son fazda Avatar savaşı. @boss ile çağrılınca kendi arenasında başlar.",
     "lacrimosa.test": "Lacrimosa arenası",
+    "boss.plague_doctor": "Veba Doktoru, faz I. Ana hikâyeye henüz bağlı değil.",
+    "plague_doctor.test": "Veba Doktoru deneme arenası",
     "ghost": "Ruh: önce maske, sonra dua ile bağlanır",
     "wolf": "Basit yakın dövüş düşmanı"
   }

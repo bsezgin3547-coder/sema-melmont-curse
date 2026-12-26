@@ -4,7 +4,7 @@ import { attacks } from "../game/bosses/lacrimosa-avatar.js";
 
 export function combatPanel(app) {
   const box = app.open("Lacrimosa · Savaş testi"),
-    fight = app.s.encounter;
+    fight = app.s.map.encounter?.controller === "lacrimosa" ? app.s.encounter : null;
   const startAI = el(el(box, "label", "Başlangıçta boss AI açık "), "input");
   startAI.type = "checkbox";
   startAI.checked = fight?.ai ?? true;
