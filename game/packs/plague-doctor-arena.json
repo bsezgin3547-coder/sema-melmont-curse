@@ -1,0 +1,35 @@
+{
+ "schemaVersion": 1,
+ "id": "plague-doctor-arena",
+ "type": "pack",
+ "maps": {
+  "plague_doctor.test": {
+   "name": "Veba Doktoru · Deneme avlusu",
+   "width": 1100,
+   "solid": [[0, 460, 1100, 100]],
+   "oneWay": [], "slopes": [], "grapples": [], "entities": [], "triggers": [],
+   "spawns": {"start": [420, 460]},
+   "doors": [{"x": 40, "y": 460, "target": "village", "spawn": "start"}],
+   "encounter": {
+    "controller": "plague_doctor",
+    "boss": "boss.plague_doctor",
+    "rigs": [],
+    "rig3d": "plague_doctor",
+    "name": "Veba Doktoru",
+    "bossHP": 600, "bossX": 620, "zoom": 1.7, "size": 1, "body": [30, 70],
+    "hover": 10, "bob": 3, "speed": 55, "near": 70, "far": 180, "engage": 250, "catchUp": 2.5, "margin": 70,
+    "cooldown": 1.2, "knockback": 0.15, "hurtGap": 2.5,
+    "swipe": {"damage": 16, "infection": 8, "radius": 18, "range": 110, "recover": 0.8},
+    "slam": {"damage": 22, "infection": 10, "offset": 34, "radius": 75, "height": 24, "range": 110, "recover": 1.2},
+    "projectile": {"damage": 12, "infection": 14, "speed": 260, "radius": 7, "life": 3, "recover": 0.6},
+    "fog": {"radius": 95, "seconds": 5, "infection": 9, "hidden": 1.8, "warn": 0.9, "distance": 200, "recover": 0.9},
+    "vial": {"flight": 0.95, "gravity": 900, "radius": 48, "seconds": 9, "dps": 6, "infection": 7, "recover": 0.5},
+    "chemicals": [{"id": "asit", "color": "#8ee04a"}, {"id": "safra", "color": "#e0a63a"}, {"id": "miyazma", "color": "#a66ad8"}],
+    "reaction": {"warn": 1.1, "radius": 90, "damage": 30, "infection": 18},
+    "swarm": {"speed": 95, "seconds": 6, "radius": 16, "infection": 8, "recover": 0.7},
+    "absorb": {"min": 20, "drain": 12, "heal": 1.5, "seconds": 4, "interrupt": 1, "cooldown": 10, "recover": 0.6, "interrupted": 1.8},
+    "infection": {"decay": 3, "decayDelay": 2.5, "lowAt": 25, "lowDps": 1, "slowAt": 50, "regenFactor": 0.45, "fullAt": 100, "fullDps": 6}
+   }
+  }
+ }
+}

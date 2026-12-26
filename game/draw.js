@@ -161,6 +161,7 @@ export function draw(app) {
   }
   c.restore();
   hud(app, dt);
+  s.encounter?.drawHud?.(c, camera.width);
   const near = nearby(s),
     label = map.travel
       ? "Yolculuğu atla"
