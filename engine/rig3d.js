@@ -20,6 +20,8 @@ export function play3d(data, actor, name, { hold = true, fade } = {}) {
   play(a, clip);
   a.name = name;
   a.hold = hold;
+  // "Stay on the last pose" belongs to the playback that asked for it, not to the actor.
+  delete a.next;
   return true;
 }
 function state(data, actor) {
