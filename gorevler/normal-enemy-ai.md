@@ -1,0 +1,9 @@
+# Normal düşman AI ve savaş davranışları
+Güncel main, AGENTS.md, mevcut engine/ai.js, actor/combat/animation sistemi, ghoul ve iskelet paketlerini ve ilgili raporları incele. Önce mevcut davranışları tespit et; çalışan özellikleri yeniden yazma.
+Amaç: mevcut normal düşmanların davranışlarını çeşitlendirmek ve saldırıları okunabilir kılmak. Boss denetleyicileri, Three.js, hikâye, UI ve yeni asset kapsam dışı.
+- Ghoul türlerinin mevcut animasyonlarına göre farklı davranışları: standart yaklaşma/atılma/ısırma; asit mesafe koruma ve tükürme; kırmızı blok/yuvarlanma; mezar ghoul mevcut gömülme/bölünme. Var olan yetenekleri koru, eksik bağlantıları tamamla.
+- İskeletlerde silah menzili ve saldırı hazırlığına uygun mesafe, kalkanlılarda sınırlı savunma ve açık verme, mızrakta menzil, arbalette mesafe koruma ve atış aralığı. Hazır animasyonlar dışında yeni klip isteme.
+- Algılama, takip, saldırı hazırlığı, aktif hasar penceresi, toparlanma, geri çekilme ve takipten vazgeçme. Düşmanlar sürekli aynı saldırıyı tekrarlamasın. Grup halinde üst üste yığılmayı ve aynı anda kaçınılmaz saldırıları azaltan basit yerel koordinasyon; katı sıra sistemi şart değil. Oyuncuya okunabilir fırsatlar ver.
+- Mevcut hasar/HP/boyutları habersiz değiştirme. AI süreleri/menzilleri veri üzerinden ayarlanabilir olsun. F2 mevcut düşman test haritasında AI davranışlarını gözlemleme ve gerekirse mevcut debug bilgisine durum ekleme; yeni büyük editör yok.
+- Bosslar ve özel encounter düşmanları bu değişikliklerden etkilenmesin; kukla asker veya yeni düşman ekleme. Ortak motor değişikliği gerekirse küçük ve geriye uyumlu tut.
+Hedefli AI testleri ve teslimde bir kez npm test/build; CI başarılı. raporlar/normal-enemy-ai.md içinde önceki sorunları, değişiklikleri, geçici değerleri ve elle oynanışta doğrulanmayanları yaz. Ayrı PR aç, merge etme. Diğer Claude görevleriyle ortak dosya çakışmalarını bildir.
