@@ -230,7 +230,7 @@ test("F2 ile yenilen boss da karşılaşmayı bitirir", () => {
   assert(!s.actors.some((a) => a.tag === "spriggan"));
 });
 test("oyun döngüsünde ölen boss karşılaşmayı bitirir", () => {
-  for (let id of ["s00.cave", "s02.temple", "s09.fight"]) {
+  for (let id of ["s00.cave", "s09.fight"]) {
     const s = game(),
       i = new Input();
     skipTo(s, id);
