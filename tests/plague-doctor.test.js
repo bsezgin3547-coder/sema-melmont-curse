@@ -276,3 +276,32 @@ test("the story waits for the death clip, pays once and cannot double the boss",
   runStory(s);
   assert.equal(s.p.souls - souls, s.data.types["boss.plague_doctor"].loot);
 });
+
+test("the AI keeps attacking after clips that hold their last pose (cloud, transition)", () => {
+  const { s, f, p, b } = arena();
+  // Alternate near and far, land a blow every few seconds, keep him inside the phase.
+  const fight = (seconds) => {
+    const started = [];
+    let last;
+    for (let i = 0; i < seconds * 60; i++) {
+      if (i % 600 === 0) p.x = b.x - ((i / 600) % 2 ? 200 : 45);
+      if (i % 240 === 120) b.hp -= 3;
+      if (f.phase === 1 && b.hp < f.threshold + 40) b.hp = f.seen = b.max;
+      if (f.phase === 2 && b.hp < 40) b.hp = f.seen = f.threshold;
+      step(s, input, 1 / 60);
+      if (f.act && f.act !== last) started.push({ kind: f.act.kind, at: i / 60 });
+      last = f.act;
+    }
+    assert.ok(started.at(-1)?.at > seconds - 15, "phase " + f.phase + " stopped at " + started.at(-1)?.at);
+    return new Set(started.map((a) => a.kind));
+  };
+  f.ai = true;
+  const first = fight(120);
+  for (const kind of ["swipe", "slam", "cloud", "projectile", "vial", "swarm", "absorb"]) assert.ok(first.has(kind), kind);
+  // Reach phase II the way the game does, through the transition clip.
+  b.hp = f.threshold;
+  run(s, 12);
+  assert.equal(f.phase, 2);
+  const second = fight(90);
+  for (const kind of ["lunge", "double", "burst", "cough"]) assert.ok(second.has(kind), kind);
+});
