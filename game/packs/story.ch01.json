@@ -97,7 +97,8 @@
    "grapples": [],
    "triggers": [],
    "ambient": "ambient.s01.clinic",
-   "music": "music.ch01"
+   "music": "music.ch01",
+   "encounter": {"controller": "plague_doctor", "preset": "plague_doctor.test", "bossX": 370}
   }
  },
  "types": {
@@ -553,8 +554,8 @@
     {"do": "music", "id": "music.boss.plague_doctor"},
     {"do": "movie", "id": "cine.boss.plague_doctor"},
     {"do": "say", "node": "l204"},
-    {"do": "spawn", "type": "boss.plague_doctor", "x": 820, "y": 460, "tag": "plague_doctor"},
-    {"do": "waitKill", "tag": "plague_doctor", "label": "The Plague Doctor · savaş"},
+    {"do": "music", "id": "music.boss.plague_doctor"},
+    {"do": "encounter", "map": "s01.clinic"},
     {"do": "flag", "set": "boss.plague_doctor.down", "value": true},
     {"do": "flag", "set": "hidden.soul.plague_doctor", "value": true},
     {"do": "music", "id": null}
