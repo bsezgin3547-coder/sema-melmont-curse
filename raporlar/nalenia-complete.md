@@ -25,6 +25,7 @@ Ortak dosyalar: `game/bosses/index.js`, `editor/panel.js` (birer kayıt), `engin
 
 ## Testler
 - `npm test`: 143/143 geçti. Model dosyaları olmadan (CI koşulu) 142 geçti, 1 atlandı (GLB testi). `npm run build` iki durumda da başarılı.
+- CI iş akışının yerel tekrarı (Node 22; CI Node 24 kullanıyor): `npm run build:dev`, `tests/browser.py`, `tests/manager_browser.py`, `tests/lacrimosa_combat_browser.py` model dosyaları olmadan geçti.
 - Chromium (yazılım render'ı, yerel GLB'lerle): yükleme, F2 başlatma, iki formun görünümü, Waterfowl, geçiş pozları, hayaletler, sıçrama, çürüme bölgesi.
 - Basit bot ölçümü: yerinde durana göre kaçan oyuncu Waterfowl'da 98 → 20, Wild Dance'te 123 → 7 hasar aldı.
 
