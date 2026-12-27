@@ -29,11 +29,15 @@ Ortak dosyalar: `game/bosses/index.js`, `editor/panel.js` (birer kayıt), `engin
 - Chromium (yazılım render'ı, yerel GLB'lerle): yükleme, F2 başlatma, iki formun görünümü, Waterfowl, geçiş pozları, hayaletler, sıçrama, çürüme bölgesi.
 - Basit bot ölçümü: yerinde durana göre kaçan oyuncu Waterfowl'da 98 → 20, Wild Dance'te 123 → 7 hasar aldı.
 
+## Depoya aktarım (27 Aralık 2026)
+- Bundle'daki branch depoya alındı; `main` hâlâ eb285c8 olduğu için merge/rebase gerekmedi, kod değişmedi.
+- Yeniden çalıştırılan (Node 22, model dosyaları olmadan): `npm test` 142 geçti, 1 atlandı (GLB testi); `npm run build` başarılı.
+- Yukarıdaki 143/143 ve tarayıcı sonuçları bundle'ı hazırlayan oturuma aittir; aktarımda yeniden çalıştırılmadı. CI sonucu PR üzerinden izlenir.
+
 ## Geçici denge kararları
 Faz I 900 can, Faz II 1100; vuruş başına 14 can yenileme; hasarlar 7–38; `boss.nalenia` ödülü eskisi gibi 100 ruh.
 
 ## Doğrulanmayanlar
-- **Push ve PR yapılmadı, CI çalışmadı:** bu ortamda GitHub kimlik bilgisi yok.
 - Canlı oynanış hissi, gerçek GPU performansı, ses, parlamanın model değişimini tam örtüp örtmediği.
 - Hitbox'lar ayar dosyasındaki dikdörtgenlerdir; anchorlar efekt ve yakalama noktasında kullanılır, kılıç/pençe geometrisiyle piksel piksel eşleşme aranmadı.
 - Etek ve pelerinde model kaynaklı küçük boşluk ve kopuk parçalar görülebilir.
