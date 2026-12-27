@@ -60,6 +60,8 @@ export function poses(rig, a) {
   const old = a.fade.left / a.fade.total;
   return [at(a.name, a.time, 1 - old), at(a.fade.name, a.fade.time, old)];
 }
+// Mesh nodes (e.g. a thrown weapon) that are not drawn: by the running clip, or by the actor.
+export const hidden3d = (rig, actor, clip) => [...(rig.clips[clip].hide ?? []), ...(actor.hidden3d ?? [])];
 // World position of a named anchor, or null until the model is loaded.
 export function anchor3d(data, actor, name) {
   const rig = data.rig3d[actor.rig3d],
@@ -77,7 +79,8 @@ export function draw3d(c, actor, data) {
     ready3d();
     return false;
   }
-  return view.draw(c, actor.rig3d, rig, poses(rig, state(data, actor)));
+  const a = state(data, actor);
+  return view.draw(c, actor.rig3d, rig, poses(rig, a), hidden3d(rig, actor, a.name));
 }
 
 export function checkRig3d(all, check) {

@@ -15,6 +15,7 @@ export function rig3dPanel(app) {
   const box = app.open("F2 · 3D modeller");
   const actor = { rig3d: choice.id, x: 0, y: 0, vx: 0, face: choice.face };
   const start = () => {
+    for (const side of Object.keys(loose)) delete loose[side];
     actor.anim3d = null;
     play3d(data, actor, choice.clip);
     actor.anim3d.speed = choice.speed;
@@ -44,6 +45,24 @@ export function rig3dPanel(app) {
     app.anchors = !app.anchors;
     rig3dPanel(app);
   });
+  // Detachable parts (weapons): hide one, or send it off as its own model.
+  const parts = Object.entries(rig.detach ?? {}),
+    loose = {},
+    hidden = new Set();
+  const detach = (side, on = !loose[side]) => {
+    const d = rig.detach[side],
+      at = on && anchor3d(data, actor, d.anchor);
+    if (!on) delete loose[side];
+    else if (at) {
+      loose[side] = { rig3d: d.rig, x: at[0], y: at[1], vx: 0, face: actor.face, time: 0 };
+      play3d(data, loose[side], "spin");
+    }
+  };
+  for (const [side] of parts) {
+    const label = side === "right" ? "Sağ balta" : "Sol balta";
+    el(box, "button", label + " gizle / göster", () => (hidden.has(side) ? hidden.delete(side) : hidden.add(side)));
+    el(box, "button", label + " ayır / geri al", () => detach(side));
+  }
   const canvas = el(box, "canvas");
   canvas.width = 720;
   canvas.height = 460;
@@ -95,7 +114,13 @@ export function rig3dPanel(app) {
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     const clip = rig.clips[actor.anim3d.name];
-    if (!choice.paused) advance3d(data, actor, dt, (e) => (events.textContent = e.time.toFixed(2) + " s · " + e.id + (e.anchor ? " @ " + e.anchor : "")));
+    if (!choice.paused)
+      advance3d(data, actor, dt, (e) => {
+        events.textContent = e.time.toFixed(2) + " s · " + e.id + (e.anchor ? " @ " + e.anchor : "");
+        const side = e.id.startsWith("release_") && e.id.slice(8);
+        if (rig.detach?.[side]) detach(side, true);
+      });
+    actor.hidden3d = parts.filter(([side]) => hidden.has(side) || loose[side]).map(([, d]) => d.node);
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.fillStyle = "#14121f";
     c.fillRect(0, 0, canvas.width, canvas.height);
@@ -113,6 +138,17 @@ export function rig3dPanel(app) {
     c.scale(actor.face, 1);
     const drawn = draw3d(c, actor, data);
     c.restore();
+    for (const axe of Object.values(loose)) {
+      if (!choice.paused) {
+        axe.time += dt;
+        advance3d(data, axe, dt);
+      }
+      c.save();
+      c.translate(axe.x, axe.y + Math.sin(axe.time * 3) * 4);
+      c.scale(axe.face, 1);
+      draw3d(c, axe, data);
+      c.restore();
+    }
     if (drawn && app.anchors)
       for (const name of Object.keys(rig.anchors)) {
         const at = anchor3d(data, actor, name);

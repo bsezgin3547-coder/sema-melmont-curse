@@ -1,0 +1,612 @@
+{
+ "schemaVersion": 1,
+ "id": "rig3d.dead_general",
+ "type": "pack",
+ "types": {"model.dead_general": {"name": "Ölü General", "role": "npc", "rig3d": "dead_general", "silent": true, "speed": 0, "hp": 1, "w": 48, "h": 100, "color": "#3a4c6b"}},
+ "maps": {
+  "rig3d.dead_general": {
+   "name": "Ölü General test sahnesi",
+   "width": 1400,
+   "solid": [[0, 460, 1400, 90]],
+   "slopes": [],
+   "oneWay": [],
+   "spawns": {"start": [300, 460]},
+   "entities": [["model.dead_general", 460, 460]],
+   "doors": [{"x": 60, "y": 460, "target": "village", "spawn": "start"}],
+   "grapples": [],
+   "triggers": []
+  }
+ },
+ "rig3d": {
+  "dead_general": {
+   "model": "assets/models/dead_general.glb",
+   "pixelsPerMeter": 37,
+   "yaw": 0,
+   "ground": 0,
+   "camera": {"azimuth": -52, "elevation": 6},
+   "lights": {
+    "ambient": {"sky": "#dde1ff", "ground": "#55505a", "intensity": 2.2},
+    "sun": [
+     {"color": "#ffedd1", "intensity": 2.6, "azimuth": -92, "elevation": 35},
+     {"color": "#b8ccff", "intensity": 0.9, "azimuth": -32, "elevation": 5},
+     {"color": "#9fd8ff", "intensity": 1.0, "azimuth": 98, "elevation": 35}
+    ]
+   },
+   "emissive": {"DG_Painted": 0.3},
+   "crossfade": 0.12,
+   "view": {"width": 7.4, "height": 6.4, "below": 1.2},
+   "rootNode": "root",
+   "patrolSpeed": 36,
+   "states": {"idle": "idle", "move": "walk"},
+   "parts": ["weapon_right", "weapon_left"],
+   "detach": {
+    "right": {"node": "weapon_right", "rig": "dead_general_axe_right", "anchor": "right_axe_pivot"},
+    "left": {"node": "weapon_left", "rig": "dead_general_axe_left", "anchor": "left_axe_pivot"}
+   },
+   "anchors": {
+    "root": "root",
+    "ground": "ground",
+    "head": "head",
+    "chest": "chest",
+    "grab_anchor": "grab_anchor",
+    "throw_origin": "throw_origin",
+    "left_shoulder": "left_shoulder",
+    "left_hand": "left_hand",
+    "left_fist": "left_fist",
+    "left_elbow": "left_elbow",
+    "left_foot": "left_foot",
+    "left_axe_handle": "left_axe_handle",
+    "left_axe_blade": "left_axe_blade",
+    "left_axe_tip": "left_axe_tip",
+    "right_shoulder": "right_shoulder",
+    "right_hand": "right_hand",
+    "right_fist": "right_fist",
+    "right_elbow": "right_elbow",
+    "right_foot": "right_foot",
+    "right_axe_handle": "right_axe_handle",
+    "right_axe_blade": "right_axe_blade",
+    "right_axe_tip": "right_axe_tip",
+    "left_axe_pivot": "weapon_left",
+    "right_axe_pivot": "weapon_right"
+   },
+   "clips": {
+    "idle": {"duration": 3.2, "loop": true, "phase": 1, "events": []},
+    "combat_idle": {"duration": 2.0, "loop": true, "phase": 1, "events": []},
+    "walk": {
+     "duration": 1.3,
+     "loop": true,
+     "phase": 1,
+     "moveSpeed": 0.97,
+     "events": [{"id": "footstep", "kind": "marker", "time": 0.0, "anchor": "right_foot"}, {"id": "footstep.2", "kind": "marker", "time": 0.65, "anchor": "left_foot"}]
+    },
+    "run": {
+     "duration": 0.8,
+     "loop": true,
+     "phase": 1,
+     "moveSpeed": 3.59,
+     "events": [{"id": "footstep", "kind": "marker", "time": 0.0, "anchor": "right_foot"}, {"id": "footstep.2", "kind": "marker", "time": 0.4, "anchor": "left_foot"}]
+    },
+    "sprint": {
+     "duration": 0.6,
+     "loop": true,
+     "phase": 1,
+     "moveSpeed": 7.03,
+     "events": [{"id": "footstep", "kind": "marker", "time": 0.0, "anchor": "right_foot"}, {"id": "footstep.2", "kind": "marker", "time": 0.3, "anchor": "left_foot"}]
+    },
+    "turn": {"duration": 0.8, "loop": false, "phase": 1, "next": "combat_idle", "events": []},
+    "backstep": {
+     "duration": 0.9,
+     "loop": false,
+     "phase": 1,
+     "next": "combat_idle",
+     "travel": {"forward": -1.3},
+     "events": [{"id": "takeoff", "kind": "marker", "time": 0.18, "anchor": "ground"}, {"id": "land", "kind": "marker", "time": 0.62, "anchor": "ground"}]
+    },
+    "sidestep": {"duration": 0.9, "loop": false, "phase": 1, "next": "combat_idle", "travel": {"side": -0.9}, "events": []},
+    "hurt": {"duration": 0.55, "loop": false, "phase": 1, "next": "combat_idle", "events": []},
+    "stagger": {"duration": 1.6, "loop": false, "phase": 1, "next": "combat_idle", "travel": {"forward": -0.6}, "events": []},
+    "intro": {
+     "duration": 3.6,
+     "loop": false,
+     "phase": 1,
+     "next": "combat_idle",
+     "events": [{"id": "intro_look", "kind": "marker", "time": 1.45, "anchor": "head"}, {"id": "axe_clash", "kind": "marker", "time": 2.3, "anchor": "right_axe_blade"}]
+    },
+    "axe_right_slash": {"duration": 1.2, "loop": false, "phase": 1, "next": "combat_idle", "events": [{"id": "impact", "kind": "marker", "time": 0.58, "anchor": "right_axe_blade"}]},
+    "axe_left_slash": {"duration": 1.25, "loop": false, "phase": 1, "next": "combat_idle", "events": [{"id": "impact", "kind": "marker", "time": 0.62, "anchor": "left_axe_blade"}]},
+    "axe_reverse_slash": {"duration": 1.3, "loop": false, "phase": 1, "next": "combat_idle", "events": [{"id": "impact", "kind": "marker", "time": 0.62, "anchor": "right_axe_blade"}]},
+    "axe_double_cross": {"duration": 1.6, "loop": false, "phase": 1, "next": "combat_idle", "events": [{"id": "impact", "kind": "marker", "time": 0.85, "anchor": "right_axe_blade"}]},
+    "axe_overhead_slam": {
+     "duration": 1.7,
+     "loop": false,
+     "phase": 1,
+     "next": "combat_idle",
+     "events": [{"id": "impact", "kind": "marker", "time": 0.95, "anchor": "right_axe_blade"}, {"id": "ground_impact", "kind": "marker", "time": 0.95, "anchor": "ground"}]
+    },
+    "axe_double_ground_slam": {
+     "duration": 2.6,
+     "loop": false,
+     "phase": 1,
+     "next": "combat_idle",
+     "events": [
+      {"id": "impact_1", "kind": "marker", "time": 0.8, "anchor": "right_axe_blade"},
+      {"id": "ground_impact", "kind": "marker", "time": 0.8, "anchor": "ground"},
+      {"id": "impact_2", "kind": "marker", "time": 1.82, "anchor": "left_axe_blade"},
+      {"id": "ground_impact.2", "kind": "marker", "time": 1.82, "anchor": "ground"}
+     ]
+    },
+    "axe_triple_combo": {
+     "duration": 2.6,
+     "loop": false,
+     "phase": 1,
+     "next": "combat_idle",
+     "events": [
+      {"id": "impact_1", "kind": "marker", "time": 0.55, "anchor": "right_axe_blade"},
+      {"id": "impact_2", "kind": "marker", "time": 1.15, "anchor": "left_axe_blade"},
+      {"id": "impact_3", "kind": "marker", "time": 2.0, "anchor": "right_axe_blade"},
+      {"id": "ground_impact", "kind": "marker", "time": 2.0, "anchor": "ground"}
+     ]
+    },
+    "axe_four_hit_combo": {
+     "duration": 3.2,
+     "loop": false,
+     "phase": 1,
+     "next": "combat_idle",
+     "events": [
+      {"id": "impact_1", "kind": "marker", "time": 0.5, "anchor": "left_axe_blade"},
+      {"id": "impact_2", "kind": "marker", "time": 1.0, "anchor": "right_axe_blade"},
+      {"id": "impact_3", "kind": "marker", "time": 1.6, "anchor": "right_axe_blade"},
+      {"id": "impact_4", "kind": "marker", "time": 2.5, "anchor": "left_axe_blade"}
+     ]
+    },
+    "axe_spin_360": {
+     "duration": 1.6,
+     "loop": false,
+     "phase": 1,
+     "next": "combat_idle",
+     "events": [{"id": "impact_1", "kind": "marker", "time": 0.62, "anchor": "right_axe_blade"}, {"id": "impact_2", "kind": "marker", "time": 0.9, "anchor": "left_axe_blade"}]
+    },
+    "axe_dash_attack": {
+     "duration": 1.5,
+     "loop": false,
+     "phase": 1,
+     "next": "combat_idle",
+     "travel": {"forward": 3.2},
+     "events": [
+      {"id": "dash_start", "kind": "marker", "time": 0.28, "anchor": "ground"},
+      {"id": "impact", "kind": "marker", "time": 0.84, "anchor": "right_axe_blade"},
+      {"id": "dash_end", "kind": "marker", "time": 0.98, "anchor": "ground"}
+     ]
+    },
+    "axe_leap_attack": {
+     "duration": 1.1,
+     "loop": false,
+     "phase": 1,
+     "next": "axe_leap_impact",
+     "travel": {"forward": 2.5},
+     "events": [{"id": "takeoff", "kind": "marker", "time": 0.4, "anchor": "ground"}, {"id": "leap_apex", "kind": "marker", "time": 0.82, "anchor": "chest"}]
+    },
+    "axe_leap_impact": {
+     "duration": 1.2,
+     "loop": false,
+     "phase": 1,
+     "next": "combat_idle",
+     "travel": {"forward": 3.0},
+     "events": [{"id": "impact", "kind": "marker", "time": 0.12, "anchor": "right_axe_blade"}, {"id": "ground_impact", "kind": "marker", "time": 0.12, "anchor": "ground"}]
+    },
+    "axe_uppercut": {"duration": 1.3, "loop": false, "phase": 1, "next": "combat_idle", "events": [{"id": "impact", "kind": "marker", "time": 0.62, "anchor": "right_axe_blade"}]},
+    "axe_block_idle": {"duration": 1.6, "loop": true, "phase": 1, "events": []},
+    "axe_parry": {
+     "duration": 0.9,
+     "loop": false,
+     "phase": 1,
+     "next": "axe_block_idle",
+     "events": [
+      {"id": "parry_start", "kind": "marker", "time": 0.14, "anchor": "chest"},
+      {"id": "parry_contact", "kind": "marker", "time": 0.28, "anchor": "right_axe_blade"},
+      {"id": "parry_end", "kind": "marker", "time": 0.58}
+     ]
+    },
+    "axe_counterattack": {
+     "duration": 1.1,
+     "loop": false,
+     "phase": 1,
+     "next": "combat_idle",
+     "travel": {"forward": 1.0},
+     "events": [{"id": "impact_1", "kind": "marker", "time": 0.32, "anchor": "right_axe_blade"}, {"id": "impact_2", "kind": "marker", "time": 0.54, "anchor": "left_axe_blade"}]
+    },
+    "axe_recovery": {"duration": 1.4, "loop": false, "phase": 1, "next": "combat_idle", "events": [{"id": "recovery", "kind": "marker", "time": 0.95, "anchor": "chest"}]},
+    "phase2_transition": {
+     "duration": 3.6,
+     "loop": false,
+     "phase": 2,
+     "next": "unarmed_idle",
+     "events": [
+      {"id": "transition_start", "kind": "marker", "time": 0.75, "anchor": "chest"},
+      {"id": "release_left", "kind": "marker", "time": 1.8, "anchor": "left_axe_handle"},
+      {"id": "release_right", "kind": "marker", "time": 1.8, "anchor": "right_axe_handle"},
+      {"id": "fists_clenched", "kind": "marker", "time": 2.55, "anchor": "right_fist"},
+      {"id": "fists_clash", "kind": "marker", "time": 2.85, "anchor": "right_fist"}
+     ]
+    },
+    "unarmed_idle": {"duration": 1.4, "loop": true, "phase": 2, "hide": ["weapon_right", "weapon_left"], "events": []},
+    "unarmed_walk": {
+     "duration": 1.15,
+     "loop": true,
+     "phase": 2,
+     "hide": ["weapon_right", "weapon_left"],
+     "moveSpeed": 1.19,
+     "events": [{"id": "footstep", "kind": "marker", "time": 0.0, "anchor": "right_foot"}, {"id": "footstep.2", "kind": "marker", "time": 0.575, "anchor": "left_foot"}]
+    },
+    "unarmed_run": {
+     "duration": 0.72,
+     "loop": true,
+     "phase": 2,
+     "hide": ["weapon_right", "weapon_left"],
+     "moveSpeed": 4.57,
+     "events": [{"id": "footstep", "kind": "marker", "time": 0.0, "anchor": "right_foot"}, {"id": "footstep.2", "kind": "marker", "time": 0.36, "anchor": "left_foot"}]
+    },
+    "unarmed_sprint": {
+     "duration": 0.54,
+     "loop": true,
+     "phase": 2,
+     "hide": ["weapon_right", "weapon_left"],
+     "moveSpeed": 8.95,
+     "events": [{"id": "footstep", "kind": "marker", "time": 0.0, "anchor": "right_foot"}, {"id": "footstep.2", "kind": "marker", "time": 0.27, "anchor": "left_foot"}]
+    },
+    "unarmed_backstep": {
+     "duration": 0.8,
+     "loop": false,
+     "phase": 2,
+     "next": "unarmed_idle",
+     "hide": ["weapon_right", "weapon_left"],
+     "travel": {"forward": -1.5},
+     "events": [{"id": "takeoff", "kind": "marker", "time": 0.14, "anchor": "ground"}, {"id": "land", "kind": "marker", "time": 0.54, "anchor": "ground"}]
+    },
+    "unarmed_hurt": {"duration": 0.5, "loop": false, "phase": 2, "next": "unarmed_idle", "hide": ["weapon_right", "weapon_left"], "events": []},
+    "unarmed_stagger": {"duration": 1.5, "loop": false, "phase": 2, "next": "unarmed_idle", "hide": ["weapon_right", "weapon_left"], "travel": {"forward": -0.7}, "events": []},
+    "punch_left": {
+     "duration": 0.85,
+     "loop": false,
+     "phase": 2,
+     "next": "unarmed_idle",
+     "hide": ["weapon_right", "weapon_left"],
+     "events": [{"id": "impact", "kind": "marker", "time": 0.38, "anchor": "left_fist"}]
+    },
+    "punch_right": {
+     "duration": 1.05,
+     "loop": false,
+     "phase": 2,
+     "next": "unarmed_idle",
+     "hide": ["weapon_right", "weapon_left"],
+     "travel": {"forward": 0.35},
+     "events": [{"id": "impact", "kind": "marker", "time": 0.5, "anchor": "right_fist"}]
+    },
+    "punch_double_combo": {
+     "duration": 1.4,
+     "loop": false,
+     "phase": 2,
+     "next": "unarmed_idle",
+     "hide": ["weapon_right", "weapon_left"],
+     "travel": {"forward": 0.35},
+     "events": [{"id": "impact_1", "kind": "marker", "time": 0.34, "anchor": "left_fist"}, {"id": "impact_2", "kind": "marker", "time": 0.76, "anchor": "right_fist"}]
+    },
+    "punch_triple_combo": {
+     "duration": 2.0,
+     "loop": false,
+     "phase": 2,
+     "next": "unarmed_idle",
+     "hide": ["weapon_right", "weapon_left"],
+     "travel": {"forward": 0.8},
+     "events": [
+      {"id": "impact_1", "kind": "marker", "time": 0.34, "anchor": "left_fist"},
+      {"id": "impact_2", "kind": "marker", "time": 0.68, "anchor": "right_fist"},
+      {"id": "impact_3", "kind": "marker", "time": 1.3, "anchor": "right_fist"}
+     ]
+    },
+    "punch_four_hit_combo": {
+     "duration": 2.4,
+     "loop": false,
+     "phase": 2,
+     "next": "unarmed_idle",
+     "hide": ["weapon_right", "weapon_left"],
+     "travel": {"forward": 0.95},
+     "events": [
+      {"id": "impact_1", "kind": "marker", "time": 0.3, "anchor": "right_fist"},
+      {"id": "impact_2", "kind": "marker", "time": 0.64, "anchor": "left_fist"},
+      {"id": "impact_3", "kind": "marker", "time": 1.04, "anchor": "right_fist"},
+      {"id": "impact_4", "kind": "marker", "time": 1.74, "anchor": "left_fist"},
+      {"id": "ground_impact", "kind": "marker", "time": 1.74, "anchor": "ground"}
+     ]
+    },
+    "punch_uppercut": {
+     "duration": 1.15,
+     "loop": false,
+     "phase": 2,
+     "next": "unarmed_idle",
+     "hide": ["weapon_right", "weapon_left"],
+     "travel": {"forward": 0.3},
+     "events": [{"id": "impact", "kind": "marker", "time": 0.54, "anchor": "right_fist"}]
+    },
+    "double_fist_slam": {
+     "duration": 1.7,
+     "loop": false,
+     "phase": 2,
+     "next": "unarmed_idle",
+     "hide": ["weapon_right", "weapon_left"],
+     "events": [{"id": "impact", "kind": "marker", "time": 0.9, "anchor": "right_fist"}, {"id": "ground_impact", "kind": "marker", "time": 0.9, "anchor": "ground"}]
+    },
+    "shoulder_charge": {
+     "duration": 1.6,
+     "loop": false,
+     "phase": 2,
+     "next": "unarmed_idle",
+     "hide": ["weapon_right", "weapon_left"],
+     "travel": {"forward": 3.2},
+     "events": [
+      {"id": "charge_start", "kind": "marker", "time": 0.34, "anchor": "ground"},
+      {"id": "impact", "kind": "marker", "time": 0.7, "anchor": "right_shoulder"},
+      {"id": "charge_end", "kind": "marker", "time": 0.95, "anchor": "ground"}
+     ]
+    },
+    "elbow_strike": {
+     "duration": 1.0,
+     "loop": false,
+     "phase": 2,
+     "next": "unarmed_idle",
+     "hide": ["weapon_right", "weapon_left"],
+     "travel": {"forward": 0.3},
+     "events": [{"id": "impact", "kind": "marker", "time": 0.42, "anchor": "right_elbow"}]
+    },
+    "kick": {
+     "duration": 1.2,
+     "loop": false,
+     "phase": 2,
+     "next": "unarmed_idle",
+     "hide": ["weapon_right", "weapon_left"],
+     "events": [{"id": "impact", "kind": "marker", "time": 0.55, "anchor": "right_foot"}]
+    },
+    "unarmed_leap_attack": {
+     "duration": 1.0,
+     "loop": false,
+     "phase": 2,
+     "next": "unarmed_leap_impact",
+     "hide": ["weapon_right", "weapon_left"],
+     "travel": {"forward": 2.6},
+     "events": [{"id": "takeoff", "kind": "marker", "time": 0.34, "anchor": "ground"}, {"id": "leap_apex", "kind": "marker", "time": 0.72, "anchor": "chest"}]
+    },
+    "unarmed_leap_impact": {
+     "duration": 1.1,
+     "loop": false,
+     "phase": 2,
+     "next": "unarmed_idle",
+     "hide": ["weapon_right", "weapon_left"],
+     "travel": {"forward": 3.1},
+     "events": [{"id": "impact", "kind": "marker", "time": 0.11, "anchor": "right_fist"}, {"id": "ground_impact", "kind": "marker", "time": 0.11, "anchor": "ground"}]
+    },
+    "grab_windup": {"duration": 0.8, "loop": false, "phase": 2, "next": "grab_leap", "hide": ["weapon_right", "weapon_left"], "events": []},
+    "grab_leap": {
+     "duration": 0.7,
+     "loop": false,
+     "phase": 2,
+     "next": "grab_attempt",
+     "hide": ["weapon_right", "weapon_left"],
+     "travel": {"forward": 2.0},
+     "events": [{"id": "grab_launch", "kind": "marker", "time": 0.12, "anchor": "ground"}]
+    },
+    "grab_attempt": {
+     "duration": 0.5,
+     "loop": false,
+     "phase": 2,
+     "hide": ["weapon_right", "weapon_left"],
+     "events": [{"id": "grab_contact", "kind": "marker", "time": 0.2, "anchor": "grab_anchor"}]
+    },
+    "grab_success": {
+     "duration": 0.6,
+     "loop": false,
+     "phase": 2,
+     "next": "grab_hold",
+     "hide": ["weapon_right", "weapon_left"],
+     "events": [{"id": "grab_lock", "kind": "marker", "time": 0.35, "anchor": "grab_anchor"}]
+    },
+    "grab_hold": {"duration": 1.2, "loop": true, "phase": 2, "hide": ["weapon_right", "weapon_left"], "events": []},
+    "grab_crush": {
+     "duration": 1.4,
+     "loop": false,
+     "phase": 2,
+     "next": "grab_hold",
+     "hide": ["weapon_right", "weapon_left"],
+     "events": [{"id": "crush_impact", "kind": "marker", "time": 0.75, "anchor": "grab_anchor"}]
+    },
+    "grab_throw": {
+     "duration": 1.5,
+     "loop": false,
+     "phase": 2,
+     "next": "grab_recovery",
+     "hide": ["weapon_right", "weapon_left"],
+     "events": [{"id": "grab_release", "kind": "marker", "time": 0.55, "anchor": "grab_anchor"}, {"id": "throw_impact", "kind": "marker", "time": 1.05, "anchor": "grab_anchor"}]
+    },
+    "grab_miss": {
+     "duration": 1.4,
+     "loop": false,
+     "phase": 2,
+     "next": "grab_recovery",
+     "hide": ["weapon_right", "weapon_left"],
+     "travel": {"forward": 1.0},
+     "events": [{"id": "grab_whiff", "kind": "marker", "time": 0.45, "anchor": "grab_anchor"}, {"id": "stumble", "kind": "marker", "time": 0.8, "anchor": "ground"}]
+    },
+    "grab_recovery": {
+     "duration": 1.0,
+     "loop": false,
+     "phase": 2,
+     "next": "unarmed_idle",
+     "hide": ["weapon_right", "weapon_left"],
+     "events": [{"id": "recovery", "kind": "marker", "time": 0.8, "anchor": "chest"}]
+    },
+    "rage_transition": {
+     "duration": 2.8,
+     "loop": false,
+     "phase": 3,
+     "next": "rage_idle",
+     "hide": ["weapon_right", "weapon_left"],
+     "events": [
+      {"id": "knee_impact", "kind": "marker", "time": 0.55, "anchor": "ground"},
+      {"id": "rage_start", "kind": "marker", "time": 1.45, "anchor": "chest"},
+      {"id": "roar_start", "kind": "marker", "time": 2.15, "anchor": "head"}
+     ]
+    },
+    "rage_roar": {
+     "duration": 2.0,
+     "loop": false,
+     "phase": 3,
+     "next": "rage_idle",
+     "hide": ["weapon_right", "weapon_left"],
+     "events": [{"id": "roar_start", "kind": "marker", "time": 0.6, "anchor": "head"}, {"id": "roar_end", "kind": "marker", "time": 1.45, "anchor": "head"}]
+    },
+    "rage_idle": {"duration": 1.0, "loop": true, "phase": 3, "hide": ["weapon_right", "weapon_left"], "events": []},
+    "rage_run": {
+     "duration": 0.64,
+     "loop": true,
+     "phase": 3,
+     "hide": ["weapon_right", "weapon_left"],
+     "moveSpeed": 5.64,
+     "events": [{"id": "footstep", "kind": "marker", "time": 0.0, "anchor": "right_foot"}, {"id": "footstep.2", "kind": "marker", "time": 0.32, "anchor": "left_foot"}]
+    },
+    "rage_sprint": {
+     "duration": 0.48,
+     "loop": true,
+     "phase": 3,
+     "hide": ["weapon_right", "weapon_left"],
+     "moveSpeed": 11.53,
+     "events": [{"id": "footstep", "kind": "marker", "time": 0.0, "anchor": "right_foot"}, {"id": "footstep.2", "kind": "marker", "time": 0.24, "anchor": "left_foot"}]
+    },
+    "rage_punch_combo": {
+     "duration": 2.2,
+     "loop": false,
+     "phase": 3,
+     "next": "rage_idle",
+     "hide": ["weapon_right", "weapon_left"],
+     "travel": {"forward": 1.7},
+     "events": [
+      {"id": "impact_1", "kind": "marker", "time": 0.27, "anchor": "right_fist"},
+      {"id": "impact_2", "kind": "marker", "time": 0.51, "anchor": "left_fist"},
+      {"id": "impact_3", "kind": "marker", "time": 0.77, "anchor": "right_fist"},
+      {"id": "impact_4", "kind": "marker", "time": 1.05, "anchor": "left_fist"},
+      {"id": "impact_5", "kind": "marker", "time": 1.55, "anchor": "right_fist"},
+      {"id": "ground_impact", "kind": "marker", "time": 1.55, "anchor": "ground"}
+     ]
+    },
+    "rage_double_fist_slam": {
+     "duration": 1.4,
+     "loop": false,
+     "phase": 3,
+     "next": "rage_idle",
+     "hide": ["weapon_right", "weapon_left"],
+     "travel": {"forward": 0.6},
+     "events": [{"id": "impact", "kind": "marker", "time": 0.68, "anchor": "right_fist"}, {"id": "ground_impact", "kind": "marker", "time": 0.68, "anchor": "ground"}]
+    },
+    "rage_charge": {
+     "duration": 1.4,
+     "loop": false,
+     "phase": 3,
+     "next": "rage_idle",
+     "hide": ["weapon_right", "weapon_left"],
+     "travel": {"forward": 4.4},
+     "events": [
+      {"id": "charge_start", "kind": "marker", "time": 0.24, "anchor": "ground"},
+      {"id": "impact", "kind": "marker", "time": 0.6, "anchor": "right_shoulder"},
+      {"id": "charge_end", "kind": "marker", "time": 0.9, "anchor": "ground"}
+     ]
+    },
+    "rage_grab_leap": {
+     "duration": 0.9,
+     "loop": false,
+     "phase": 3,
+     "next": "rage_grab_crush",
+     "hide": ["weapon_right", "weapon_left"],
+     "travel": {"forward": 3.2},
+     "events": [{"id": "grab_launch", "kind": "marker", "time": 0.3, "anchor": "ground"}, {"id": "grab_contact", "kind": "marker", "time": 0.82, "anchor": "grab_anchor"}]
+    },
+    "rage_grab_crush": {
+     "duration": 1.6,
+     "loop": false,
+     "phase": 3,
+     "next": "rage_idle",
+     "hide": ["weapon_right", "weapon_left"],
+     "events": [
+      {"id": "crush_impact", "kind": "marker", "time": 0.4, "anchor": "grab_anchor"},
+      {"id": "crush_impact.2", "kind": "marker", "time": 0.8, "anchor": "grab_anchor"},
+      {"id": "crush_impact.3", "kind": "marker", "time": 1.25, "anchor": "grab_anchor"},
+      {"id": "grab_lock", "kind": "marker", "time": 1.25, "anchor": "grab_anchor"}
+     ]
+    },
+    "rage_exhaustion": {
+     "duration": 2.5,
+     "loop": false,
+     "phase": 3,
+     "next": "death_kneel",
+     "hide": ["weapon_right", "weapon_left"],
+     "travel": {"forward": -0.1},
+     "events": [{"id": "exhaustion_start", "kind": "marker", "time": 0.35, "anchor": "chest"}]
+    },
+    "death_kneel": {
+     "duration": 1.8,
+     "loop": false,
+     "phase": 3,
+     "next": "death_collapse",
+     "hide": ["weapon_right", "weapon_left"],
+     "events": [{"id": "knee_impact", "kind": "marker", "time": 0.55, "anchor": "right_foot"}, {"id": "knee_impact.2", "kind": "marker", "time": 1.25, "anchor": "left_foot"}]
+    },
+    "death_collapse": {
+     "duration": 2.6,
+     "loop": false,
+     "phase": 3,
+     "hide": ["weapon_right", "weapon_left"],
+     "events": [{"id": "body_impact", "kind": "marker", "time": 1.55, "anchor": "chest"}, {"id": "death_complete", "kind": "marker", "time": 2.6}]
+    }
+   }
+  },
+  "dead_general_axe_left": {
+   "model": "assets/models/dead_general_axe_left.glb",
+   "pixelsPerMeter": 37,
+   "yaw": 0,
+   "ground": 0,
+   "camera": {"azimuth": -52, "elevation": 6},
+   "lights": {
+    "ambient": {"sky": "#dde1ff", "ground": "#55505a", "intensity": 2.2},
+    "sun": [
+     {"color": "#ffedd1", "intensity": 2.6, "azimuth": -92, "elevation": 35},
+     {"color": "#b8ccff", "intensity": 0.9, "azimuth": -32, "elevation": 5},
+     {"color": "#9fd8ff", "intensity": 1.0, "azimuth": 98, "elevation": 35}
+    ]
+   },
+   "emissive": {"DG_Painted": 0.3},
+   "crossfade": 0.12,
+   "view": {"width": 3, "height": 3, "below": 1.5},
+   "states": {"idle": "idle", "move": "idle"},
+   "anchors": {"root": "root", "ground": "ground", "axe_handle": "axe_handle", "axe_blade": "axe_blade", "axe_tip": "axe_tip"},
+   "clips": {"idle": {"duration": 1, "loop": true, "events": []}, "spin": {"duration": 0.8, "loop": true, "events": []}}
+  },
+  "dead_general_axe_right": {
+   "model": "assets/models/dead_general_axe_right.glb",
+   "pixelsPerMeter": 37,
+   "yaw": 0,
+   "ground": 0,
+   "camera": {"azimuth": -52, "elevation": 6},
+   "lights": {
+    "ambient": {"sky": "#dde1ff", "ground": "#55505a", "intensity": 2.2},
+    "sun": [
+     {"color": "#ffedd1", "intensity": 2.6, "azimuth": -92, "elevation": 35},
+     {"color": "#b8ccff", "intensity": 0.9, "azimuth": -32, "elevation": 5},
+     {"color": "#9fd8ff", "intensity": 1.0, "azimuth": 98, "elevation": 35}
+    ]
+   },
+   "emissive": {"DG_Painted": 0.3},
+   "crossfade": 0.12,
+   "view": {"width": 3, "height": 3, "below": 1.5},
+   "states": {"idle": "idle", "move": "idle"},
+   "anchors": {"root": "root", "ground": "ground", "axe_handle": "axe_handle", "axe_blade": "axe_blade", "axe_tip": "axe_tip"},
+   "clips": {"idle": {"duration": 1, "loop": true, "events": []}, "spin": {"duration": 0.8, "loop": true, "events": []}}
+  }
+ }
+}

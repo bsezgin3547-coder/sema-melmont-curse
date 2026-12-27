@@ -119,7 +119,7 @@ export function anchor(id, rig, poses, name) {
   return [((v.x + 1) / 2 - model.feet[0]) * w, ((1 - v.y) / 2 - model.feet[1]) * h];
 }
 
-export function draw(c, id, rig, poses) {
+export function draw(c, id, rig, poses, hidden = []) {
   const model = get(id, rig);
   if (!model) return false;
   const w = rig.view.width * rig.pixelsPerMeter,
@@ -140,6 +140,11 @@ export function draw(c, id, rig, poses) {
   if (canvas.width < pw || canvas.height < ph)
     renderer.setSize(Math.max(canvas.width, pw), Math.max(canvas.height, ph), false);
   pose(model, poses);
+  // The model is shared between actors, so visibility is set again for every draw.
+  for (const name of rig.parts ?? []) {
+    const node = model.root.getObjectByName(name);
+    if (node) node.visible = !hidden.includes(name);
+  }
   renderer.setViewport(0, 0, pw, ph);
   renderer.setScissor(0, 0, pw, ph);
   renderer.setScissorTest(true);
