@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "aliases": { "sema": "hero" },
   "npcLine": "Şimdilik söyleyecek bir şeyi yok.",
-  "status": { "lacrimosa.test": "tamam", "boss.lacrimosa": "tamam", "plague_doctor.test": "tamam", "boss.plague_doctor": "tamam", "snough.test": "tamam", "boss.snough": "tamam" },
+  "status": { "lacrimosa.test": "tamam", "boss.lacrimosa": "tamam", "plague_doctor.test": "tamam", "boss.plague_doctor": "tamam", "snough.test": "tamam", "boss.snough": "tamam", "nalenia.test": "tamam", "boss.nalenia": "tamam", "rig3d.nalenia": "tamam" },
   "descriptions": {
     "hero": "Sema · oynanabilir kenshi (kılıç, kırbaç, maske, dua)",
     "boss.lacrimosa": "Kalkan ve yakalama elleri, öfke zinciri ve son fazda Avatar savaşı. @boss ile çağrılınca kendi arenasında başlar.",
@@ -11,6 +11,8 @@
     "plague_doctor.test": "Veba Doktoru deneme arenası",
     "boss.snough": "Cellat Snough, iki fazlı savaş ve Göksel İnfaz. Denge değerleri geçicidir.",
     "snough.test": "Cellat Snough deneme arenası",
+    "boss.nalenia": "Nalenia, iki fazlı savaş: kılıç ustası ve vahşi kedi formu. Denge değerleri geçicidir.",
+    "nalenia.test": "Nalenia deneme salonu",
     "ghost": "Ruh: önce maske, sonra dua ile bağlanır",
     "wolf": "Basit yakın dövüş düşmanı"
   }

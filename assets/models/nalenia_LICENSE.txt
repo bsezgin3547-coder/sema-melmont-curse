@@ -1,0 +1,25 @@
+Model Information:
+* title:	Malenia (Elden Ring) T-Pose 3D Model
+* source:	https://sketchfab.com/3d-models/malenia-elden-ring-t-pose-3d-model-6af1dba416c348b38353f78857209fbf
+* author:	Rafael Nasser (https://sketchfab.com/rnasser2)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Malenia (Elden Ring) T-Pose 3D Model" (https://sketchfab.com/3d-models/malenia-elden-ring-t-pose-3d-model-6af1dba416c348b38353f78857209fbf) by Rafael Nasser (https://sketchfab.com/rnasser2) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+Model Information:
+* title:	Malenia (Elden Ring) Furry T-Pose 3D Model
+* source:	https://sketchfab.com/3d-models/malenia-elden-ring-furry-t-pose-3d-model-624203323a65421887b8328bca7fe130
+* author:	Kira Ortega (https://sketchfab.com/kortega2)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Malenia (Elden Ring) Furry T-Pose 3D Model" (https://sketchfab.com/3d-models/malenia-elden-ring-furry-t-pose-3d-model-624203323a65421887b8328bca7fe130) by Kira Ortega (https://sketchfab.com/kortega2) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+Changes: decimated, rescaled, rigged, animated; textures recompressed; katana and hair cap added; helmet split into a separate mesh.
