@@ -109,6 +109,17 @@ for col, ang in COLUMNS.items():
         par = f'b_skirt{col}{i+1}'
 
 CHAIN = [(96, 66, 1.5), (98.6, 57, 2.5), (100, 49, 3), (100, 41, 4), (100.2, 32, 6), (100.5, 6, 8)]
+# The flail hangs on a longer chain than in the source: links and head are moved down.
+CHAIN_STRETCH = 1.25
+def stretch(y):
+    return CHAIN[0][1] - (CHAIN[0][1] - y) * CHAIN_STRETCH
+for _name, _v in PARTS.items():
+    if _name.startswith('Chain'):
+        _v['P'] = _v['P'].copy()
+        _v['P'][:, 1] = stretch(_v['P'][:, 1])
+    elif _name == 'Clave_High':
+        _v['P'] = _v['P'] + [0, stretch(CHAIN[4][1]) - CHAIN[4][1], 0]
+CHAIN = [(x, stretch(y), z) for x, y, z in CHAIN]
 par = 'weapon_L'
 for i, p in enumerate(CHAIN[:4]):
     bone(f'b_chain{i+1}', par, p)
@@ -263,7 +274,7 @@ ANCHORS = {
     'left_hand': ('b_hand_L', tuple(GRIP['L'])), 'right_hand': ('b_hand_R', tuple(GRIP['R'])),
     'left_palm': ('b_hand_L', (79, 37, 10)), 'right_palm': ('b_hand_R', (-80, 41, 17)),
     'weapon_handle': ('weapon_R', tuple(GRIP['R'])), 'weapon_blade': ('weapon_R', tuple(SWORD_BLADE)),
-    'weapon_tip': ('weapon_R', tuple(SWORD_TIP)), 'flail_head': ('b_flail', (100.3, 14, 7.5)),
+    'weapon_tip': ('weapon_R', tuple(SWORD_TIP)), 'flail_head': ('b_flail', (100.3, stretch(14), 7.5)),
     'grab_anchor': ('b_hand_L', (86, 37, 12)), 'cast_origin': ('b_hand_L', (86, 37, 16)),
     'soul_origin': ('b_chest', (0, 42, 18)),
     'left_foot': ('b_foot_L', (15, -79, 8)), 'right_foot': ('b_foot_R', (-15, -79, 8)),

@@ -141,7 +141,10 @@ def solve(c, memory, plant_at):
         for it in range(3):
             elbow, wr = two_bone(S0, wrist, l1, l2, pole)
             fore = unit(wr - elbow)
-            want = unit(fore - sdir * (fore @ sdir)) + 0.25 * unit(np.array([0, -1.0, 0]) - sdir * -sdir[1])
+            # not normalised: when the blade lines up with the forearm this fades out and the
+            # previous roll of the grip takes over, instead of flipping with numeric noise
+            down = np.array([0, -1.0, 0])
+            want = (fore - sdir * (fore @ sdir)) + 0.25 * (down - sdir * (down @ sdir))
             z = want if hint is None else 0.55 * unit(hint - sdir * (hint @ sdir)) + 0.45 * want
             z = unit(z - sdir * (z @ sdir))
             R_grip = frame(sdir, z) @ frame(axis_rest, fore_rest).T
@@ -160,7 +163,12 @@ def solve(c, memory, plant_at):
         # half of the hand's twist goes into the forearm so the wrist does not pinch
         rel = Rot.from_matrix(R_hand @ swing.T).as_quat()
         tw = 2 * np.arctan2(rel[:3] @ fore, rel[3])
+        # the forearm eases towards its share of the twist: when the hand's twist wraps past
+        # 180 degrees the forearm rolls back over a few frames instead of spinning in one
         tw = (tw + np.pi) % (2 * np.pi) - np.pi
+        last = memory.get('tw' + sd, tw)
+        tw = last + np.clip(tw - last, -0.45, 0.45)
+        memory['tw' + sd] = tw
         R_fore = Rot.from_rotvec(fore * tw * 0.55).as_matrix() @ swing
         put(f'b_forearm_{sd}', R_fore)
         put(f'b_hand_{sd}', R_hand)
@@ -241,6 +249,7 @@ class Strand:
         self.stiff, self.damp, self.g = stiff, damp, gravity
         self.len = [np.linalg.norm(b - a) for a, b in zip(self.rest, self.rest[1:])]
         self.p = None
+        self.rot = [None] * len(self.len)
 
 def strands():
     out = []
@@ -254,7 +263,8 @@ def strands():
             pts = [POS[names[0]], POS[names[1]], POS[names[1]] + a]
             out.append(('sleeve', sd, Strand(names, pts, PARENT[names[0]], [0.16, 0.09], 0.82, 7.0)))
     names = ['b_chain1', 'b_chain2', 'b_chain3', 'b_chain4', 'b_flail']
-    out.append(('chain', 'L', Strand(names, [m(p) for p in CHAIN], 'weapon_L', [0] * 5, 0.95, 9.8)))
+    out.append(('chain', 'L', Strand(names, [m(p) for p in CHAIN], 'weapon_L',
+                                    [0.05, 0.04, 0.035, 0.03, 0.03], 0.80, 9.8)))
     return out
 
 def simulate(sts, R, P, dt):
@@ -316,7 +326,10 @@ def simulate(sts, R, P, dt):
         pos = top
         for i, name in enumerate(s.names):
             d0 = s.rest[i + 1] - s.rest[i]
-            rot = between(par @ d0, s.p[i + 1] - s.p[i]) @ par
+            # the chain turns from its own last frame, so the head never flips about itself
+            base = s.rot[i] if kind == 'chain' and s.rot[i] is not None else par
+            rot = between(base @ d0, s.p[i + 1] - s.p[i]) @ base
+            s.rot[i] = rot
             R[name] = rot
             P[name] = pos
             pos = pos + rot @ d0
