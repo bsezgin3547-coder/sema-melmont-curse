@@ -1,0 +1,17 @@
+sir_woof.glb iki Sketchfab modelinden türetilmiştir.
+
+1) "Low Poly Wolf animal 3d model free"
+   https://sketchfab.com/3d-models/low-poly-wolf-animal-3d-model-free-b0ca2941be3c4cda8e907c5788b9b14b
+   iRahulRajput (https://sketchfab.com/rt699448)
+   CC-BY-4.0 · http://creativecommons.org/licenses/by/4.0/
+
+2) "Sword of Artorias"
+   https://sketchfab.com/3d-models/sword-of-artorias-298e29d014374a87b85b3bcdaa07a5ce
+   Samize (https://sketchfab.com/samize)
+   CC-BY-NC-SA-4.0 · http://creativecommons.org/licenses/by-nc-sa/4.0/
+   TİCARİ KULLANIMA KAPALIDIR (NC). Kılıçtan türetilen çalışma aynı lisansla paylaşılır (SA).
+
+Değişiklikler: kurt hizalandı, ölçeklendi, dokusu yeniden boyandı, riglendi ve animasyon eklendi;
+omuz zırhı, taç ve gözler eklendi; kılıç yeniden yönlendirildi, ölçeklendi ve kesiti kalınlaştırıldı.
+
+Bu atıf modelin paylaşıldığı her yerde korunmalıdır.
