@@ -168,3 +168,5 @@ Paket bölümü `rig3d`, kimlik başına bir karakter; örnek `game/packs/rig3d.
 Klipler olay dosyasından üretilir: `node tools/convert-rig3d.js <animation_events.json> <kimlik> <assets/…glb>`. Yeniden çalıştırmak klipleri yeniler, elle ayarlanan alanları korur. Kabul: `tests/rig3d.test.js`.
 
 Model her zaman sağa bakacak biçimde tanımlanır; sola dönüş 2D rigler gibi aynalamadır.
+
+Sir Woof (`game/packs/rig3d.sir_woof.json`) olay dosyasından değil `python3 tools/sir-woof/export.py <kurt.glb> <kilic.glb>` ile üretilir (numpy, scipy, Pillow). Komut GLB'yi ve paketi yeniden yazar; elle değiştirilen kamera/görünüm ayarları korunur, klipler ve test sahnesi yenilenir.

@@ -1,0 +1,1278 @@
+{
+ "schemaVersion": 1,
+ "id": "rig3d.sir_woof",
+ "type": "pack",
+ "rig3d": {
+  "sir_woof": {
+   "model": "assets/models/sir_woof.glb",
+   "pixelsPerMeter": 37,
+   "yaw": 0,
+   "ground": 0,
+   "camera": {
+    "azimuth": -62,
+    "elevation": 3
+   },
+   "view": {
+    "width": 14.4,
+    "height": 10,
+    "below": 1.5
+   },
+   "lights": {
+    "ambient": {
+     "sky": "#dde1ff",
+     "ground": "#55505a",
+     "intensity": 1.3
+    },
+    "sun": [
+     {
+      "color": "#ffedd1",
+      "intensity": 2.1,
+      "azimuth": -92,
+      "elevation": 35
+     },
+     {
+      "color": "#b8ccff",
+      "intensity": 1.0,
+      "azimuth": -25,
+      "elevation": 8
+     },
+     {
+      "color": "#9fb4ff",
+      "intensity": 1.1,
+      "azimuth": 110,
+      "elevation": 40
+     }
+    ]
+   },
+   "emissive": {},
+   "crossfade": 0.18,
+   "rootNode": "root",
+   "states": {
+    "idle": "idle",
+    "move": "walk"
+   },
+   "anchors": {
+    "root": "root",
+    "ground": "ground",
+    "head": "head",
+    "jaw": "jaw",
+    "sword_handle": "sword_handle",
+    "sword_blade": "sword_blade",
+    "sword_tip": "sword_tip",
+    "front_left_paw": "front_left_paw",
+    "front_right_paw": "front_right_paw",
+    "rear_left_paw": "rear_left_paw",
+    "rear_right_paw": "rear_right_paw",
+    "chest": "chest",
+    "tail_tip": "tail_tip"
+   },
+   "patrolSpeed": 42,
+   "clips": {
+    "idle": {
+     "duration": 3.6,
+     "loop": true,
+     "phase": 1,
+     "events": []
+    },
+    "walk": {
+     "duration": 1.5,
+     "loop": true,
+     "phase": 1,
+     "events": []
+    },
+    "trot": {
+     "duration": 0.9333,
+     "loop": true,
+     "phase": 1,
+     "events": []
+    },
+    "run": {
+     "duration": 0.7333,
+     "loop": true,
+     "phase": 1,
+     "events": []
+    },
+    "sprint": {
+     "duration": 0.5667,
+     "loop": true,
+     "phase": 1,
+     "events": []
+    },
+    "turn": {
+     "duration": 1.0,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": []
+    },
+    "backstep": {
+     "duration": 1.0,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": []
+    },
+    "sidestep": {
+     "duration": 0.9333,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": []
+    },
+    "hurt": {
+     "duration": 0.6667,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": []
+    },
+    "stagger": {
+     "duration": 1.8,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": []
+    },
+    "sword_slash_horizontal": {
+     "duration": 1.6,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "jaw"
+      },
+      {
+       "id": "slash_start",
+       "kind": "marker",
+       "time": 0.7,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "impact",
+       "kind": "marker",
+       "time": 0.8333,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "slash_end",
+       "kind": "marker",
+       "time": 0.9333,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 1.1333,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "sword_slash_reverse": {
+     "duration": 1.7,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "jaw"
+      },
+      {
+       "id": "slash_start",
+       "kind": "marker",
+       "time": 0.7333,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "impact",
+       "kind": "marker",
+       "time": 0.8667,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "slash_end",
+       "kind": "marker",
+       "time": 1.0333,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 1.2,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "sword_slash_vertical": {
+     "duration": 2.1,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "jaw"
+      },
+      {
+       "id": "slash_start",
+       "kind": "marker",
+       "time": 1.0333,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "impact",
+       "kind": "marker",
+       "time": 1.2333,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "slash_end",
+       "kind": "marker",
+       "time": 1.3,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 1.5667,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "sword_double_combo": {
+     "duration": 2.4,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "jaw"
+      },
+      {
+       "id": "slash_start",
+       "kind": "marker",
+       "time": 0.5,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "impact_1",
+       "kind": "marker",
+       "time": 0.6667,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "impact_2",
+       "kind": "marker",
+       "time": 1.3333,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "slash_end",
+       "kind": "marker",
+       "time": 1.4667,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 1.6667,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "sword_triple_combo": {
+     "duration": 3.4,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "jaw"
+      },
+      {
+       "id": "slash_start",
+       "kind": "marker",
+       "time": 0.5333,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "impact_1",
+       "kind": "marker",
+       "time": 0.6667,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "impact_2",
+       "kind": "marker",
+       "time": 1.2333,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "impact_3",
+       "kind": "marker",
+       "time": 2.3333,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "slash_end",
+       "kind": "marker",
+       "time": 2.4,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 2.7667,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "sword_spin_360": {
+     "duration": 2.3,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "jaw"
+      },
+      {
+       "id": "slash_start",
+       "kind": "marker",
+       "time": 0.7333,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "impact_1",
+       "kind": "marker",
+       "time": 1.0,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "impact_2",
+       "kind": "marker",
+       "time": 1.2667,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "slash_end",
+       "kind": "marker",
+       "time": 1.4667,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 1.7333,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "sword_dash_slash": {
+     "duration": 2.0,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "jaw"
+      },
+      {
+       "id": "slash_start",
+       "kind": "marker",
+       "time": 0.7333,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "launch",
+       "kind": "marker",
+       "time": 0.7667,
+       "anchor": "ground"
+      },
+      {
+       "id": "impact",
+       "kind": "marker",
+       "time": 1.0,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "landing",
+       "kind": "marker",
+       "time": 1.1333,
+       "anchor": "front_right_paw"
+      },
+      {
+       "id": "slash_end",
+       "kind": "marker",
+       "time": 1.1667,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 1.4667,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "sword_leap_slash": {
+     "duration": 2.6,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "jaw"
+      },
+      {
+       "id": "launch",
+       "kind": "marker",
+       "time": 0.7,
+       "anchor": "ground"
+      },
+      {
+       "id": "slash_start",
+       "kind": "marker",
+       "time": 1.3,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "impact",
+       "kind": "marker",
+       "time": 1.5667,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "landing",
+       "kind": "marker",
+       "time": 1.5667,
+       "anchor": "front_right_paw"
+      },
+      {
+       "id": "slash_end",
+       "kind": "marker",
+       "time": 1.6667,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 2.0333,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "sword_uppercut": {
+     "duration": 1.8,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "jaw"
+      },
+      {
+       "id": "slash_start",
+       "kind": "marker",
+       "time": 0.7,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "impact",
+       "kind": "marker",
+       "time": 0.8667,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "slash_end",
+       "kind": "marker",
+       "time": 1.1,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 1.4667,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "sword_ground_slam": {
+     "duration": 2.8,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "jaw"
+      },
+      {
+       "id": "slash_start",
+       "kind": "marker",
+       "time": 1.3333,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "impact",
+       "kind": "marker",
+       "time": 1.5,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "ground_impact",
+       "kind": "marker",
+       "time": 1.5,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "slash_end",
+       "kind": "marker",
+       "time": 1.5667,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 2.2,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "sword_drag_charge": {
+     "duration": 3.3,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "jaw"
+      },
+      {
+       "id": "launch",
+       "kind": "marker",
+       "time": 0.5,
+       "anchor": "ground"
+      },
+      {
+       "id": "drag_start",
+       "kind": "marker",
+       "time": 0.6,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "drag_end",
+       "kind": "marker",
+       "time": 2.1667,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "slash_start",
+       "kind": "marker",
+       "time": 2.2333,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "impact",
+       "kind": "marker",
+       "time": 2.4,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "slash_end",
+       "kind": "marker",
+       "time": 2.5333,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 2.7667,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "paw_swipe": {
+     "duration": 1.3,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "front_left_paw"
+      },
+      {
+       "id": "slash_start",
+       "kind": "marker",
+       "time": 0.5667,
+       "anchor": "front_left_paw"
+      },
+      {
+       "id": "impact",
+       "kind": "marker",
+       "time": 0.6667,
+       "anchor": "front_left_paw"
+      },
+      {
+       "id": "slash_end",
+       "kind": "marker",
+       "time": 0.7667,
+       "anchor": "front_left_paw"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 0.9,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "double_paw_swipe": {
+     "duration": 2.0,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "front_left_paw"
+      },
+      {
+       "id": "slash_start",
+       "kind": "marker",
+       "time": 0.4667,
+       "anchor": "front_left_paw"
+      },
+      {
+       "id": "impact_1",
+       "kind": "marker",
+       "time": 0.6,
+       "anchor": "front_left_paw"
+      },
+      {
+       "id": "impact_2",
+       "kind": "marker",
+       "time": 1.1,
+       "anchor": "front_right_paw"
+      },
+      {
+       "id": "slash_end",
+       "kind": "marker",
+       "time": 1.1667,
+       "anchor": "front_right_paw"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 1.4,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "body_charge": {
+     "duration": 2.2,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "chest"
+      },
+      {
+       "id": "launch",
+       "kind": "marker",
+       "time": 0.6667,
+       "anchor": "ground"
+      },
+      {
+       "id": "impact",
+       "kind": "marker",
+       "time": 0.9667,
+       "anchor": "chest"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 1.3,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "tail_sweep": {
+     "duration": 1.9,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "tail_tip"
+      },
+      {
+       "id": "slash_start",
+       "kind": "marker",
+       "time": 0.7333,
+       "anchor": "tail_tip"
+      },
+      {
+       "id": "impact",
+       "kind": "marker",
+       "time": 0.9333,
+       "anchor": "tail_tip"
+      },
+      {
+       "id": "slash_end",
+       "kind": "marker",
+       "time": 1.1,
+       "anchor": "tail_tip"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 1.3333,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "predator_leap": {
+     "duration": 1.5,
+     "loop": false,
+     "phase": 1,
+     "next": "predator_landing",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "chest"
+      },
+      {
+       "id": "launch",
+       "kind": "marker",
+       "time": 0.8333,
+       "anchor": "ground"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 1.4,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "predator_landing": {
+     "duration": 1.4,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "front_left_paw"
+      },
+      {
+       "id": "impact",
+       "kind": "marker",
+       "time": 0.3333,
+       "anchor": "front_left_paw"
+      },
+      {
+       "id": "landing",
+       "kind": "marker",
+       "time": 0.3333,
+       "anchor": "ground"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 0.8667,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "intro": {
+     "duration": 6.4,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": [
+      {
+       "id": "sword_grab",
+       "kind": "marker",
+       "time": 3.4667,
+       "anchor": "sword_handle"
+      },
+      {
+       "id": "sword_draw",
+       "kind": "marker",
+       "time": 4.0,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 4.1,
+       "anchor": "jaw"
+      },
+      {
+       "id": "slash_start",
+       "kind": "marker",
+       "time": 4.2,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "slash_end",
+       "kind": "marker",
+       "time": 4.5333,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "intro_complete",
+       "kind": "marker",
+       "time": 6.4,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "howl": {
+     "duration": 3.4,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "chest"
+      },
+      {
+       "id": "howl_start",
+       "kind": "marker",
+       "time": 1.0,
+       "anchor": "head"
+      },
+      {
+       "id": "howl_end",
+       "kind": "marker",
+       "time": 2.5,
+       "anchor": "head"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 2.8667,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "enrage": {
+     "duration": 2.8,
+     "loop": false,
+     "phase": 1,
+     "next": "idle",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "chest"
+      },
+      {
+       "id": "roar_start",
+       "kind": "marker",
+       "time": 0.5,
+       "anchor": "jaw"
+      },
+      {
+       "id": "roar_end",
+       "kind": "marker",
+       "time": 1.5,
+       "anchor": "jaw"
+      },
+      {
+       "id": "impact",
+       "kind": "marker",
+       "time": 2.0333,
+       "anchor": "ground"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 2.3333,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "phase2_transition": {
+     "duration": 6.0,
+     "loop": false,
+     "phase": 2,
+     "next": "phase2_idle",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "chest"
+      },
+      {
+       "id": "roar_start",
+       "kind": "marker",
+       "time": 3.0,
+       "anchor": "head"
+      },
+      {
+       "id": "roar_end",
+       "kind": "marker",
+       "time": 4.2,
+       "anchor": "head"
+      },
+      {
+       "id": "impact",
+       "kind": "marker",
+       "time": 4.8333,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "phase2_start",
+       "kind": "marker",
+       "time": 5.3,
+       "anchor": "chest"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 5.3,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "phase2_idle": {
+     "duration": 1.6,
+     "loop": true,
+     "phase": 2,
+     "events": []
+    },
+    "phase2_run": {
+     "duration": 0.6,
+     "loop": true,
+     "phase": 2,
+     "events": []
+    },
+    "berserk_combo": {
+     "duration": 3.6,
+     "loop": false,
+     "phase": 2,
+     "next": "phase2_idle",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "jaw"
+      },
+      {
+       "id": "slash_start",
+       "kind": "marker",
+       "time": 0.4333,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "impact_1",
+       "kind": "marker",
+       "time": 0.5333,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "impact_2",
+       "kind": "marker",
+       "time": 0.9,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "impact_3",
+       "kind": "marker",
+       "time": 1.4333,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "ground_impact",
+       "kind": "marker",
+       "time": 1.4333,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "impact_4",
+       "kind": "marker",
+       "time": 2.0333,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "slash_end",
+       "kind": "marker",
+       "time": 2.3667,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 2.6667,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "berserk_spin": {
+     "duration": 3.2,
+     "loop": false,
+     "phase": 2,
+     "next": "phase2_idle",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "jaw"
+      },
+      {
+       "id": "launch",
+       "kind": "marker",
+       "time": 0.7333,
+       "anchor": "ground"
+      },
+      {
+       "id": "slash_start",
+       "kind": "marker",
+       "time": 0.7333,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "impact_1",
+       "kind": "marker",
+       "time": 0.9333,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "impact_2",
+       "kind": "marker",
+       "time": 1.3333,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "impact_3",
+       "kind": "marker",
+       "time": 1.8333,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "impact_4",
+       "kind": "marker",
+       "time": 2.1333,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "landing",
+       "kind": "marker",
+       "time": 2.1667,
+       "anchor": "ground"
+      },
+      {
+       "id": "slash_end",
+       "kind": "marker",
+       "time": 2.2333,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 2.6,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "exhausted": {
+     "duration": 2.6,
+     "loop": true,
+     "phase": 2,
+     "events": []
+    },
+    "wounded_idle": {
+     "duration": 2.8,
+     "loop": true,
+     "phase": 2,
+     "events": []
+    },
+    "wounded_walk": {
+     "duration": 2.2,
+     "loop": true,
+     "phase": 2,
+     "events": []
+    },
+    "wounded_slash": {
+     "duration": 2.8,
+     "loop": false,
+     "phase": 2,
+     "next": "wounded_idle",
+     "events": [
+      {
+       "id": "windup",
+       "kind": "marker",
+       "time": 0.0,
+       "anchor": "jaw"
+      },
+      {
+       "id": "slash_start",
+       "kind": "marker",
+       "time": 1.2333,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "impact",
+       "kind": "marker",
+       "time": 1.4,
+       "anchor": "sword_blade"
+      },
+      {
+       "id": "slash_end",
+       "kind": "marker",
+       "time": 1.5333,
+       "anchor": "sword_tip"
+      },
+      {
+       "id": "recovery",
+       "kind": "marker",
+       "time": 1.7333,
+       "anchor": "chest"
+      }
+     ]
+    },
+    "death": {
+     "duration": 5.2,
+     "loop": false,
+     "phase": 2,
+     "events": [
+      {
+       "id": "knee_impact",
+       "kind": "marker",
+       "time": 2.4,
+       "anchor": "ground"
+      },
+      {
+       "id": "weapon_drop",
+       "kind": "marker",
+       "time": 3.0,
+       "anchor": "sword_handle"
+      },
+      {
+       "id": "body_impact",
+       "kind": "marker",
+       "time": 4.2667,
+       "anchor": "chest"
+      },
+      {
+       "id": "death_complete",
+       "kind": "marker",
+       "time": 5.2,
+       "anchor": "chest"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "types": {
+  "model.sir_woof": {
+   "name": "Sir Woof",
+   "role": "npc",
+   "rig3d": "sir_woof",
+   "silent": true,
+   "speed": 0,
+   "hp": 1,
+   "w": 150,
+   "h": 111,
+   "color": "#27335c"
+  }
+ },
+ "maps": {
+  "rig3d.sir_woof": {
+   "name": "Sir Woof test sahnesi",
+   "width": 1400,
+   "solid": [
+    [
+     0,
+     460,
+     1400,
+     90
+    ]
+   ],
+   "slopes": [],
+   "oneWay": [],
+   "spawns": {
+    "start": [
+     300,
+     460
+    ]
+   },
+   "entities": [
+    [
+     "model.sir_woof",
+     420,
+     460
+    ]
+   ],
+   "doors": [
+    {
+     "x": 60,
+     "y": 460,
+     "target": "village",
+     "spawn": "start"
+    }
+   ],
+   "grapples": [],
+   "triggers": []
+  }
+ }
+}
