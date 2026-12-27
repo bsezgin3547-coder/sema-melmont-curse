@@ -1,0 +1,13 @@
+Model Information:
+* title:	Lord of the Rings The Witch-king of Angmar
+* source:	https://sketchfab.com/3d-models/lord-of-the-rings-the-witch-king-of-angmar-063e0e96abea42c3a25b0fa64ba1440a
+* author:	AndreOrla (https://sketchfab.com/andreorla)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Lord of the Rings The Witch-king of Angmar" (https://sketchfab.com/3d-models/lord-of-the-rings-the-witch-king-of-angmar-063e0e96abea42c3a25b0fa64ba1440a) by AndreOrla (https://sketchfab.com/andreorla) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+Changes: converted from USDZ to GLB; rescaled; rigged; animated; roughness, metallic and occlusion maps packed into one texture.
