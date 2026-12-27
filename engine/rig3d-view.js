@@ -93,6 +93,21 @@ function pose(model, poses) {
   model.scene.updateMatrixWorld(true);
 }
 
+// Waits for the model and draws it once, so shaders and textures are on the GPU already.
+export async function preload(id, rig) {
+  get(id, rig);
+  try {
+    await files.get(rig.model);
+    while (!models.get(id)) await new Promise((r) => setTimeout(r, 30));
+    renderer ??= new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    const m = models.get(id);
+    pose(m, [{ name: rig.states.idle, time: 0, weight: 1 }]);
+    renderer.render(m.scene, m.camera);
+  } catch (e) {
+    console.warn("3D model önceden yüklenemedi", rig.model, e);
+  }
+}
+
 export function anchor(id, rig, poses, name) {
   const model = get(id, rig),
     node = model && rig.anchors?.[name] && model.root.getObjectByName(rig.anchors[name]);

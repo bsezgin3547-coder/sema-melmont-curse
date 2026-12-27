@@ -4,3 +4,5 @@ node_modules/
 .cache/
 __pycache__/
 dist-dev/
+# Redistribution permission not verified; copy these in by hand (see raporlar/nalenia-complete.md)
+assets/models/nalenia_*.glb

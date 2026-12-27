@@ -1,0 +1,1132 @@
+{
+ "schemaVersion": 1,
+ "id": "nalenia-arena",
+ "type": "pack",
+ "maps": {
+  "nalenia.test": {
+   "name": "Nalenia · Deneme salonu",
+   "width": 1100,
+   "solid": [
+    [
+     0,
+     460,
+     1100,
+     100
+    ]
+   ],
+   "oneWay": [],
+   "slopes": [],
+   "grapples": [],
+   "entities": [],
+   "triggers": [],
+   "spawns": {
+    "start": [
+     380,
+     460
+    ]
+   },
+   "doors": [
+    {
+     "x": 40,
+     "y": 460,
+     "target": "village",
+     "spawn": "start"
+    }
+   ],
+   "encounter": {
+    "controller": "nalenia",
+    "boss": "boss.nalenia",
+    "rigs": [],
+    "name": "Nalenia",
+    "bossX": 760,
+    "zoom": 1.55,
+    "size": 1,
+    "body": [
+     44,
+     92
+    ],
+    "margin": 60,
+    "seed": 7,
+    "lifesteal": {
+     "enabled": true,
+     "perHit": 14
+    },
+    "hitGap": 0.12,
+    "vulnerable": 1.4,
+    "push": 120,
+    "phase1": {
+     "rig3d": "nalenia_phase1",
+     "hp": 900,
+     "rest": 0.4,
+     "turnDelay": 0.2,
+     "retreatChance": 0.15,
+     "chainChance": 0.45,
+     "hurtGap": 7,
+     "gait": {
+      "stop": 62,
+      "walk": {
+       "speed": 68,
+       "native": 37
+      },
+      "run": {
+       "speed": 185,
+       "native": 126,
+       "beyond": 170
+      }
+     },
+     "attacks": {
+      "combo": {
+       "label": "Üçlü kılıç kombosu",
+       "range": [
+        0,
+        150
+       ],
+       "weight": 5,
+       "cooldown": 0,
+       "chain": [
+        "kick",
+        "spin",
+        "backslash"
+       ],
+       "stages": [
+        {
+         "clip": "sword_triple_combo",
+         "rate": 1.15,
+         "aim": [
+          0,
+          0.75,
+          1.35
+         ],
+         "hit": {
+          "box": [
+           -10,
+           100,
+           90
+          ],
+          "damage": 13
+         },
+         "hits": {
+          "hit_3": {
+           "box": [
+            -10,
+            115,
+            95
+           ],
+           "damage": 22
+          }
+         },
+         "moves": [
+          {
+           "at": [
+            0.38,
+            0.55
+           ],
+           "to": "player",
+           "speed": 230,
+           "stop": 45
+          },
+          {
+           "at": [
+            0.82,
+            1.0
+           ],
+           "to": "player",
+           "speed": 230,
+           "stop": 45
+          },
+          {
+           "at": [
+            1.45,
+            1.66
+           ],
+           "to": "player",
+           "speed": 300,
+           "stop": 45
+          }
+         ]
+        }
+       ]
+      },
+      "spin": {
+       "label": "Dönen kesiş",
+       "range": [
+        0,
+        120
+       ],
+       "weight": 3,
+       "cooldown": 3,
+       "behind": true,
+       "chain": [
+        "combo",
+        "backslash"
+       ],
+       "stages": [
+        {
+         "clip": "spinning_slash",
+         "rate": 1.1,
+         "aim": [
+          0
+         ],
+         "hit": {
+          "box": [
+           -100,
+           100,
+           70
+          ],
+          "damage": 17
+         },
+         "moves": [
+          {
+           "at": [
+            0.55,
+            1.05
+           ],
+           "to": "player",
+           "speed": 170,
+           "stop": 0
+          }
+         ]
+        }
+       ]
+      },
+      "thrust": {
+       "label": "İleri atılma ve saplama",
+       "range": [
+        110,
+        330
+       ],
+       "weight": 4,
+       "cooldown": 3.5,
+       "chain": [
+        "combo",
+        "kick"
+       ],
+       "stages": [
+        {
+         "clip": "thrust_dash",
+         "rate": 1.0,
+         "aim": [
+          0,
+          0.45
+         ],
+         "hit": {
+          "box": [
+           0,
+           115,
+           62
+          ],
+          "damage": 24,
+          "push": 260
+         },
+         "moves": [
+          {
+           "at": [
+            0.68,
+            1.1
+           ],
+           "to": "player",
+           "speed": 620,
+           "stop": -30
+          }
+         ]
+        }
+       ]
+      },
+      "kick": {
+       "label": "Tekme",
+       "range": [
+        0,
+        70
+       ],
+       "weight": 3,
+       "cooldown": 2,
+       "chain": [
+        "combo",
+        "thrust"
+       ],
+       "stages": [
+        {
+         "clip": "kick",
+         "rate": 1.1,
+         "aim": [
+          0
+         ],
+         "hit": {
+          "box": [
+           0,
+           62,
+           70
+          ],
+          "damage": 14,
+          "push": 420
+         }
+        }
+       ]
+      },
+      "grab": {
+       "label": "Yakalama ve kaldırma",
+       "range": [
+        0,
+        120
+       ],
+       "weight": 2,
+       "cooldown": 11,
+       "stages": [
+        {
+         "clip": "grab",
+         "rate": 1.0,
+         "aim": [
+          0
+         ],
+         "grab": [
+          0,
+          70,
+          80
+         ],
+         "moves": [
+          {
+           "at": [
+            0.5,
+            0.75
+           ],
+           "to": "player",
+           "speed": 260,
+           "stop": 35
+          }
+         ]
+        },
+        {
+         "clip": "grab_impale",
+         "rate": 1.0,
+         "held": true,
+         "damage": 38,
+         "throw": 560
+        }
+       ]
+      },
+      "backslash": {
+       "label": "Geri sıçrayarak kesiş",
+       "range": [
+        0,
+        100
+       ],
+       "weight": 2,
+       "cooldown": 4,
+       "chain": [
+        "thrust"
+       ],
+       "stages": [
+        {
+         "clip": "backward_slash",
+         "rate": 1.05,
+         "aim": [
+          0
+         ],
+         "hit": {
+          "box": [
+           -5,
+           105,
+           85
+          ],
+          "damage": 18
+         },
+         "moves": [
+          {
+           "at": [
+            0.4,
+            0.95
+           ],
+           "to": "back",
+           "speed": 250
+          }
+         ],
+         "lift": [
+          [
+           0.4,
+           0
+          ],
+          [
+           0.66,
+           34
+          ],
+          [
+           0.95,
+           0
+          ]
+         ]
+        }
+       ]
+      },
+      "waterfowl": {
+       "label": "Waterfowl Dance",
+       "range": [
+        0,
+        420
+       ],
+       "weight": 4,
+       "cooldown": 22,
+       "first": 9,
+       "recover": 0.2,
+       "stages": [
+        {
+         "clip": "waterfowl_start",
+         "rate": 0.95,
+         "aim": [
+          0,
+          1.45
+         ]
+        },
+        {
+         "clip": "waterfowl_flurry_1",
+         "rate": 1.0,
+         "aim": [
+          0
+         ],
+         "hit": {
+          "box": [
+           -30,
+           95,
+           125
+          ],
+          "damage": 9,
+          "push": 40
+         },
+         "moves": [
+          {
+           "at": [
+            0,
+            0.9
+           ],
+           "to": "player",
+           "speed": 330,
+           "stop": 10
+          }
+         ]
+        },
+        {
+         "clip": "waterfowl_flurry_2",
+         "rate": 1.0,
+         "aim": [
+          0.12
+         ],
+         "hit": {
+          "box": [
+           -82,
+           82,
+           115
+          ],
+          "damage": 9,
+          "push": 40
+         },
+         "moves": [
+          {
+           "at": [
+            0.18,
+            0.75
+           ],
+           "to": "player",
+           "speed": 300,
+           "stop": 0
+          }
+         ]
+        },
+        {
+         "clip": "waterfowl_flurry_3",
+         "rate": 1.0,
+         "aim": [
+          0.05,
+          0.6
+         ],
+         "hit": {
+          "box": [
+           -35,
+           110,
+           135
+          ],
+          "damage": 12,
+          "push": 60
+         },
+         "hits": {
+          "hit_3": {
+           "box": [
+            -55,
+            120,
+            100
+           ],
+           "damage": 20,
+           "push": 300
+          }
+         },
+         "moves": [
+          {
+           "at": [
+            0.05,
+            0.4
+           ],
+           "to": "player",
+           "speed": 300,
+           "stop": 30
+          },
+          {
+           "at": [
+            0.65,
+            0.94
+           ],
+           "to": "player",
+           "speed": 300,
+           "stop": 30
+          }
+         ]
+        },
+        {
+         "clip": "waterfowl_recover",
+         "rate": 0.85
+        }
+       ]
+      }
+     }
+    },
+    "phase2": {
+     "rig3d": "nalenia_phase2",
+     "hp": 1100,
+     "rest": 0.14,
+     "turnDelay": 0.08,
+     "retreatChance": 0.1,
+     "chainChance": 0.7,
+     "hurtGap": 999,
+     "gait": {
+      "stop": 52,
+      "walk": {
+       "speed": 110,
+       "native": 54
+      },
+      "run": {
+       "speed": 290,
+       "native": 224,
+       "beyond": 150
+      }
+     },
+     "attacks": {
+      "claws": {
+       "label": "Pençe kombosu",
+       "range": [
+        0,
+        140
+       ],
+       "weight": 5,
+       "cooldown": 0,
+       "chain": [
+        "cross",
+        "tail",
+        "leap_over"
+       ],
+       "stages": [
+        {
+         "clip": "claw_combo",
+         "rate": 1.2,
+         "aim": [
+          0,
+          0.6,
+          1.3
+         ],
+         "hit": {
+          "box": [
+           -10,
+           70,
+           88
+          ],
+          "damage": 9,
+          "push": 60
+         },
+         "hits": {
+          "hit_5": {
+           "box": [
+            -20,
+            80,
+            80
+           ],
+           "damage": 18,
+           "push": 300
+          }
+         },
+         "moves": [
+          {
+           "at": [
+            0.2,
+            0.4
+           ],
+           "to": "player",
+           "speed": 230,
+           "stop": 35
+          },
+          {
+           "at": [
+            0.47,
+            0.67
+           ],
+           "to": "player",
+           "speed": 230,
+           "stop": 35
+          },
+          {
+           "at": [
+            0.74,
+            0.94
+           ],
+           "to": "player",
+           "speed": 230,
+           "stop": 35
+          },
+          {
+           "at": [
+            1.0,
+            1.2
+           ],
+           "to": "player",
+           "speed": 230,
+           "stop": 35
+          },
+          {
+           "at": [
+            1.35,
+            1.52
+           ],
+           "to": "player",
+           "speed": 320,
+           "stop": 30
+          }
+         ]
+        }
+       ]
+      },
+      "predator": {
+       "label": "Avcı sıçrayışı",
+       "range": [
+        150,
+        520
+       ],
+       "weight": 5,
+       "cooldown": 4,
+       "chain": [
+        "claws",
+        "cross"
+       ],
+       "stages": [
+        {
+         "clip": "predator_leap",
+         "rate": 1.15,
+         "aim": [
+          0,
+          0.55
+         ],
+         "moves": [
+          {
+           "at": [
+            0.6,
+            1.05
+           ],
+           "to": "player",
+           "speed": 560,
+           "stop": 90
+          }
+         ],
+         "lift": [
+          [
+           0.6,
+           0
+          ],
+          [
+           1.05,
+           105
+          ]
+         ]
+        },
+        {
+         "clip": "predator_impact",
+         "rate": 1.2,
+         "hit": {
+          "box": [
+           -55,
+           75,
+           75
+          ],
+          "damage": 11,
+          "push": 80
+         },
+         "moves": [
+          {
+           "at": [
+            0,
+            0.18
+           ],
+           "to": "player",
+           "speed": 420,
+           "stop": 30
+          }
+         ],
+         "lift": [
+          [
+           0,
+           105
+          ],
+          [
+           0.18,
+           0
+          ]
+         ]
+        }
+       ]
+      },
+      "cross": {
+       "label": "Çapraz pençe",
+       "range": [
+        0,
+        150
+       ],
+       "weight": 4,
+       "cooldown": 2,
+       "chain": [
+        "claws",
+        "tail"
+       ],
+       "stages": [
+        {
+         "clip": "cross_claw",
+         "rate": 1.15,
+         "aim": [
+          0,
+          0.45
+         ],
+         "hit": {
+          "box": [
+           -15,
+           95,
+           90
+          ],
+          "damage": 17,
+          "push": 150
+         },
+         "moves": [
+          {
+           "at": [
+            0.6,
+            0.74
+           ],
+           "to": "player",
+           "speed": 420,
+           "stop": 30
+          },
+          {
+           "at": [
+            0.98,
+            1.12
+           ],
+           "to": "player",
+           "speed": 260,
+           "stop": 30
+          }
+         ]
+        }
+       ]
+      },
+      "leap_over": {
+       "label": "Arkaya geçiş",
+       "range": [
+        0,
+        230
+       ],
+       "weight": 3,
+       "cooldown": 6,
+       "chain": [
+        "tail",
+        "cross",
+        "claws"
+       ],
+       "stages": [
+        {
+         "clip": "leap_over",
+         "rate": 1.1,
+         "aim": [
+          0
+         ],
+         "hit": {
+          "box": [
+           -60,
+           60,
+           150
+          ],
+          "damage": 14
+         },
+         "moves": [
+          {
+           "at": [
+            0.36,
+            1.15
+           ],
+           "to": "past",
+           "speed": 520,
+           "stop": 95
+          }
+         ],
+         "lift": [
+          [
+           0.36,
+           0
+          ],
+          [
+           0.74,
+           120
+          ],
+          [
+           1.15,
+           0
+          ]
+         ],
+         "aimLate": [
+          1.2
+         ]
+        }
+       ]
+      },
+      "tail": {
+       "label": "Kuyruk savurma",
+       "range": [
+        0,
+        100
+       ],
+       "weight": 2,
+       "cooldown": 3,
+       "behind": true,
+       "chain": [
+        "claws"
+       ],
+       "stages": [
+        {
+         "clip": "tail_sweep",
+         "rate": 1.15,
+         "aim": [
+          0
+         ],
+         "hit": {
+          "box": [
+           -95,
+           75,
+           30
+          ],
+          "damage": 15,
+          "push": 380
+         }
+        }
+       ]
+      },
+      "phantom": {
+       "label": "Hayalet kediler",
+       "range": [
+        0,
+        600
+       ],
+       "weight": 3,
+       "cooldown": 17,
+       "first": 6,
+       "stages": [
+        {
+         "clip": "phantom_summon",
+         "rate": 1.25,
+         "aim": [
+          0
+         ]
+        }
+       ]
+      },
+      "wild_dance": {
+       "label": "Wild Dance",
+       "range": [
+        0,
+        480
+       ],
+       "weight": 4,
+       "cooldown": 21,
+       "first": 11,
+       "recover": 0.2,
+       "stages": [
+        {
+         "clip": "wild_dance_start",
+         "rate": 1.1,
+         "aim": [
+          0,
+          0.95
+         ]
+        },
+        {
+         "clip": "wild_dance_flurry_1",
+         "rate": 1.1,
+         "aim": [
+          0,
+          0.5
+         ],
+         "hit": {
+          "box": [
+           -30,
+           80,
+           120
+          ],
+          "damage": 8,
+          "push": 30
+         },
+         "moves": [
+          {
+           "at": [
+            0,
+            0.42
+           ],
+           "to": "player",
+           "speed": 460,
+           "stop": 15
+          },
+          {
+           "at": [
+            0.5,
+            0.9
+           ],
+           "to": "player",
+           "speed": 460,
+           "stop": -55
+          }
+         ]
+        },
+        {
+         "clip": "wild_dance_flurry_2",
+         "rate": 1.15,
+         "aim": [
+          0,
+          0.36,
+          0.72
+         ],
+         "hit": {
+          "box": [
+           -55,
+           70,
+           125
+          ],
+          "damage": 7,
+          "push": 30
+         },
+         "moves": [
+          {
+           "at": [
+            0,
+            0.3
+           ],
+           "to": "player",
+           "speed": 520,
+           "stop": -70
+          },
+          {
+           "at": [
+            0.36,
+            0.66
+           ],
+           "to": "player",
+           "speed": 520,
+           "stop": -70
+          },
+          {
+           "at": [
+            0.72,
+            1.0
+           ],
+           "to": "player",
+           "speed": 520,
+           "stop": -20
+          }
+         ]
+        },
+        {
+         "clip": "wild_dance_flurry_3",
+         "rate": 1.1,
+         "aim": [
+          0,
+          0.6,
+          1.0
+         ],
+         "hit": {
+          "box": [
+           -65,
+           95,
+           120
+          ],
+          "damage": 10,
+          "push": 50
+         },
+         "hits": {
+          "hit_4": {
+           "box": [
+            -100,
+            100,
+            75
+           ],
+           "damage": 19,
+           "push": 340
+          }
+         },
+         "moves": [
+          {
+           "at": [
+            0.1,
+            0.4
+           ],
+           "to": "player",
+           "speed": 400,
+           "stop": 60
+          },
+          {
+           "at": [
+            0.62,
+            0.8
+           ],
+           "to": "player",
+           "speed": 560,
+           "stop": 0
+          },
+          {
+           "at": [
+            1.0,
+            1.2
+           ],
+           "to": "player",
+           "speed": 500,
+           "stop": 20
+          }
+         ]
+        },
+        {
+         "clip": "wild_dance_recover",
+         "rate": 0.95
+        }
+       ]
+      },
+      "rot": {
+       "label": "Çürüme patlaması",
+       "range": [
+        0,
+        420
+       ],
+       "weight": 3,
+       "cooldown": 18,
+       "first": 15,
+       "recover": 0.3,
+       "stages": [
+        {
+         "clip": "rot_burst_jump",
+         "rate": 1.1,
+         "aim": [
+          0,
+          0.7
+         ],
+         "moves": [
+          {
+           "at": [
+            0.7,
+            1.5
+           ],
+           "to": "player",
+           "speed": 360,
+           "stop": 0
+          }
+         ],
+         "lift": [
+          [
+           0.7,
+           0
+          ],
+          [
+           1.2,
+           135
+          ],
+          [
+           1.6,
+           145
+          ]
+         ]
+        },
+        {
+         "clip": "rot_burst_impact",
+         "rate": 1.0,
+         "hit": {
+          "box": [
+           -70,
+           70,
+           60
+          ],
+          "damage": 24,
+          "push": 300
+         },
+         "hits": {
+          "rot_burst": {
+           "box": [
+            -150,
+            150,
+            230
+           ],
+           "damage": 16,
+           "push": 260
+          }
+         },
+         "moves": [],
+         "lift": [
+          [
+           0,
+           145
+          ],
+          [
+           0.6,
+           150
+          ],
+          [
+           0.8,
+           0
+          ]
+         ]
+        },
+        {
+         "clip": "rot_burst_recover",
+         "rate": 1.0
+        }
+       ]
+      }
+     }
+    },
+    "retreat": {
+     "seconds": 0.45,
+     "speed": 140
+    },
+    "transition": {
+     "flash": 0.55
+    },
+    "phantom": {
+     "clip": "cross_claw",
+     "rate": 1.15,
+     "start": 0.3,
+     "distance": 120,
+     "dash": 330,
+     "gap": 0.45,
+     "warn": 0.35,
+     "box": [
+      -15,
+      85,
+      90
+     ],
+     "damage": 13,
+     "alpha": 0.55
+    },
+    "rotZone": {
+     "radius": 105,
+     "height": 16,
+     "seconds": 4.5,
+     "tick": 0.7,
+     "damage": 6
+    }
+   }
+  }
+ }
+}

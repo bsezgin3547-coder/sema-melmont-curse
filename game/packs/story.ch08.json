@@ -3,6 +3,7 @@
  "id": "story.ch08",
  "type": "pack",
  "maps": {
+  "s08.duel": {"name": "İç Kale · Nalenia", "width": 1300, "solid": [[0, 460, 1300, 90]], "slopes": [], "oneWay": [], "grapples": [], "entities": [], "triggers": [], "spawns": {"start": [520, 460], "back": [1130, 460]}, "doors": [{"x": 60, "y": 460, "target": "s08.inner", "spawn": "back"}], "encounter": {"controller": "nalenia", "preset": "nalenia.test", "bossX": 860}, "ambient": "ambient.s08.inner", "music": "music.ch08"},
   "s08.inner": {
    "name": "İç Kale",
    "width": 1300,
@@ -195,8 +196,8 @@
     {"do": "movie", "id": "cine.boss.nalenia"},
     {"do": "say", "node": "l663"},
     {"do": "title", "text": "NALENIA, BLADE OF DAELISH", "sub": "", "seconds": 2},
-    {"do": "spawn", "type": "boss.nalenia", "x": 820, "y": 460, "tag": "nalenia"},
-    {"do": "waitKill", "tag": "nalenia", "label": "Nalenia · savaş"},
+    {"do": "music", "id": "music.boss.nalenia"},
+    {"do": "encounter", "map": "s08.duel", "label": "Nalenia · savaş"},
     {"do": "flag", "set": "boss.nalenia.down", "value": true},
     {"do": "flag", "set": "hidden.soul.nalenia", "value": true},
     {"do": "music", "id": null},

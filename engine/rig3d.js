@@ -9,6 +9,11 @@ export const ready3d = () =>
     (e) => console.warn("3D görüntüleyici yüklenemedi", e),
   ));
 
+// Loads and warms the given rigs before they are needed. Settles even when a model is
+// missing: the game then carries on with its placeholder boxes.
+export const preload3d = (data, ids) =>
+  ready3d().then(() => view && Promise.all(ids.map((id) => view.preload(id, data.rig3d[id]))));
+
 export function play3d(data, actor, name, { hold = true, fade } = {}) {
   const rig = data.rig3d[actor.rig3d],
     clip = rig.clips[name];
