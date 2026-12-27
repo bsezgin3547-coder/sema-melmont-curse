@@ -3,9 +3,9 @@
 Tarih: 27 Aralık 2026 (ortam tarihi). Taban: `main` eb285c8. Branch: `claude/nalenia-complete`.
 
 ## Önce okunacaklar
-- **Model dosyaları depoda yok.** `nalenia_phase1.glb` ve `nalenia_phase2.glb`, yükleyenlerin verdiği CC-BY-4.0 lisansı taşıyor; bu lisans Malenia karakterinin (FromSoftware) haklarını kapsamıyor. Yeniden dağıtım izni doğrulanamadığı için `.gitignore` ile dışarıda tutuldu. Yönetim karar verirse `assets/models/` içine elle kopyalanır.
-- Dosyalar yokken oyun motor kuralı gereği kutu gösterir ve savaş çalışmaya devam eder. Cloudflare canlı testinde gerçek model görmek için dosyaların dağıtıma eklenmesi gerekir.
-- Kullanılırsa gösterilecek atıf: "Malenia (Elden Ring) T-Pose 3D Model", Rafael Nasser; "Malenia (Elden Ring) Furry T-Pose 3D Model", Kira Ortega; Sketchfab, CC-BY-4.0. Değişiklik: sadeleştirme, rig, animasyon, katana eklenmesi.
+- **Model dosyaları artık depoda** (`assets/models/`, yönetim isteğiyle eklendi); `.gitignore` engeli kaldırıldı. CC-BY-4.0, yükleyenlerin verdiği lisanstır ve Malenia karakterinin (FromSoftware) haklarını kapsamaz; yeniden dağıtım hakkı bu yönden doğrulanmadı.
+- Lisans, sahipler, kaynak bağlantıları ve değişiklikler: `assets/models/nalenia_LICENSE.txt`. Bu `.txt` dosyası build çıktısına (`dist/`) kopyalanmaz; dağıtımda atıfın oyunda ya da sitede ayrıca gösterilmesi gerekir.
+- Gösterilecek atıf: "Malenia (Elden Ring) T-Pose 3D Model", Rafael Nasser; "Malenia (Elden Ring) Furry T-Pose 3D Model", Kira Ortega; Sketchfab, CC-BY-4.0. Değişiklik: sadeleştirme, rig, animasyon, katana eklenmesi.
 
 ## Tamamlananlar
 - İki rig (`rig3d.nalenia`), F2 3D model önizlemesi ve model sahnesi. Modeller dövüş başlamadan yüklenip bir kez çizilir; bu sırada girdi kilitli ve "Nalenia yükleniyor" ekranı açık.
@@ -33,6 +33,13 @@ Ortak dosyalar: `game/bosses/index.js`, `editor/panel.js` (birer kayıt), `engin
 - Bundle'daki branch depoya alındı; `main` hâlâ eb285c8 olduğu için merge/rebase gerekmedi, kod değişmedi.
 - Yeniden çalıştırılan (Node 22, model dosyaları olmadan): `npm test` 142 geçti, 1 atlandı (GLB testi); `npm run build` başarılı.
 - Yukarıdaki 143/143 ve tarayıcı sonuçları bundle'ı hazırlayan oturuma aittir; aktarımda yeniden çalıştırılmadı. CI sonucu PR üzerinden izlenir.
+
+## Model ekleme (27 Aralık 2026)
+- `nalenia_phase1.glb` (9.106.464 bayt) ve `nalenia_phase2.glb` (9.188.392 bayt) paketten aynen alındı; yeniden üretilmedi, riglenmedi.
+- rig3d uyumu: klip adları (18 ve 21) ve süreleri (±0,05 sn), anchor'lar, `root` düğümü eşleşiyor.
+- `npm test`: 143/143 geçti, atlanan yok. `npm run build`, `build:dev`, `build:cloudflare` başarılı; iki GLB `dist/` içinde.
+- Chromium (yazılım render'ı, Node 22): iki GLB HTTP 200 ile yüklendi, iki form çizildi; faz geçişi hem F2 düğmesiyle hem boss canı 1'e indirilerek Faz II'ye (1100/1100) ulaştı; sayfa hatası ve konsol uyarısı yok.
+- Savaş mekaniği ve motor koduna dokunulmadı; testte yalnız bir yorum satırı güncellendi.
 
 ## Geçici denge kararları
 Faz I 900 can, Faz II 1100; vuruş başına 14 can yenileme; hasarlar 7–38; `boss.nalenia` ödülü eskisi gibi 100 ruh.

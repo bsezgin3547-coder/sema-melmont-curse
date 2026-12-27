@@ -169,7 +169,7 @@ test("story fight: locked exit, one win after the second death clip, one reward"
   assert.notEqual(current(s)?.do, "encounter");
 });
 
-// The models stay out of the repository until their redistribution is cleared.
+// Skipped only in checkouts without the model files.
 test("local model files match the rigs and fit the hosting limit", { skip: !fs.existsSync("assets/models/nalenia_phase1.glb") }, () => {
   for (const id of ["nalenia_phase1", "nalenia_phase2"]) {
     const rig = data.rig3d[id],
