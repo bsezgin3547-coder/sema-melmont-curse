@@ -129,3 +129,12 @@ Root'un yatay hareketi motor tarafından sabitlenir; "Hız / yol" sütunu savaş
 - Sola dönüş aynalamadır; iki balta görünürde el değiştirir.
 - `turn` arkaya dönük başlayıp öne döner: yön çevrildikten sonra oynatılmalıdır.
 - Üretim betikleri depoya eklenmedi.
+
+## Main eşitlemesi (28 Aralık 2026)
+Bu bölüm yukarıdaki "Taban" ve "Kontroller" bilgilerini günceller.
+
+- Branch git bundle'dan aktarıldı (commit `98f6af8`) ve `main` 14f2dba (Sir Woof #29, Petyr Daelish #30) ile merge edildi.
+- Çakışmalar: `docs/ASSET_SPEC.md` ve `tests/rig3d.test.js`. İki tarafın eklemeleri de korundu.
+- Üç Ölü General GLB'si, lisans metni ve paket bundle'daki blob'larla aynı. GLB'ler `dist/assets/models/` içine de aynen kopyalanıyor. Rig ve animasyonlar yeniden üretilmedi.
+- `npm test` (Node 22.24.0): 149 geçti, 0 kaldı. `npm run build`: başarılı (399 manifest girdisi).
+- Tarayıcı testleri bu eşitlemede yerelde çalıştırılmadı; CI sonucu PR üzerindedir.
