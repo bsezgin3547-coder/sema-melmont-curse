@@ -14,6 +14,7 @@
    "doors": [],
    "grapples": [],
    "triggers": [],
+   "encounter": {"controller": "daelish", "preset": "daelish.test", "bossX": 850},
    "ambient": "ambient.s09.throne",
    "music": "music.ch09",
    "props": [{"x": 1050, "y": 460, "w": 60, "h": 110, "color": "#4a3550", "image": "prop.throne"}]
@@ -358,8 +359,8 @@
    "steps": [
     {"do": "title", "text": "PETYR DAELISH, THE GLUTTONY", "sub": "", "seconds": 2.5},
     {"do": "music", "id": "music.boss.daelish_final"},
-    {"do": "spawn", "type": "boss.daelish_final", "x": 850, "y": 460, "tag": "daelish2"},
-    {"do": "waitKill", "tag": "daelish2", "label": "Petyr Daelish"}
+    {"do": "music", "id": "music.boss.daelish_final"},
+    {"do": "encounter", "map": "s09.throne", "label": "Petyr Daelish"}
    ],
    "next": "s09.choice"
   },

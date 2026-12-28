@@ -2,8 +2,11 @@
   "schemaVersion": 1,
   "aliases": { "sema": "hero" },
   "npcLine": "Şimdilik söyleyecek bir şeyi yok.",
-  "status": { "lacrimosa.test": "tamam", "boss.lacrimosa": "tamam", "plague_doctor.test": "tamam", "boss.plague_doctor": "tamam", "snough.test": "tamam", "boss.snough": "tamam", "nalenia.test": "tamam", "boss.nalenia": "tamam", "rig3d.nalenia": "tamam" },
+  "status": { "daelish.test": "tamam", "daelish.test.first": "tamam", "boss.daelish_final": "tamam", "lacrimosa.test": "tamam", "boss.lacrimosa": "tamam", "plague_doctor.test": "tamam", "boss.plague_doctor": "tamam", "snough.test": "tamam", "boss.snough": "tamam", "nalenia.test": "tamam", "boss.nalenia": "tamam", "rig3d.nalenia": "tamam" },
   "descriptions": {
+    "boss.daelish_final": "Petyr Daelish, üç fazlı final savaşı. Denge değerleri geçicidir.",
+    "daelish.test": "Petyr Daelish deneme salonu (final)",
+    "daelish.test.first": "Petyr Daelish deneme salonu (ilk karşılaşma)",
     "hero": "Sema · oynanabilir kenshi (kılıç, kırbaç, maske, dua)",
     "boss.lacrimosa": "Kalkan ve yakalama elleri, öfke zinciri ve son fazda Avatar savaşı. @boss ile çağrılınca kendi arenasında başlar.",
     "lacrimosa.test": "Lacrimosa arenası",

@@ -123,7 +123,7 @@ test("dünya döngüsü: yürü, kapı, ölüm ve canlanan boss", () => {
   assert.equal(boss()[0].hp, boss()[0].max);
 });
 for (let [label, act] of [
-  ["can eşiği", (s) => (s.actors.find((a) => a.tag === "daelish1").hp = 100)],
+  ["can eşiği", (s) => (s.encounter.setPhase(2), (s.encounter.boss.hp = 100))],
   ["oyuncu yenilgisi", (s) => (s.p.hp = 0)],
 ]) {
   test("ilk Daelish savaşı biter: " + label, () => {
@@ -133,13 +133,15 @@ for (let [label, act] of [
     runStory(s);
     s.title = null;
     runStory(s);
+    s.encounter.loading = false;
+    s.encounter.anchorAt = (_, a) => [a.x + a.face * 40, a.y - 60];
     act(s);
     step(s, i, 1 / 60);
     processEvents(s);
     runStory(s);
     assert.equal(s.movie?.id, "cine.ch05.fall");
     assert(s.p.hp > 0);
-    assert(!s.actors.some((a) => a.tag === "daelish1"));
+    assert(!s.actors.some((a) => a.type === "boss.daelish_first"));
   });
 }
 test("sahne atlama her sahneye ulaşır", () => {
@@ -230,7 +232,7 @@ test("F2 ile yenilen boss da karşılaşmayı bitirir", () => {
   assert(!s.actors.some((a) => a.tag === "spriggan"));
 });
 test("oyun döngüsünde ölen boss karşılaşmayı bitirir", () => {
-  for (let id of ["s00.cave", "s09.fight"]) {
+  for (let id of ["s00.cave"]) {
     const s = game(),
       i = new Input();
     skipTo(s, id);

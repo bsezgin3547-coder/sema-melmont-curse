@@ -60,6 +60,7 @@
    "doors": [],
    "grapples": [],
    "triggers": [],
+   "encounter": {"controller": "daelish", "preset": "daelish.test.first"},
    "ambient": "ambient.s05.throne",
    "music": "music.throne",
    "props": [{"x": 1050, "y": 460, "w": 60, "h": 110, "color": "#4a3550", "image": "prop.throne"}]
@@ -578,13 +579,8 @@
    "steps": [
     {"do": "title", "text": "PETYR DAELISH, THE GLUTTONY", "sub": "", "seconds": 2.5},
     {"do": "music", "id": "music.boss.daelish_first"},
-    {"do": "spawn", "type": "boss.daelish_first", "x": 800, "y": 460, "tag": "daelish1"},
-    {
-     "do": "waitKill",
-     "tag": "daelish1",
-     "label": "Petyr Daelish",
-     "until": {"below": "$daelishThreshold", "playerDown": true}
-    },
+    {"do": "music", "id": "music.boss.daelish_first"},
+    {"do": "encounter", "map": "s05.throne", "label": "Petyr Daelish"},
     {"do": "movie", "id": "cine.ch05.fall"},
     {"do": "say", "node": "l546"},
     {"do": "music", "id": ""},

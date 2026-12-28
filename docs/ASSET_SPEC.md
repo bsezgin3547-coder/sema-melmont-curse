@@ -147,6 +147,8 @@ Kabul: Melmont birleşik verisi eskisiyle aynıdır; iki oyunun kaydı ayrıdır
 
 Lacrimosa denetleyicisinde `encounter.preset` ortak ayarların alındığı arena kimliğidir. Yerel alanlar bu değerleri geçersiz kılar. `phase3Ratio` son fazın HP oranı, `avatarCount` pozitif tam sayı, `avatarHP` her Avatarın canıdır. `finish: "avatars"` son Avatarın ölüm klibi bittiğinde zafer verir. `finish: "boss"` aynı anda ana gövdenin hasar kilidini açar ve son vuruşu bekler.
 
+Daelish denetleyicisi (`encounter.controller: "daelish"`) de `encounter.preset` kullanır; ayarlar `game/packs/daelish-arena.json` içindedir ve ön ayar zinciri özyinelemeli çözülür. Hikâye haritaları `encounter.boss` yazmaz, tip kimliği ön ayardan gelir. `actor` savaşan boss tipidir, `mode: "first"` savaşı faz II eşiğinde (`endBelow`) veya Sema yenildiğinde ödülsüz bitirir, `souls` kullanılabilen ruh yeteneklerini sınırlar.
+
 ## Canlı 3D karakterler (`rig3d`)
 
 Paket bölümü `rig3d`, kimlik başına bir karakter; örnek `game/packs/rig3d.plague_doctor.json`. Varlık türü `rig3d: "<kimlik>"` ile bağlanır. `silent: true` olan NPC `dialogue` istemez.
