@@ -137,4 +137,5 @@ Bu bölüm yukarıdaki "Taban" ve "Kontroller" bilgilerini günceller.
 - Çakışmalar: `docs/ASSET_SPEC.md` ve `tests/rig3d.test.js`. İki tarafın eklemeleri de korundu.
 - Üç Ölü General GLB'si, lisans metni ve paket bundle'daki blob'larla aynı. GLB'ler `dist/assets/models/` içine de aynen kopyalanıyor. Rig ve animasyonlar yeniden üretilmedi.
 - `npm test` (Node 22.24.0): 149 geçti, 0 kaldı. `npm run build`: başarılı (399 manifest girdisi).
-- Tarayıcı testleri bu eşitlemede yerelde çalıştırılmadı; CI sonucu PR üzerindedir.
+- Tarayıcı testleri bu eşitlemede yerelde çalıştırılmadı.
+- PR: #32. CI `verify` (f262e1e): **başarılı** — `npm test`, `build`, `build:dev` ve tarayıcı akışları (`tests/browser.py` dahil). Yukarıda 27 Aralık için kaydedilen `browser.py` zaman aşımı CI'da görülmedi.
