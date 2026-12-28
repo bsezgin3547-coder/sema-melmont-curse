@@ -1,0 +1,652 @@
+{
+ "schemaVersion": 1,
+ "id": "daelish-arena",
+ "type": "pack",
+ "maps": {
+  "daelish.test": {
+   "name": "Petyr Daelish · Deneme salonu (final)",
+   "width": 1100,
+   "solid": [[0, 460, 1100, 100]],
+   "oneWay": [],
+   "slopes": [],
+   "grapples": [],
+   "entities": [],
+   "triggers": [],
+   "spawns": {"start": [380, 460]},
+   "doors": [{"x": 40, "y": 460, "target": "village", "spawn": "start"}],
+   "encounter": {
+    "controller": "daelish",
+    "boss": "boss.daelish_final",
+    "mode": "final",
+    "name": "Petyr Daelish",
+    "rig3d": "petyr_daelish",
+    "rigs": [],
+    "hp": 2200,
+    "thresholds": [0.6, 0.2],
+    "endBelow": "$daelishThreshold",
+    "bossX": 780,
+    "zoom": 1.45,
+    "size": 1,
+    "body": [46, 106],
+    "margin": 70,
+    "seed": 11,
+    "hitGap": 0.15,
+    "push": 150,
+    "vulnerable": 1.4,
+    "fury": 1.18,
+    "turnDelay": 0.25,
+    "tauntAfter": 14,
+    "barkSeconds": 3.2,
+    "rest": [0.75, 0.6, 0.35],
+    "chainChance": [0.3, 0.4, 0.55],
+    "entry": {"clip": "intro", "rate": 1.3},
+    "transitions": {
+     "2": {"clip": "phase_transition", "rate": 1.4, "bark": "hunger", "shake": 12},
+     "3": {"clip": "enrage", "rate": 1.0, "bark": "why", "shake": 16}
+    },
+    "gait": [
+     {
+      "idle": "combat_idle",
+      "stop": 62,
+      "walk": {"clip": "walk", "speed": 55, "native": 25},
+      "run": {"clip": "run", "speed": 170, "native": 120, "beyond": 230}
+     },
+     {
+      "idle": "combat_idle",
+      "stop": 62,
+      "walk": {"clip": "walk", "speed": 70, "native": 25},
+      "run": {"clip": "run", "speed": 200, "native": 120, "beyond": 210}
+     },
+     {
+      "idle": "enraged_idle",
+      "stop": 62,
+      "walk": {"clip": "run", "speed": 130, "native": 120},
+      "run": {"clip": "enraged_run", "speed": 260, "native": 220, "beyond": 220}
+     }
+    ],
+    "souls": ["doctor", "witches", "general", "lacrimosa", "snough", "woof", "nalenia"],
+    "barks": {
+     "start": {
+      "textTr": "Bunca yolu kendi iradenle geldiğini mi sanıyorsun?",
+      "textJa": "ここまで自分の意志で来たと思っているの？",
+      "audio": "vo.daelish.start"
+     },
+     "taunt": {"textTr": "Eskiden daha dikkatliydin, Onee-san.", "textJa": "前はもっと用心深かったよね、お姉さん。", "audio": "vo.daelish.taunt"},
+     "power": {"textTr": "Bu gücü hatırlıyor musun? Onu bana sen verdin.", "textJa": "この力を覚えてる？あなたがくれたんだよ。", "audio": "vo.daelish.power"},
+     "hunger": {"textTr": "Biraz daha... Henüz doymadım.", "textJa": "もう少し…まだ満たされていない。", "audio": "vo.daelish.hunger"},
+     "why": {"textTr": "Neden hâlâ bana karşı koyuyorsun?!", "textJa": "どうしてまだ私に逆らうの！", "audio": "vo.daelish.why"},
+     "ultimate": {"textTr": "Her şey... BENİM OLACAK!", "textJa": "すべて…私のものになる！", "audio": "vo.daelish.ultimate"},
+     "defeat": {"textTr": "Onee-san...?", "textJa": "お姉さん…？", "audio": "vo.daelish.defeat"}
+    },
+    "moves": {
+     "triple": {
+      "label": "Üçlü kılıç",
+      "range": [0, 160],
+      "weight": 5,
+      "cooldown": 1,
+      "phases": [1, 2, 3],
+      "stages": [
+       {
+        "clip": "weapon_triple_combo",
+        "rate": 1.15,
+        "aim": [0, 0.8, 1.35],
+        "hits": {
+         "impact": {"box": [-10, 82, 100], "damage": 13},
+         "impact_2": {"box": [-10, 88, 100], "damage": 13},
+         "impact_3": {"box": [-10, 80, 100], "damage": 22, "push": 240, "shake": 6}
+        },
+        "moves": [
+         {"at": [0.44, 0.62], "speed": 240, "stop": 48},
+         {"at": [0.95, 1.12], "speed": 240, "stop": 48},
+         {"at": [1.55, 1.8], "speed": 300, "stop": 48}
+        ]
+       }
+      ],
+      "chain": ["kick", "cross"]
+     },
+     "flail": {
+      "label": "Uzun menzilli gürz",
+      "range": [90, 260],
+      "weight": 4,
+      "cooldown": 3,
+      "phases": [1, 2, 3],
+      "stages": [
+       {
+        "clip": "weapon_ground_slam",
+        "rate": 1.0,
+        "aim": [0, 0.6],
+        "hits": {"impact": {"box": [20, 230, 70], "damage": 26, "push": 220, "shake": 9}},
+        "cast": {"impact": [{"type": "chain", "at": "boss", "dx": 125, "w": 210, "h": 40, "life": 0.35, "damage": 0}]}
+       }
+      ],
+      "chain": ["thrust"]
+     },
+     "cross": {
+      "label": "Çapraz kombo",
+      "range": [0, 150],
+      "weight": 4,
+      "cooldown": 2,
+      "phases": [1, 2, 3],
+      "stages": [
+       {
+        "clip": "weapon_double_combo",
+        "rate": 1.1,
+        "aim": [0, 0.95],
+        "hits": {"impact": {"box": [-20, 80, 100], "damage": 15}, "impact_2": {"box": [-75, 70, 100], "damage": 20, "push": 200}},
+        "moves": [{"at": [0.38, 0.54], "speed": 240, "stop": 48}, {"at": [1.1, 1.38], "speed": 260, "stop": 48}]
+       }
+      ],
+      "chain": ["kick", "triple"]
+     },
+     "thrust": {
+      "label": "İleri saplama",
+      "range": [120, 300],
+      "weight": 4,
+      "cooldown": 3,
+      "phases": [1, 2, 3],
+      "stages": [
+       {
+        "clip": "weapon_thrust",
+        "aim": [0, 0.45],
+        "hits": {"impact": {"box": [0, 84, 80], "damage": 22, "push": 260}},
+        "moves": [{"at": [0.55, 0.76], "speed": 560, "stop": 30}]
+       }
+      ],
+      "chain": ["triple"]
+     },
+     "dash": {
+      "label": "Atılma saldırısı",
+      "range": [190, 520],
+      "weight": 4,
+      "cooldown": 5,
+      "phases": [1, 2, 3],
+      "stages": [
+       {
+        "clip": "weapon_dash_attack",
+        "aim": [0, 0.45],
+        "hits": {"impact": {"box": [-10, 84, 90], "damage": 24, "push": 240, "shake": 6}},
+        "moves": [{"at": [0.6, 1.08], "speed": 720, "stop": 45}]
+       }
+      ],
+      "chain": ["cross"]
+     },
+     "slam": {
+      "label": "Yere darbe ve şok dalgası",
+      "range": [0, 200],
+      "weight": 3,
+      "cooldown": 6,
+      "phases": [1, 2, 3],
+      "stages": [
+       {
+        "clip": "weapon_overhead_slam",
+        "aim": [0, 0.6],
+        "hits": {"impact": {"box": [0, 70, 90], "damage": 28, "push": 230, "shake": 12}},
+        "cast": {
+         "impact": [
+          {"type": "wave", "at": "boss", "dx": 110, "speed": 330, "w": 44, "h": 30, "life": 1.1, "damage": 16},
+          {"type": "wave", "at": "boss", "dx": -60, "speed": -330, "w": 44, "h": 30, "life": 1.1, "damage": 16}
+         ]
+        }
+       }
+      ],
+      "recover": 1.0
+     },
+     "kick": {
+      "label": "Tekme",
+      "range": [0, 70],
+      "weight": 3,
+      "cooldown": 2.5,
+      "phases": [1, 2, 3],
+      "stages": [{"clip": "kick", "rate": 1.1, "aim": [0], "hits": {"impact": {"box": [0, 52, 70], "damage": 14, "push": 360}}}],
+      "chain": ["thrust", "flail"]
+     },
+     "counter": {
+      "label": "Alaylı karşılama",
+      "range": [0, 120],
+      "weight": 2,
+      "cooldown": 8,
+      "phases": [1, 2],
+      "stages": [
+       {"clip": "combat_idle", "seconds": 0.8, "aim": [0]},
+       {
+        "clip": "gauntlet_punch",
+        "rate": 1.0,
+        "aim": [0],
+        "hits": {"impact": {"box": [0, 58, 100], "damage": 20, "push": 320}},
+        "moves": [{"at": [0.3, 0.6], "speed": 260, "stop": 40}]
+       }
+      ],
+      "bark": "taunt",
+      "recover": 0.9
+     },
+     "grab": {
+      "label": "Yakalama, ezme ve fırlatma",
+      "range": [0, 90],
+      "weight": 3,
+      "cooldown": 8,
+      "phases": [1, 2, 3],
+      "stages": [
+       {"clip": "grab_start", "aim": [0, 0.5], "grab": [0, 58, 100], "moves": [{"at": [0.55, 0.88], "speed": 240, "stop": 38}]},
+       {
+        "clip": "grab_crush",
+        "held": true,
+        "hits": {"impact": {"damage": 14, "shake": 8}, "impact_2": {"damage": 16, "shake": 10}}
+       },
+       {"clip": "grab_throw", "held": true, "throwAt": "release", "throw": 330}
+      ],
+      "recover": 0.9
+     },
+     "wave": {
+      "label": "Karanlık dalga",
+      "range": [130, 600],
+      "weight": 3,
+      "cooldown": 5,
+      "phases": [1, 2, 3],
+      "stages": [
+       {
+        "clip": "dark_wave_cast",
+        "aim": [0, 0.66],
+        "cast": {"release": [{"type": "wave", "at": "boss", "dx": 60, "speed": 360, "w": 58, "h": 44, "life": 2.6, "damage": 18}]}
+       }
+      ]
+     },
+     "teleport": {
+      "label": "Arkaya ışınlanma",
+      "range": [0, 900],
+      "weight": 3,
+      "cooldown": 9,
+      "phases": [2, 3],
+      "stages": [
+       {"clip": "teleport_out", "untouchable": true},
+       {"clip": "teleport_in", "untouchable": true, "warp": "behind", "gap": 105},
+       {
+        "clip": "weapon_slash_horizontal",
+        "rate": 0.95,
+        "aim": [0],
+        "hits": {"impact": {"box": [-10, 86, 100], "damage": 24, "push": 240, "shake": 6}},
+        "moves": [{"at": [0.42, 0.66], "speed": 220, "stop": 60}]
+       }
+      ],
+      "chain": ["triple", "cross"]
+     },
+     "drain": {
+      "label": "Ruh emme",
+      "range": [60, 330],
+      "weight": 3,
+      "cooldown": 14,
+      "phases": [2, 3],
+      "stages": [
+       {"clip": "soul_drain_start", "aim": [0, 0.5]},
+       {
+        "clip": "soul_drain_loop",
+        "seconds": 3.0,
+        "open": true,
+        "drain": {"pull": 120, "reach": 75, "height": 110, "damage": 6, "heal": 18, "tick": 0.4, "interrupt": 110}
+       },
+       {"clip": "soul_drain_end"}
+      ],
+      "bark": "hunger",
+      "first": 3
+     },
+     "burst": {
+      "label": "Karanlık patlama",
+      "range": [0, 190],
+      "weight": 3,
+      "cooldown": 9,
+      "phases": [2, 3],
+      "stages": [
+       {
+        "clip": "dark_explosion",
+        "cast": {
+         "cast": [
+          {
+           "type": "nova",
+           "at": "boss",
+           "radius": 150,
+           "h": 130,
+           "w": 300,
+           "warn": 0.75,
+           "life": 0.3,
+           "damage": 34,
+           "push": 380,
+           "shake": 14
+          }
+         ]
+        }
+       }
+      ],
+      "recover": 1.1
+     },
+     "orbs": {
+      "label": "Enerji küreleri",
+      "range": [150, 700],
+      "weight": 3,
+      "cooldown": 7,
+      "phases": [2, 3],
+      "stages": [
+       {
+        "clip": "dark_projectile_barrage",
+        "aim": [0],
+        "cast": {
+         "release": [{"type": "orb", "at": "anchor", "anchor": "cast_origin", "speed": 300, "w": 24, "h": 24, "life": 3, "damage": 14}],
+         "release_2": [{"type": "orb", "at": "anchor", "anchor": "cast_origin", "speed": 300, "w": 24, "h": 24, "life": 3, "damage": 14}],
+         "release_3": [{"type": "orb", "at": "anchor", "anchor": "cast_origin", "speed": 300, "w": 24, "h": 24, "life": 3, "damage": 14}],
+         "release_4": [{"type": "orb", "at": "anchor", "anchor": "cast_origin", "speed": 300, "w": 24, "h": 24, "life": 3, "damage": 14}]
+        }
+       }
+      ]
+     },
+     "columns": {
+      "label": "Havalanma ve enerji sütunları",
+      "range": [0, 900],
+      "weight": 2,
+      "cooldown": 16,
+      "phases": [2, 3],
+      "stages": [
+       {"clip": "levitate_start", "lift": [[0, 0], [0.55, 0], [1.6, 70]]},
+       {
+        "clip": "levitate_cast",
+        "lift": [[0, 70]],
+        "aim": [0],
+        "cast": {
+         "cast": [{"type": "column", "at": "player", "w": 60, "h": 260, "warn": 0.9, "life": 0.35, "damage": 24}],
+         "release": [{"type": "column", "at": "arena", "count": 4, "every": 0.3, "w": 60, "h": 260, "warn": 0.9, "life": 0.35, "damage": 24}]
+        }
+       },
+       {"clip": "levitate_land", "lift": [[0, 70], [0.6, 0]], "open": true}
+      ],
+      "recover": 1.0,
+      "first": 8
+     },
+     "fog": {
+      "label": "Doktor · zehirli sis",
+      "range": [60, 700],
+      "weight": 2,
+      "cooldown": 16,
+      "phases": [2, 3],
+      "stages": [
+       {
+        "clip": "dark_ground_eruption",
+        "rate": 1.15,
+        "aim": [0],
+        "cast": {"cast": [{"type": "fog", "at": "player", "w": 170, "h": 60, "warn": 0.8, "life": 4.0, "damage": 6, "tick": 0.6}]}
+       }
+      ],
+      "soul": "doctor",
+      "bark": "power",
+      "first": 6
+     },
+     "needles": {
+      "label": "Cadılar · büyülü iğne",
+      "range": [60, 900],
+      "weight": 2,
+      "cooldown": 11,
+      "phases": [2, 3],
+      "stages": [
+       {
+        "clip": "dark_projectile_cast",
+        "aim": [0],
+        "cast": {
+         "release": [
+          {
+           "type": "needle",
+           "at": "player",
+           "count": 3,
+           "every": 0.55,
+           "w": 24,
+           "h": 220,
+           "warn": 0.75,
+           "life": 0.22,
+           "damage": 17
+          }
+         ]
+        }
+       }
+      ],
+      "soul": "witches",
+      "bark": "power",
+      "first": 2
+     },
+     "axes": {
+      "label": "General · hayalet baltalar",
+      "range": [90, 900],
+      "weight": 2,
+      "cooldown": 13,
+      "phases": [2, 3],
+      "stages": [
+       {
+        "clip": "summon_cast",
+        "rate": 1.2,
+        "aim": [0],
+        "cast": {
+         "cast": [
+          {
+           "type": "axe",
+           "at": "boss",
+           "dx": -40,
+           "lift": 6,
+           "speed": 310,
+           "count": 3,
+           "every": 0.75,
+           "w": 30,
+           "h": 42,
+           "warn": 0.6,
+           "life": 4,
+           "damage": 16
+          }
+         ]
+        }
+       }
+      ],
+      "soul": "general",
+      "bark": "power",
+      "first": 5
+     },
+     "hands": {
+      "label": "Lacrimosa · hayalet eller",
+      "range": [0, 900],
+      "weight": 2,
+      "cooldown": 14,
+      "phases": [2, 3],
+      "stages": [
+       {
+        "clip": "summon_cast",
+        "rate": 1.2,
+        "aim": [0],
+        "cast": {
+         "cast": [
+          {
+           "type": "hand",
+           "at": "player",
+           "count": 3,
+           "every": 0.8,
+           "w": 86,
+           "h": 90,
+           "warn": 0.75,
+           "life": 0.35,
+           "damage": 22,
+           "shake": 6
+          }
+         ]
+        }
+       }
+      ],
+      "soul": "lacrimosa",
+      "bark": "power",
+      "first": 9
+     },
+     "sky": {
+      "label": "Snough · göksel infaz",
+      "range": [0, 900],
+      "weight": 2,
+      "cooldown": 15,
+      "phases": [2, 3],
+      "stages": [
+       {
+        "clip": "dark_ground_eruption",
+        "rate": 1.1,
+        "aim": [0],
+        "cast": {"cast": [{"type": "sky", "at": "player", "w": 64, "h": 300, "warn": 1.0, "life": 0.25, "damage": 34, "shake": 14}]}
+       }
+      ],
+      "soul": "snough",
+      "bark": "power",
+      "recover": 0.9
+     },
+     "wolves": {
+      "label": "Woof · hayalet kurtlar",
+      "range": [90, 900],
+      "weight": 2,
+      "cooldown": 13,
+      "phases": [2, 3],
+      "stages": [
+       {
+        "clip": "dark_wave_cast",
+        "aim": [0],
+        "cast": {
+         "release": [
+          {
+           "type": "wolf",
+           "at": "sides",
+           "count": 2,
+           "every": 1.1,
+           "speed": 400,
+           "w": 68,
+           "h": 42,
+           "warn": 0.65,
+           "life": 3.5,
+           "damage": 18
+          }
+         ]
+        }
+       }
+      ],
+      "soul": "woof",
+      "bark": "power"
+     },
+     "crescents": {
+      "label": "Nalenia · hilal kesikleri",
+      "range": [100, 700],
+      "weight": 2,
+      "cooldown": 11,
+      "phases": [2, 3],
+      "stages": [
+       {
+        "clip": "weapon_triple_combo",
+        "rate": 1.15,
+        "aim": [0, 0.85, 1.4],
+        "cast": {
+         "impact": [{"type": "crescent", "at": "boss", "dx": 60, "lift": 4, "speed": 430, "w": 26, "h": 46, "life": 2, "damage": 13}],
+         "impact_2": [{"type": "crescent", "at": "boss", "dx": 60, "lift": 4, "speed": 430, "w": 26, "h": 46, "life": 2, "damage": 13}],
+         "impact_3": [{"type": "crescent", "at": "boss", "dx": 60, "lift": 4, "speed": 430, "w": 26, "h": 46, "life": 2, "damage": 13}]
+        }
+       }
+      ],
+      "soul": "nalenia",
+      "bark": "power"
+     },
+     "frenzy": {
+      "label": "Öfke kombosu",
+      "range": [0, 230],
+      "weight": 5,
+      "cooldown": 6,
+      "phases": [3],
+      "stages": [
+       {
+        "clip": "enraged_combo",
+        "aim": [0, 0.6, 1.1, 1.6],
+        "hits": {
+         "impact": {"box": [-10, 86, 100], "damage": 14},
+         "impact_2": {"box": [-10, 82, 100], "damage": 14},
+         "impact_3": {"box": [-10, 80, 130], "damage": 16},
+         "impact_4": {"box": [-60, 95, 90], "damage": 28, "push": 300, "shake": 12}
+        },
+        "moves": [
+         {"at": [0.3, 0.46], "speed": 300, "stop": 48},
+         {"at": [0.75, 0.92], "speed": 300, "stop": 48},
+         {"at": [1.45, 2.1], "speed": 420, "stop": 48}
+        ]
+       }
+      ],
+      "recover": 0.9
+     },
+     "ultimate": {
+      "label": "Sonsuz Açlık",
+      "range": [0, 900],
+      "weight": 0,
+      "cooldown": 40,
+      "phases": [3],
+      "stages": [
+       {"clip": "levitate_start", "rate": 0.8, "seconds": 2.0, "warp": "center", "lift": [[0, 0], [0.7, 0], [2.0, 85]]},
+       {
+        "clip": "levitate_idle",
+        "seconds": 4.0,
+        "lift": [[0, 85]],
+        "every": [
+         [
+          0.8,
+          [
+           {"type": "column", "at": "player", "w": 64, "h": 280, "warn": 0.8, "life": 0.3, "damage": 22},
+           {"type": "column", "at": "arena", "count": 3, "every": 0.1, "w": 64, "h": 280, "warn": 0.8, "life": 0.3, "damage": 22}
+          ]
+         ]
+        ]
+       },
+       {
+        "clip": "ultimate_charge",
+        "rate": 1.15,
+        "seconds": 3.0,
+        "lift": [[0, 85]],
+        "pull": 130,
+        "start": [
+         {
+          "type": "nova",
+          "at": "boss",
+          "radius": 185,
+          "h": 170,
+          "w": 370,
+          "delay": 2.0,
+          "warn": 1.77,
+          "life": 0.4,
+          "damage": 70,
+          "push": 420,
+          "shake": 18
+         }
+        ]
+       },
+       {"clip": "ultimate_release", "rate": 0.6, "seconds": 1.0, "lift": [[0, 85], [0.6, 70]]},
+       {"clip": "levitate_land", "seconds": 1.5, "lift": [[0, 70], [0.6, 0]], "open": true},
+       {"clip": "ultimate_recovery", "seconds": 2.5, "open": true}
+      ],
+      "bark": "ultimate",
+      "recover": 1.0,
+      "first": 4,
+      "ultimate": true
+     }
+    }
+   }
+  },
+  "daelish.test.first": {
+   "name": "Petyr Daelish · Deneme salonu (ilk karşılaşma)",
+   "width": 1100,
+   "solid": [[0, 460, 1100, 100]],
+   "oneWay": [],
+   "slopes": [],
+   "grapples": [],
+   "entities": [],
+   "triggers": [],
+   "spawns": {"start": [380, 460]},
+   "doors": [{"x": 40, "y": 460, "target": "village", "spawn": "start"}],
+   "encounter": {
+    "controller": "daelish",
+    "preset": "daelish.test",
+    "actor": "boss.daelish_first",
+    "mode": "first",
+    "hp": 1400,
+    "bossX": 820,
+    "souls": ["doctor", "witches", "general", "lacrimosa"],
+    "entry": {"clip": "helmet_equip", "rate": 1.3}
+   }
+  }
+ }
+}
