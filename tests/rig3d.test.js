@@ -133,3 +133,41 @@ test("Dead General: release and impact events fire once; bare-hand clips hide th
   assert.deepEqual(run(a, 4), ["impact_1", "impact_2", "impact_3", "impact_4"]);
   assert.deepEqual(hidden3d(r, { hidden3d: ["weapon_left"] }, "idle"), ["weapon_left"]);
 });
+
+test("Sir Woof: 40 distinct clips, anchors, attack events, sword under the head bone", () => {
+  const woof = data.rig3d.sir_woof;
+  const file = fs.readFileSync(woof.model);
+  const json = JSON.parse(file.subarray(20, 20 + file.readUInt32LE(12)));
+  const names = json.animations.map((a) => a.name).sort();
+  assert.equal(names.length, 40);
+  assert.deepEqual(Object.keys(woof.clips).sort(), names);
+  assert.ok(file.length < 25 * 1024 * 1024);
+  assert.equal(json.asset.extras.sources.length, 2);
+  const index = Object.fromEntries(json.nodes.map((n, i) => [n.name, i]));
+  for (const name of Object.values(woof.anchors)) assert.ok(name in index, name);
+  const child = (parent, name) => json.nodes[index[parent]].children.includes(index[name]);
+  assert.ok(child("head_bone", "weapon") && child("weapon", "sword"));
+  // no clip is a renamed copy of another: compare the animation data itself
+  const bytes = (a) => {
+    const acc = json.accessors[a.output],
+      view = json.bufferViews[acc.bufferView],
+      start = 28 + file.readUInt32LE(12) + view.byteOffset;
+    return file.subarray(start, start + view.byteLength);
+  };
+  const prints = json.animations.map((a) => Buffer.concat(a.samplers.map(bytes)).toString("base64"));
+  assert.equal(new Set(prints).size, 40);
+  for (const [name, clip] of Object.entries(woof.clips)) {
+    if (!/^(sword_|berserk_)|_swipe$|_slash$/.test(name)) continue;
+    const ids = clip.events.map((e) => e.id);
+    for (const need of ["windup", "slash_start", "slash_end", "recovery"]) assert.ok(ids.includes(need), name + " " + need);
+    assert.ok(ids.some((id) => id.startsWith("impact")), name + " impact");
+  }
+  const a = { rig3d: "sir_woof", x: 0, y: 0, vx: 0, face: 1 };
+  play3d(data, a, "sword_slash_horizontal");
+  assert.deepEqual(run(a, 2), ["windup", "slash_start", "impact", "slash_end", "recovery"]);
+  assert.equal(a.anim3d.name, "idle");
+  play3d(data, a, "death");
+  run(a, 8);
+  assert.equal(a.anim3d.name, "death");
+  assert.ok(data.maps["rig3d.sir_woof"].entities.some(([type]) => data.types[type].rig3d === "sir_woof"));
+});

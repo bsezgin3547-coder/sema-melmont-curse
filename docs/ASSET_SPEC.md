@@ -182,3 +182,5 @@ Model her zaman sağa bakacak biçimde tanımlanır; sola dönüş 2D rigler gib
 | `clips.<ad>.moveSpeed`, `travel` | bilgi: döngünün kaymasız yürüme hızı (m/s); tek seferlik klibin tasarlanan yer değiştirmesi (m). Motor kullanmaz |
 
 Kabul: `tests/rig3d.test.js` (parça düğümleri skin'siz ayrı mesh; silahsız klipte gizli; release eventleri bir kez).
+
+Sir Woof (`game/packs/rig3d.sir_woof.json`) olay dosyasından değil `python3 tools/sir-woof/export.py <kurt.glb> <kilic.glb>` ile üretilir (numpy, scipy, Pillow). Komut GLB'yi ve paketi yeniden yazar; elle değiştirilen kamera/görünüm ayarları korunur, klipler ve test sahnesi yenilenir.
