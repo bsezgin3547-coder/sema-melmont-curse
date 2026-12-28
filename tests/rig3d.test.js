@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { play3d, advance3d, poses } from "../engine/rig3d.js";
+import { play3d, advance3d, poses, hidden3d } from "../engine/rig3d.js";
 import { world, step } from "../engine/world.js";
 import { validate } from "../engine/validate.js";
 import data from "./data.js";
@@ -94,6 +94,44 @@ test("Snough: GLB holds the 23 clips and anchors; repeated events stay unique; d
   assert.deepEqual(run(a, 5), ["weapon_drop", "knee_impact", "body_impact", "death_complete"]);
   assert.equal(poses(snough, a.anim3d).at(0).time, snough.clips.death.duration);
   assert.ok(data.maps["rig3d.snough"].entities.some(([type]) => data.types[type].rig3d === "snough"));
+});
+
+const glbJson = (path) => {
+  const file = fs.readFileSync(path);
+  return { size: file.length, json: JSON.parse(file.subarray(20, 20 + file.readUInt32LE(12))) };
+};
+
+test("Dead General: GLBs match the rig, stay under 25 MiB and keep both axes separate", () => {
+  for (const id of ["dead_general", "dead_general_axe_left", "dead_general_axe_right"]) {
+    const r = data.rig3d[id],
+      { size, json } = glbJson(r.model);
+    assert.ok(size < 25 * 1024 * 1024, id);
+    assert.deepEqual(json.animations.map((a) => a.name).sort(), Object.keys(r.clips).sort(), id);
+    const nodes = new Set(json.nodes.map((n) => n.name));
+    for (const name of Object.values(r.anchors)) assert.ok(nodes.has(name), id + " " + name);
+    for (const a of json.animations) {
+      const end = Math.max(...a.samplers.map((s) => json.accessors[s.input].max[0]));
+      assert.ok(Math.abs(end - r.clips[a.name].duration) < 0.001, id + " " + a.name);
+    }
+  }
+  const { json } = glbJson(data.rig3d.dead_general.model);
+  for (const name of data.rig3d.dead_general.parts) {
+    const node = json.nodes.find((n) => n.name === name);
+    assert.ok(node.mesh !== undefined && node.skin === undefined, name);
+  }
+});
+
+test("Dead General: release and impact events fire once; bare-hand clips hide the axes", () => {
+  const r = data.rig3d.dead_general,
+    a = { rig3d: "dead_general", x: 0, y: 0, vx: 0, face: 1 };
+  play3d(data, a, "phase2_transition");
+  const seen = run(a, 4);
+  assert.deepEqual(seen.filter((e) => e.startsWith("release_")), ["release_left", "release_right"]);
+  assert.equal(a.anim3d.name, "unarmed_idle");
+  assert.deepEqual(hidden3d(r, a, a.anim3d.name), r.parts);
+  play3d(data, a, "axe_four_hit_combo");
+  assert.deepEqual(run(a, 4), ["impact_1", "impact_2", "impact_3", "impact_4"]);
+  assert.deepEqual(hidden3d(r, { hidden3d: ["weapon_left"] }, "idle"), ["weapon_left"]);
 });
 
 test("Sir Woof: 40 distinct clips, anchors, attack events, sword under the head bone", () => {

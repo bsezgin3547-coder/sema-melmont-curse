@@ -1,0 +1,10 @@
+dead_general.glb, dead_general_axe_left.glb, dead_general_axe_right.glb
+
+Based on "KORVADEN // The Runebound Axemaster" by "6" (https://sketchfab.com/Atahan3D)
+Source: https://sketchfab.com/3d-models/korvaden-the-runebound-axemaster-56b55945548942f28359c76820b4e910
+License: CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+Changes: scaled to about 2.7 m, mesh decimated, axes separated from the body into their own meshes and
+files, hidden grip sections rebuilt from the axe hafts, rig and animations added. Texture unchanged.
+
+Attribution must be shown where the game is distributed; the build does not copy this .txt into dist/.
