@@ -186,3 +186,10 @@ Model her zaman sağa bakacak biçimde tanımlanır; sola dönüş 2D rigler gib
 Kabul: `tests/rig3d.test.js` (parça düğümleri skin'siz ayrı mesh; silahsız klipte gizli; release eventleri bir kez).
 
 Sir Woof (`game/packs/rig3d.sir_woof.json`) olay dosyasından değil `python3 tools/sir-woof/export.py <kurt.glb> <kilic.glb>` ile üretilir (numpy, scipy, Pillow). Komut GLB'yi ve paketi yeniden yazar; elle değiştirilen kamera/görünüm ayarları korunur, klipler ve test sahnesi yenilenir.
+
+## Ölü General savaşı (`controller: "dead_general"`)
+Arena kaydı `game/packs/dead-general-arena.json` → `maps.<id>.encounter`. Hikâye haritası `preset` ile ödünç alır (`s03.arena`). `axeRigs` iki bağımsız balta rig'ini, `axes` uyarı/hız/aralık değerlerini, `moves` klip aşamalarını tanımlar.
+
+- Aşama alanları: `hits` (klip marker'ı → hasar ve kutu), `contact` (zaman aralığında temas), `moves` (`stop`: oyuncuya yaklaş, `step`: sabit mesafe), `lift`, `rise`/`perch` (platforma sıçrama), `grab`, `throwAt`, `throw`, `when` (`caught`/`missed`), `guard`.
+- Kabul: hasar faz eşiğini atlayamaz; 0 HP ölüm ya da ödül vermez; rage süresi yalnız simülasyon zamanıyla akar; yakalanan oyuncu her çıkışta serbest kalır; rage sırasında ölüm veya kayıt yüklemesi savaşı baştan başlatır; ödül bir kez verilir.
+- Kayıt sürümü değişmedi. Eski kayıttaki `boss.radanan` yer tutucusu savaş başlarken silinir.

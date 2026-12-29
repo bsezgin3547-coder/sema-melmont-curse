@@ -112,7 +112,8 @@
    "grapples": [],
    "triggers": [],
    "ambient": "ambient.s03.arena",
-   "music": "music.ch03"
+   "music": "music.ch03",
+   "encounter": {"controller": "dead_general", "preset": "dead_general.test"}
   },
   "s03.chamber": {
    "name": "Saray odası",
@@ -635,8 +636,8 @@
     {"do": "music", "id": "music.boss.radanan"},
     {"do": "movie", "id": "cine.boss.radanan"},
     {"do": "say", "node": "l360"},
-    {"do": "spawn", "type": "boss.radanan", "x": 820, "y": 460, "tag": "radanan"},
-    {"do": "waitKill", "tag": "radanan", "label": "Radanan · savaş"},
+    {"do": "music", "id": "music.boss.radanan"},
+    {"do": "encounter", "map": "s03.arena", "label": "Radanan · savaş"},
     {"do": "flag", "set": "boss.radanan.down", "value": true},
     {"do": "flag", "set": "hidden.soul.radanan", "value": true},
     {"do": "music", "id": null}
