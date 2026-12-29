@@ -1,0 +1,650 @@
+{
+ "schemaVersion": 1,
+ "id": "dead-general-arena",
+ "type": "pack",
+ "maps": {
+  "dead_general.test": {
+   "name": "Ölü General · Deneme meydanı",
+   "width": 1200,
+   "solid": [[0, 460, 1200, 100]],
+   "oneWay": [[430, 350, 170], [760, 300, 170]],
+   "slopes": [],
+   "grapples": [],
+   "entities": [],
+   "triggers": [],
+   "spawns": {"start": [360, 460]},
+   "doors": [{"x": 40, "y": 460, "target": "village", "spawn": "start"}],
+   "encounter": {
+    "controller": "dead_general",
+    "boss": "boss.radanan",
+    "name": "Radanan · Ölü General",
+    "rig3d": "dead_general",
+    "rigs": [],
+    "axeRigs": {"left": "dead_general_axe_left", "right": "dead_general_axe_right"},
+    "hp": 1500,
+    "threshold": 0.5,
+    "rageSeconds": 15,
+    "bossX": 760,
+    "zoom": 1.4,
+    "size": 1,
+    "body": [48, 100],
+    "margin": 70,
+    "seed": 23,
+    "hitGap": 0.15,
+    "push": 170,
+    "vulnerable": 1.3,
+    "fury": 1.22,
+    "turnDelay": 0.3,
+    "poise": 260,
+    "flinchEvery": 5,
+    "rest": [0.7, 0.6, 0.15],
+    "chainChance": [0.35, 0.4, 0.7],
+    "entry": {"clip": "intro", "rate": 1.3},
+    "gait": [
+     {
+      "idle": "combat_idle",
+      "stop": 62,
+      "tiers": [
+       {"clip": "walk", "speed": 55, "native": 36, "beyond": 0},
+       {"clip": "run", "speed": 150, "native": 133, "beyond": 190},
+       {"clip": "sprint", "speed": 260, "native": 260, "beyond": 430}
+      ]
+     },
+     {
+      "idle": "unarmed_idle",
+      "stop": 50,
+      "tiers": [
+       {"clip": "unarmed_walk", "speed": 65, "native": 44, "beyond": 0},
+       {"clip": "unarmed_run", "speed": 185, "native": 169, "beyond": 170},
+       {"clip": "unarmed_sprint", "speed": 300, "native": 331, "beyond": 420}
+      ]
+     },
+     {
+      "idle": "rage_idle",
+      "stop": 48,
+      "tiers": [{"clip": "rage_run", "speed": 220, "native": 209, "beyond": 0}, {"clip": "rage_sprint", "speed": 380, "native": 427, "beyond": 220}]
+     }
+    ],
+    "axes": {
+     "hoverHeight": 165,
+     "hoverSide": 130,
+     "follow": 230,
+     "release": 0.7,
+     "radius": 20,
+     "phases": {
+      "2": {"wait": [1.4, 2.8], "warn": 0.8, "speed": 560, "gap": 1.3, "damage": 14},
+      "3": {"wait": [0.4, 1.1], "warn": 0.55, "speed": 780, "gap": 0.65, "damage": 16}
+     },
+     "patterns": {
+      "horizontal": {"from": [-290, 32], "to": [240, 32]},
+      "vertical": {"from": [0, 255], "to": [0, 14]},
+      "diagonal": {"from": [-210, 230], "to": [95, 14]}
+     }
+    },
+    "moves": {
+     "right_slash": {
+      "label": "Sağ kesiş",
+      "phases": [1],
+      "weight": 3,
+      "range": [0, 105],
+      "cooldown": 1.6,
+      "recover": 0.3,
+      "chain": ["left_slash", "reverse_slash"],
+      "stages": [
+       {
+        "clip": "axe_right_slash",
+        "aim": [0],
+        "moves": [{"at": [0.25, 0.55], "stop": 62, "speed": 120}],
+        "hits": {"impact": {"damage": 13, "box": [0, 110, 112]}}
+       }
+      ]
+     },
+     "left_slash": {
+      "label": "Sol kesiş",
+      "phases": [1],
+      "weight": 3,
+      "range": [0, 105],
+      "cooldown": 1.6,
+      "recover": 0.3,
+      "chain": ["right_slash", "uppercut"],
+      "stages": [
+       {
+        "clip": "axe_left_slash",
+        "aim": [0],
+        "moves": [{"at": [0.3, 0.6], "stop": 62, "speed": 120}],
+        "hits": {"impact": {"damage": 13, "box": [0, 110, 112]}}
+       }
+      ]
+     },
+     "reverse_slash": {
+      "label": "Ters kesiş",
+      "phases": [1],
+      "weight": 2,
+      "range": [0, 105],
+      "cooldown": 2.2,
+      "recover": 0.35,
+      "stages": [
+       {
+        "clip": "axe_reverse_slash",
+        "aim": [0.2],
+        "moves": [{"at": [0.3, 0.6], "stop": 62, "speed": 120}],
+        "hits": {"impact": {"damage": 14, "box": [0, 110, 112]}}
+       }
+      ]
+     },
+     "double_cross": {
+      "label": "Çapraz saldırı",
+      "phases": [1],
+      "weight": 2,
+      "range": [0, 115],
+      "cooldown": 3.5,
+      "recover": 0.45,
+      "stages": [
+       {
+        "clip": "axe_double_cross",
+        "aim": [0.3],
+        "moves": [{"at": [0.55, 0.85], "stop": 60, "speed": 140}],
+        "hits": {"impact": {"damage": 18, "box": [0, 118, 118], "push": 220}}
+       }
+      ]
+     },
+     "overhead": {
+      "label": "Tepeden slam",
+      "phases": [1],
+      "weight": 2,
+      "range": [0, 130],
+      "cooldown": 3,
+      "recover": 0.5,
+      "stages": [
+       {
+        "clip": "axe_overhead_slam",
+        "aim": [0.45],
+        "moves": [{"at": [0.6, 0.95], "stop": 70, "speed": 150}],
+        "hits": {"impact": {"damage": 20, "box": [0, 125, 120], "push": 220, "shake": 9}}
+       }
+      ]
+     },
+     "uppercut": {
+      "label": "Uppercut",
+      "phases": [1],
+      "weight": 2,
+      "range": [0, 90],
+      "cooldown": 3,
+      "recover": 0.4,
+      "stages": [{"clip": "axe_uppercut", "aim": [0.2], "hits": {"impact": {"damage": 15, "box": [0, 100, 150], "push": 240}}}]
+     },
+     "triple": {
+      "label": "Üçlü kombo",
+      "phases": [1],
+      "weight": 3,
+      "range": [0, 120],
+      "cooldown": 5,
+      "recover": 0.6,
+      "stages": [
+       {
+        "clip": "axe_triple_combo",
+        "aim": [0, 0.8, 1.6],
+        "moves": [{"at": [0.3, 0.55], "stop": 62, "speed": 130}, {"at": [0.9, 1.15], "stop": 62, "speed": 130}, {"at": [1.6, 2.0], "stop": 62, "speed": 150}],
+        "hits": {
+         "impact_1": {"damage": 10, "box": [0, 110, 112], "push": 80},
+         "impact_2": {"damage": 10, "box": [0, 110, 112], "push": 80},
+         "impact_3": {"damage": 18, "box": [0, 125, 120], "push": 230, "shake": 8}
+        }
+       }
+      ]
+     },
+     "four": {
+      "label": "Dörtlü kombo",
+      "phases": [1],
+      "weight": 2,
+      "range": [0, 120],
+      "cooldown": 9,
+      "recover": 0.2,
+      "stages": [
+       {
+        "clip": "axe_four_hit_combo",
+        "aim": [0, 0.7, 1.25, 2.0],
+        "moves": [
+         {"at": [0.25, 0.5], "stop": 62, "speed": 130},
+         {"at": [0.75, 1.0], "stop": 62, "speed": 130},
+         {"at": [1.3, 1.6], "stop": 62, "speed": 130},
+         {"at": [2.1, 2.5], "stop": 62, "speed": 170}
+        ],
+        "hits": {
+         "impact_1": {"damage": 9, "box": [0, 110, 112], "push": 70},
+         "impact_2": {"damage": 9, "box": [0, 110, 112], "push": 70},
+         "impact_3": {"damage": 10, "box": [0, 110, 112], "push": 90},
+         "impact_4": {"damage": 18, "box": [0, 128, 120], "push": 250, "shake": 9}
+        }
+       },
+       {"clip": "axe_recovery"}
+      ]
+     },
+     "spin": {
+      "label": "360° dönüş",
+      "phases": [1],
+      "weight": 2,
+      "range": [0, 110],
+      "cooldown": 6,
+      "recover": 0.5,
+      "stages": [
+       {
+        "clip": "axe_spin_360",
+        "aim": [0.2],
+        "hits": {"impact_1": {"damage": 12, "box": [-115, 115, 90], "push": 180}, "impact_2": {"damage": 12, "box": [-115, 115, 90], "push": 240}}
+       }
+      ]
+     },
+     "dash": {
+      "label": "Atılma",
+      "phases": [1],
+      "weight": 3,
+      "range": [150, 430],
+      "cooldown": 4.5,
+      "recover": 0.5,
+      "stages": [
+       {
+        "clip": "axe_dash_attack",
+        "aim": [0.25],
+        "moves": [{"at": [0.28, 0.84], "stop": 70, "speed": 560}],
+        "hits": {"impact": {"damage": 17, "box": [0, 120, 110], "push": 260}}
+       }
+      ]
+     },
+     "leap": {
+      "label": "Sıçrayıp çift balta",
+      "phases": [1],
+      "weight": 2,
+      "range": [170, 640],
+      "cooldown": 6.5,
+      "recover": 0.6,
+      "stages": [
+       {
+        "clip": "axe_leap_attack",
+        "aim": [0.38],
+        "rise": true,
+        "moves": [{"at": [0.4, 1.1], "stop": 60, "speed": 520}],
+        "lift": [[0.4, 0], [0.82, 95], [1.1, 75]]
+       },
+       {
+        "clip": "axe_leap_impact",
+        "perch": true,
+        "moves": [{"at": [0, 0.12], "stop": 50, "speed": 420}],
+        "lift": [[0, 75], [0.12, 0]],
+        "hits": {"impact": {"damage": 24, "box": [-70, 130, 80], "push": 300, "shake": 14}}
+       }
+      ]
+     },
+     "double_slam": {
+      "label": "Çift yer darbesi",
+      "phases": [1],
+      "weight": 2,
+      "range": [0, 140],
+      "cooldown": 9,
+      "recover": 0.3,
+      "stages": [
+       {
+        "clip": "axe_double_ground_slam",
+        "aim": [0.3, 1.2],
+        "moves": [{"at": [1.3, 1.8], "stop": 66, "speed": 130}],
+        "hits": {
+         "impact_1": {"damage": 16, "box": [-20, 135, 75], "push": 150, "shake": 9},
+         "impact_2": {"damage": 20, "box": [-30, 150, 75], "push": 280, "shake": 12}
+        }
+       },
+       {"clip": "axe_recovery"}
+      ]
+     },
+     "block": {
+      "label": "Savunma ve karşılık",
+      "phases": [1],
+      "weight": 2,
+      "range": [0, 140],
+      "cooldown": 6,
+      "recover": 0.3,
+      "stages": [{"clip": "axe_block_idle", "seconds": 1.3, "guard": true, "aim": [0]}]
+     },
+     "counter": {
+      "label": "Parry ve karşı saldırı",
+      "phases": [1],
+      "weight": 0,
+      "range": [0, 200],
+      "cooldown": 0,
+      "recover": 0.4,
+      "stages": [
+       {"clip": "axe_parry", "guard": true, "aim": [0]},
+       {
+        "clip": "axe_counterattack",
+        "moves": [{"at": [0.1, 0.54], "stop": 58, "speed": 260}],
+        "hits": {"impact_1": {"damage": 12, "box": [0, 110, 112], "push": 80}, "impact_2": {"damage": 16, "box": [0, 110, 112], "push": 240}}
+       }
+      ]
+     },
+     "backstep": {
+      "label": "Geri sıçrama",
+      "phases": [1],
+      "weight": 1,
+      "range": [0, 70],
+      "cooldown": 5,
+      "recover": 0.15,
+      "chain": ["dash"],
+      "stages": [{"clip": "backstep", "moves": [{"at": [0.18, 0.62], "step": -48}]}]
+     },
+     "sidestep": {
+      "label": "Açı değiştirme",
+      "phases": [1],
+      "weight": 1,
+      "range": [0, 90],
+      "cooldown": 7,
+      "recover": 0.1,
+      "chain": ["overhead", "right_slash"],
+      "stages": [{"clip": "sidestep", "moves": [{"at": [0.2, 0.6], "step": -30}]}]
+     },
+     "punch_left": {
+      "label": "Sol yumruk",
+      "phases": [2],
+      "weight": 3,
+      "range": [0, 80],
+      "cooldown": 1.2,
+      "recover": 0.2,
+      "chain": ["punch_right", "elbow"],
+      "stages": [{"clip": "punch_left", "aim": [0], "hits": {"impact": {"damage": 9, "box": [0, 82, 108]}}}]
+     },
+     "punch_right": {
+      "label": "Sağ yumruk",
+      "phases": [2],
+      "weight": 3,
+      "range": [0, 90],
+      "cooldown": 1.4,
+      "recover": 0.25,
+      "chain": ["punch_left", "uppercut_fist"],
+      "stages": [{"clip": "punch_right", "aim": [0], "moves": [{"at": [0.25, 0.5], "step": 13}], "hits": {"impact": {"damage": 11, "box": [0, 88, 108]}}}]
+     },
+     "punch_double": {
+      "label": "Çift yumruk",
+      "phases": [2],
+      "weight": 3,
+      "range": [0, 95],
+      "cooldown": 3,
+      "recover": 0.35,
+      "stages": [
+       {
+        "clip": "punch_double_combo",
+        "aim": [0, 0.45],
+        "moves": [{"at": [0.1, 0.34], "stop": 48, "speed": 130}, {"at": [0.5, 0.76], "stop": 48, "speed": 130}],
+        "hits": {"impact_1": {"damage": 9, "box": [0, 86, 108], "push": 70}, "impact_2": {"damage": 12, "box": [0, 90, 108]}}
+       }
+      ]
+     },
+     "punch_triple": {
+      "label": "Üçlü yumruk",
+      "phases": [2],
+      "weight": 2,
+      "range": [0, 105],
+      "cooldown": 5,
+      "recover": 0.45,
+      "stages": [
+       {
+        "clip": "punch_triple_combo",
+        "aim": [0, 0.4, 0.9],
+        "moves": [{"at": [0.1, 0.34], "stop": 48, "speed": 130}, {"at": [0.45, 0.68], "stop": 48, "speed": 130}, {"at": [1.0, 1.3], "stop": 48, "speed": 160}],
+        "hits": {
+         "impact_1": {"damage": 8, "box": [0, 86, 108], "push": 60},
+         "impact_2": {"damage": 8, "box": [0, 86, 108], "push": 60},
+         "impact_3": {"damage": 15, "box": [0, 95, 112], "push": 230}
+        }
+       }
+      ]
+     },
+     "punch_four": {
+      "label": "Dörtlü yumruk",
+      "phases": [2],
+      "weight": 2,
+      "range": [0, 105],
+      "cooldown": 8,
+      "recover": 0.6,
+      "stages": [
+       {
+        "clip": "punch_four_hit_combo",
+        "aim": [0, 0.45, 0.85, 1.3],
+        "moves": [
+         {"at": [0.1, 0.3], "stop": 48, "speed": 140},
+         {"at": [0.45, 0.64], "stop": 48, "speed": 140},
+         {"at": [0.85, 1.04], "stop": 48, "speed": 140},
+         {"at": [1.4, 1.74], "stop": 48, "speed": 170}
+        ],
+        "hits": {
+         "impact_1": {"damage": 7, "box": [0, 86, 108], "push": 50},
+         "impact_2": {"damage": 7, "box": [0, 86, 108], "push": 50},
+         "impact_3": {"damage": 8, "box": [0, 90, 108], "push": 60},
+         "impact_4": {"damage": 18, "box": [-10, 100, 100], "push": 270, "shake": 10}
+        }
+       }
+      ]
+     },
+     "uppercut_fist": {
+      "label": "Aparkat",
+      "phases": [2],
+      "weight": 2,
+      "range": [0, 75],
+      "cooldown": 3,
+      "recover": 0.4,
+      "stages": [
+       {
+        "clip": "punch_uppercut",
+        "aim": [0.2],
+        "moves": [{"at": [0.3, 0.54], "step": 11}],
+        "hits": {"impact": {"damage": 15, "box": [0, 82, 150], "push": 240}}
+       }
+      ]
+     },
+     "fist_slam": {
+      "label": "Çift yumruk slam",
+      "phases": [2],
+      "weight": 2,
+      "range": [0, 115],
+      "cooldown": 5,
+      "recover": 0.6,
+      "stages": [
+       {
+        "clip": "double_fist_slam",
+        "aim": [0.45],
+        "moves": [{"at": [0.55, 0.9], "stop": 55, "speed": 150}],
+        "hits": {"impact": {"damage": 22, "box": [-30, 120, 75], "push": 280, "shake": 12}}
+       }
+      ]
+     },
+     "charge": {
+      "label": "Omuz hücumu",
+      "phases": [2],
+      "weight": 3,
+      "range": [140, 420],
+      "cooldown": 5,
+      "recover": 0.7,
+      "stages": [
+       {
+        "clip": "shoulder_charge",
+        "aim": [0.3],
+        "moves": [{"at": [0.34, 0.95], "step": 190}],
+        "contact": {"at": [0.34, 0.95], "damage": 18, "box": [-10, 46, 95], "push": 340}
+       }
+      ]
+     },
+     "elbow": {
+      "label": "Dirsek",
+      "phases": [2],
+      "weight": 2,
+      "range": [0, 60],
+      "cooldown": 2,
+      "recover": 0.3,
+      "stages": [
+       {
+        "clip": "elbow_strike",
+        "aim": [0.1],
+        "moves": [{"at": [0.2, 0.42], "step": 11}],
+        "hits": {"impact": {"damage": 12, "box": [0, 66, 112], "push": 200}}
+       }
+      ]
+     },
+     "kick": {
+      "label": "Tekme",
+      "phases": [2],
+      "weight": 2,
+      "range": [20, 100],
+      "cooldown": 3,
+      "recover": 0.4,
+      "stages": [{"clip": "kick", "aim": [0.2], "hits": {"impact": {"damage": 14, "box": [0, 102, 72], "push": 300}}}]
+     },
+     "fist_leap": {
+      "label": "Sıçrayıp yumruk",
+      "phases": [2],
+      "weight": 2,
+      "range": [170, 620],
+      "cooldown": 6,
+      "recover": 0.55,
+      "stages": [
+       {
+        "clip": "unarmed_leap_attack",
+        "aim": [0.32],
+        "rise": true,
+        "moves": [{"at": [0.34, 1.0], "stop": 50, "speed": 540}],
+        "lift": [[0.34, 0], [0.72, 90], [1.0, 70]]
+       },
+       {
+        "clip": "unarmed_leap_impact",
+        "perch": true,
+        "moves": [{"at": [0, 0.11], "stop": 40, "speed": 420}],
+        "lift": [[0, 70], [0.11, 0]],
+        "hits": {"impact": {"damage": 22, "box": [-65, 110, 80], "push": 300, "shake": 13}}
+       }
+      ]
+     },
+     "fist_backstep": {
+      "label": "Geri sıçrama",
+      "phases": [2],
+      "weight": 1,
+      "range": [0, 60],
+      "cooldown": 6,
+      "recover": 0.1,
+      "chain": ["charge"],
+      "stages": [{"clip": "unarmed_backstep", "moves": [{"at": [0.14, 0.54], "step": -55}]}]
+     },
+     "grab": {
+      "label": "Sıçrayıp sarılma",
+      "phases": [2],
+      "weight": 3,
+      "range": [40, 330],
+      "cooldown": 11,
+      "recover": 0.4,
+      "stages": [
+       {"clip": "grab_windup", "aim": [0, 0.7]},
+       {"clip": "grab_leap", "rise": true, "moves": [{"at": [0.1, 0.7], "stop": 26, "speed": 430}], "lift": [[0.1, 0], [0.4, 34], [0.7, 0]]},
+       {"clip": "grab_attempt", "perch": true, "moves": [{"at": [0, 0.2], "stop": 26, "speed": 160}], "grab": [-8, 56, 105]},
+       {"clip": "grab_success", "perch": true, "when": "caught"},
+       {"clip": "grab_hold", "perch": true, "when": "caught", "seconds": 0.55},
+       {"clip": "grab_crush", "perch": true, "when": "caught", "hits": {"crush_impact": {"damage": 38, "shake": 14}}},
+       {"clip": "grab_throw", "when": "caught", "throwAt": "grab_release", "throw": 420},
+       {"clip": "grab_miss", "when": "missed", "moves": [{"at": [0.1, 0.8], "step": 37}]},
+       {"clip": "grab_recovery"}
+      ]
+     },
+     "rage_combo": {
+      "label": "Öfke kombosu",
+      "phases": [3],
+      "weight": 3,
+      "range": [0, 150],
+      "cooldown": 2.4,
+      "recover": 0.15,
+      "stages": [
+       {
+        "clip": "rage_punch_combo",
+        "aim": [0, 0.4, 0.9, 1.3],
+        "moves": [
+         {"at": [0.05, 0.27], "stop": 48, "speed": 240},
+         {"at": [0.32, 0.51], "stop": 48, "speed": 240},
+         {"at": [0.56, 0.77], "stop": 48, "speed": 240},
+         {"at": [0.85, 1.05], "stop": 48, "speed": 240},
+         {"at": [1.2, 1.55], "stop": 48, "speed": 260}
+        ],
+        "hits": {
+         "impact_1": {"damage": 7, "box": [0, 92, 110], "push": 50},
+         "impact_2": {"damage": 7, "box": [0, 92, 110], "push": 50},
+         "impact_3": {"damage": 7, "box": [0, 92, 110], "push": 50},
+         "impact_4": {"damage": 7, "box": [0, 92, 110], "push": 50},
+         "impact_5": {"damage": 16, "box": [-20, 105, 100], "push": 260, "shake": 11}
+        }
+       }
+      ]
+     },
+     "rage_slam": {
+      "label": "Öfke slam",
+      "phases": [3],
+      "weight": 3,
+      "range": [0, 170],
+      "cooldown": 2.8,
+      "recover": 0.2,
+      "stages": [
+       {
+        "clip": "rage_double_fist_slam",
+        "aim": [0.3],
+        "moves": [{"at": [0.35, 0.68], "stop": 55, "speed": 300}],
+        "hits": {"impact": {"damage": 22, "box": [-70, 130, 75], "push": 300, "shake": 14}}
+       }
+      ]
+     },
+     "rage_charge": {
+      "label": "Öfke hücumu",
+      "phases": [3],
+      "weight": 3,
+      "range": [130, 700],
+      "cooldown": 3,
+      "recover": 0.25,
+      "stages": [
+       {
+        "clip": "rage_charge",
+        "aim": [0.2],
+        "moves": [{"at": [0.24, 0.9], "step": 300}],
+        "contact": {"at": [0.24, 0.9], "damage": 18, "box": [-10, 46, 95], "push": 360}
+       }
+      ]
+     },
+     "rage_grab": {
+      "label": "Öfke yakalaması",
+      "phases": [3],
+      "weight": 2,
+      "range": [40, 420],
+      "cooldown": 6,
+      "recover": 0.3,
+      "stages": [
+       {
+        "clip": "rage_grab_leap",
+        "aim": [0.25],
+        "rise": true,
+        "moves": [{"at": [0.3, 0.82], "stop": 24, "speed": 640}],
+        "lift": [[0.3, 0], [0.55, 50], [0.82, 0]],
+        "grab": [-8, 62, 110]
+       },
+       {
+        "clip": "rage_grab_crush",
+        "perch": true,
+        "when": "caught",
+        "throw": 400,
+        "hits": {"crush_impact": {"damage": 12, "shake": 8}, "crush_impact.2": {"damage": 12, "shake": 10}, "crush_impact.3": {"damage": 20, "shake": 15}}
+       },
+       {"clip": "grab_recovery", "when": "missed"}
+      ]
+     },
+     "rage_roar": {
+      "label": "Kükreme",
+      "phases": [3],
+      "weight": 1,
+      "range": [0, 140],
+      "cooldown": 7,
+      "recover": 0.1,
+      "stages": [{"clip": "rage_roar", "aim": [0.3], "hits": {"roar_start": {"damage": 8, "box": [-140, 140, 120], "push": 380, "shake": 10}}}]
+     }
+    }
+   }
+  }
+ }
+}

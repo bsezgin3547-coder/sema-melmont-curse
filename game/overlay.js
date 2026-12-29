@@ -11,7 +11,8 @@ export const isBoss = (t) =>
 // The bar appears once a boss notices the player and stays while that boss lives.
 export function bossIn(s, engaged) {
   return s.actors.find((t) => {
-    if (!isBoss(t) || !t.hp) return false;
+    // "barStays" keeps an empty bar up while a boss is still fighting at zero.
+    if (!isBoss(t) || (!t.hp && !t.barStays)) return false;
     if (Math.abs(t.x - s.p.x) < (t.sight || 500)) engaged.add(t);
     return engaged.has(t);
   });
