@@ -27,6 +27,7 @@
 - `node --test tests/dead-general-combat.test.js`: 14/14 geçti (model yerine sahte anchor ile).
 - `npm test`: 175 geçti, 0 kaldı. `npm run build`: başarılı (401 manifest girdisi).
 - Chromium (dev sunucusu, gerçek üç model, F2): üç faz, balta ayrılması, yakalama/bırakma, sayaç, düşüş ve ölüm görüntülerle kontrol edildi; sayfa hatası yok. Balta uyarısı görüntüyle yalnız dikey desende doğrulandı.
+- PR #33, CI `verify` (785c335): **başarılı**.
 - Yerelde çalıştırılmadı: `tests/*.py` tarayıcı paketleri (CI kapısı).
 - Test edilmedi: hikâye karşılaşmasının tarayıcıda oynanması (yalnız Node testinde), gamepad, ses, canlı oynanış hissi ve denge.
 
